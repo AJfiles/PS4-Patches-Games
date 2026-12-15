@@ -1,110 +1,171 @@
 # PS4-Patches-Games
 
-GoldHEN (`mask`-based, version-agnostic) XML patches for PS4 games, developed and tested on PS4 Pro (FW 9.00).
+[![Platform](https://img.shields.io/badge/Platform-PS4%20(GoldHEN)-blue)](#)
+[![Patch Type](https://img.shields.io/badge/Type-GoldHEN%20Mask%20XML-green)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-## Index / Índice
-- [Requirements & Installation / Requisitos e Instalación](#requirements--installation--requisitos-e-instalación)
-- [Marvel's Spider-Man: Miles Morales (01.14)](#marvels-spider-man-miles-morales-0114)
-- [Jump Force (03.03)](#jump-force-0303)
-- [Credits / Créditos](#credits--créditos)
+🌐 **Language / Idioma:** [🇬🇧 English](#-english) | [🇪🇸 Español](#-español)
 
 ---
 
-## Requirements & Installation / Requisitos e Instalación
+## 🇬🇧 English
 
-**Requirements / Requisitos:**
+### Index
+- [📋 Requirements](#-requirements)
+- [💾 Installation](#-installation)
+- [▶️ Activation](#️-activation)
+- [🎮 Games](#-games)
+- [🔬 Investigated & Discarded](#-investigated--discarded)
+- [🙏 Credits](#-credits)
+- [⚖️ License & Disclaimer](#️-license--disclaimer)
+
+### 📋 Requirements
 - Jailbroken PS4 with **GoldHEN**
 - **PS4 Cheats Manager >= 1.0.3** (XML patch support)
 - **Plugins / Patch Engine enabled** in GoldHEN settings (*GoldHEN → Plugin Settings / Enable Plugins*)
 
-**Method A — FTP (Single XML / XML suelto):**
-1. Download `CUSAXXXXX.xml` from the game's Release.
-2. Upload it via FTP to `/user/data/GoldHEN/patches/xml/CUSAXXXXX.xml` (filename must match the exact TitleID).
+### 💾 Installation
+- **Method A — FTP (single XML):**
+  1. Download `CUSAXXXXX.xml` from the game's Release.
+  2. Upload it via FTP to `/user/data/GoldHEN/patches/xml/CUSAXXXXX.xml` (filename must match the exact TitleID).
+- **Method B — USB (`patch1.zip`):**
+  1. Download `patch1.zip` from the game's Release and copy it to the root of a USB drive.
+  2. Open **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (USB)** and select `patch1.zip`.
+- **Method C — HDD (`patch1.zip`):**
+  1. Copy `patch1.zip` via FTP to `/user/data/CheatsManager/backup/patches/patch1.zip`.
+  2. Open **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (HDD)**.
 
-**Method B — USB (`patch1.zip`):**
-1. Download `patch1.zip` from the game's Release and copy it to the root of a USB drive.
-2. Open **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (USB)** and select `patch1.zip`.
-
-**Method C — HDD (`patch1.zip`):**
-1. Copy `patch1.zip` via FTP to `/user/data/CheatsManager/backup/patches/patch1.zip`.
-2. Open **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (HDD)**.
-
-**Activation / Activación:**
+### ▶️ Activation
 1. Open **PS4 Cheats Manager → Patches → [Game]**.
 2. Enable the desired toggles.
 3. **Close the game completely** and relaunch it (GoldHEN patches apply at cold boot).
 
-> **Disclaimer / Aviso:** Offline, single-player use on your own copy. Provided as-is under the [MIT License](LICENSE), without warranty. / Uso offline, single-player sobre tu propia copia. Sin garantía.
-
 ---
 
-## Marvel's Spider-Man: Miles Morales (01.14)
+### 🎮 Games
 
-- **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0) (`CUSA17722.xml`, `patch1.zip`)
-- **TitleIDs:** `CUSA17722` (tested), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748`
-- **Tested Version:** `01.14` (`mask`-based, version-agnostic)
+#### 1. Marvel's Spider-Man: Miles Morales (`01.14`)
+- **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0) | **Folder & Technical README:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
+- **TitleIDs:** `CUSA17722` (tested), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748` (`mask`, version-agnostic)
 
-### Technical Summary / Resumen Técnico
-- **60 FPS Unlock** (`Author="AJ, illusion"`): Port of `illusion`'s `01.09` patch to `01.14` using a unique `mask` on `RenderPipeline::WaitFor` + float table (`Offset +36` → `0x039b6804`, `30.0f` → `60.0f`).
-- **Performance Toggles** (`Author="AJ"`): 5 independent `mask` patches targeting Insomniac's runtime settings/initializers in `.rodata`/`.text` so they persist across scene loads.
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS Unlock** | Raises frame cap `30.0` → `60.0` | Smooth 45–60 FPS in interiors/calm areas | Louder Pro fan; open city drops to 35–40 without performance toggles |
+| **Disable Motion Blur** | Sets `MotionBlurEnable = 0` | Cleaner image on camera turns | Removes intentional camera blur |
+| **Reduce Draw Distance (640m)** | Lowers `HibernateInstDrawDistance` `1280m` → `640m` | Fewer streaming hitches and better stability | Distant world objects pop in closer |
+| **Reduce Off-Screen Draw Distance (150m)** | Lowers `HibernateInstOffScrDrawDistance` `300m` → `150m` | Frees CPU/IO without emptying streets | Off-screen objects hibernate sooner |
+| **Reduce GPU Particles** | Caps `MaxVFXGPUParticles` `32768` → `16384` | Higher FPS headroom in heavy combat | Fewer simultaneous VFX particles |
+| **Reduce Ambient Animation Distance (64m)** | Lowers `AmbientAnimationFadeDistance` `128m` → `64m` | Higher city FPS (`40–50` moving, `45–60` standing) | Distant NPCs animate at shorter range |
 
-### Toggles
-1. **60 FPS Unlock**: Unlocks framerate to 60 FPS.
-2. **Disable Motion Blur**: Disables motion blur (`MotionBlurEnable = 0`) for a cleaner image during camera movement.
-3. **Reduce Draw Distance (640m)**: Lowers `HibernateInstDrawDistance` and `60Hz` variant (`1280m` → `640m`) to reduce CPU & streaming load.
-4. **Reduce Off-Screen Draw Distance (150m)**: Lowers `HibernateInstOffScrDrawDistance` and `60Hz` variant (`300m` → `150m`) to free CPU/IO without affecting on-screen density.
-5. **Reduce GPU Particles**: Caps `MaxVFXGPUParticles` (`32768` → `16384`) for better headroom in combat.
-6. **Reduce Ambient Animation Distance (64m)**: Lowers `AmbientAnimationFadeDistance` (`128m` → `64m`) to ease CPU load from distant NPCs.
+- **📊 Measured Results (PS4 Pro, 1080p):** Open city `35–40 FPS` (60 FPS only) → **`40–50 FPS`** moving / **`45–60 FPS`** standing with all toggles; combat `35–50 FPS`; cutscenes `45–59 FPS`.
+- **⚠️ Limitations:** Remaining traversal hitches are HDD streaming + Jaguar CPU limits. Occasional `30` readings are normal 60 Hz vsync misses; irregular pause-menu FPS (`30–59`) is cosmetic.
+- **🧪 Tested / Needs Testers:** ✅ `CUSA17722` `01.14` (fpkg backport) on PS4 Pro FW 9.00. ❓ Base PS4, retail `01.14`, and other TitleIDs need testers.
 
-### Measured Results & Limitations / Resultados y Limitaciones
-- **PS4 Pro (1080p, 60 FPS + all toggles):**
-  - Open city (baseline 60 FPS only): `35–40 FPS` → with toggles: **`40–50 FPS`**
-  - Standing in traffic: **`45–60 FPS`**
-  - Combat / action: **`35–50 FPS`** (much more stable)
-  - Cutscenes: much more stable (`45–59 FPS`), short cutscene verified with synced audio
-- **Known Limitations:**
-  - Remaining hitches during fast traversal are HDD streaming + Jaguar CPU limits (cannot be eliminated by software).
-  - Occasional `30` readings in the FPS counter are normal 60 Hz vsync misses; pause menu irregular FPS (`30–59`) is cosmetic.
-- **Tester Matrix:**
-  - ✅ Tested: `CUSA17722` `01.14` (fpkg backport) on PS4 Pro FW 9.00.
-  - ❓ Needs testers: Base PS4, retail `01.14` (`eboot.bin`), and other TitleIDs (`CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748`).
+#### 2. Jump Force (`03.03`)
+- **Release:** [`jf-03.03-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/jf-03.03-v1.0) | **Folder & Technical README:** [`patches/JumpForce/`](patches/JumpForce/README.md)
+- **TitleIDs:** `CUSA11638` (EU, tested), `CUSA11625` (US, needs tester) (`mask`)
 
----
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(atomic 2-line toggle)* | Forces `t.MaxFPS = 60.0` + `AJ5BattleGameSystem` `FPSMode = FPS60` | Menus, lobby, and battles at ~60 FPS with normal 1x speed, normal hit-stop/KO, and synced audio | Battle logic is frame-tied (`speed = FPS / 60`): drops below 60 FPS slow down proportionally |
 
-## Jump Force (03.03)
+- **📊 Measured Results (PS4 Pro, FW 9.00):** Canonical `FApp::DeltaTime` 30s measurements: **`0.92x–1.00x`** average depending on scene (`55.48 FPS` heavy 3v3/effects, `59.83 FPS` calmer battle), brief dips in heavy effects (min `~33 FPS` = `~0.55x`).
+- **⚠️ Limitations:** Frame-tied battle logic — if FPS drops below 60, game speed scales proportionally (`FPS / 60`).
+- **🧪 Tested / Needs Testers:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11625` (US), Base PS4, and retail `03.03` need testers.
 
-- **Release:** [`jf-03.03-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/jf-03.03-v1.0) (`CUSA11638.xml`, `patch1.zip`)
-- **TitleIDs:** `CUSA11638` (EU, tested), `CUSA11625` (US, needs tester)
-- **Tested Version:** `03.03` (`mask`-based)
+### 🔬 Investigated & Discarded
+- **Miles Morales:**
+  - *DRS Lock (`0x0588cbdc` → `2`)*: Marginal/no difference (DRS already stays at `2304x1296` at 60 FPS).
+  - *Static DRS Ladder (`1080p` / `720p`)*: Equal ladder steps break the init strictly-decreasing invariant and crash on boot (`720p` also hangs the GPU).
+- **Jump Force:**
+  - *Variable-framerate battle flag (`0x05a33f62` / `0x02d9d217`)*: **Not viable.** Causes double-dilation on hit-stop and KO freeze-frames (prolonged freezes while audio continues normally).
 
-### Technical Summary / Resumen Técnico
-Jump Force (`Author="AJ"`) uses a **single atomic 2-line `60 FPS` toggle** (do not separate the two lines — unlocking `t.MaxFPS` alone runs battle at 2x speed):
-1. **`UEngine::GetMaxFPS` (`0x021d0a27`, `Offset="+11"`)**: Forces `*t.MaxFPS = 60.0f` and returns `60.0f` (menus, lobby, and battle).
-2. **`AJ5BattleGameSystem::BeginPlay` (`0x02d9c5ca`, `Offset="+17"`)**: `mov al, 1; nop*5` forces `FPSMode = 1` (`EJ5FPSMode::FPS60`) instead of `0` (`Default` → `FPS30`). With `FPS30`, the battle loop runs 2 sub-steps of `1/60s` per rendered frame (120 ticks/s = 2x speed at 60 FPS); with `FPS60`, it runs 1 step of `1/60s` per frame (60 ticks/s = **1x speed**).
-
-### Measured Results & Limitations / Resultados y Limitaciones
-- **PS4 Pro (FW 9.00, `CUSA11638` `03.03`):**
-  - Menus, lobby, and battles run at **~60 FPS** with normal 1x speed, normal hit-stop, normal KO pauses, and synced audio.
-  - Canonical `FApp::DeltaTime` 30s measurements (`FPS_mean / 60`): **`0.92x–1.00x`** average depending on scene (`55.48 FPS` in heavy battle, `59.83 FPS` in calmer battle), with brief dips during heavy effects (min `~33 FPS` = `~0.55x`).
-- **Known Limitations:**
-  - **Frame-tied battle logic:** Game speed in battle = `FPS / 60`. If FPS drops below 60, the battle slows down proportionally. (Enabling UE4's variable-delta battle flag `0x05a33f62` was tested and rejected: it causes double-dilation on hit-stop and KO freeze-frames).
-- **Tester Matrix:**
-  - ✅ Tested: `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00.
-  - ❓ Needs testers: `CUSA11625` (US), Base PS4, and retail `03.03`.
-
----
-
-## Investigated & Discarded / Investigado y Descartado
-
-- **Marvel's Spider-Man: Miles Morales (`01.14`):**
-  - **DRS Lock (`0x0588cbdc` override → `2`):** Marginal/no perceptible difference — with 60 FPS unlocked, DRS already stays on the lowest Pro step (`2304x1296`).
-  - **Static DRS Ladder Resolution Patch (`1080p` / `720p`):** Equalizing all 3 ladder steps breaks the engine's strictly-decreasing invariant at init and crashes on boot (`720p` also hangs the GPU below the engine minimum).
-- **Jump Force (`03.03`):**
-  - **Variable-framerate battle path (`0x05a33f62` / `0x02d9d217`):** **Not viable.** While it scales battle movement to real `DeltaTime`, UE4's `UWorld::Tick` passes `DeltaSeconds * CustomTimeDilation` into `AJ5BattleGameSystem::Tick`, causing **double-dilation** on hit-stop and KO freeze-frames (prolonged multi-second freezes). The shipping fixed `1/60s` step path with `FPSMode=FPS60` is required (`speed = FPS / 60`, `0.92x–1.00x` measured).
-
----
-
-## Credits / Créditos
+### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
-- **illusion** — Original `01.09` 60 FPS patch for *Marvel's Spider-Man: Miles Morales* and `PS-Game-Patch` XML/release conventions.
-- **PS4 Scene** — **GoldHEN** (patch engine), **PS4 Cheats Manager**, and **ps4debug-NG** (`Pharaoh2k`).
+- **illusion** — Original `01.09` 60 FPS patch for *Miles Morales* and `PS-Game-Patch` conventions.
+- **PS4 Scene** — **GoldHEN**, **PS4 Cheats Manager**, and **ps4debug-NG** (`Pharaoh2k`).
+
+### ⚖️ License & Disclaimer
+MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. Provided as-is without warranty.
+
+---
+
+## 🇪🇸 Español
+
+### Índice
+- [📋 Requisitos](#-requisitos)
+- [💾 Instalación](#-instalación)
+- [▶️ Activación](#️-activación)
+- [🎮 Juegos](#-juegos)
+- [🔬 Investigado y Descartado](#-investigado-y-descartado)
+- [🙏 Créditos](#-créditos)
+- [⚖️ Licencia y Aviso](#️-licencia-y-aviso)
+
+### 📋 Requisitos
+- PS4 con jailbreak y **GoldHEN**
+- **PS4 Cheats Manager >= 1.0.3** (soporte de parches XML)
+- **Plugins / Patch Engine activado** en los ajustes de GoldHEN (*GoldHEN → Plugin Settings / Enable Plugins*)
+
+### 💾 Instalación
+- **Método A — FTP (XML suelto):**
+  1. Descarga `CUSAXXXXX.xml` desde el Release del juego.
+  2. Súbelo por FTP a `/user/data/GoldHEN/patches/xml/CUSAXXXXX.xml` (el nombre debe coincidir con el TitleID exacto).
+- **Método B — USB (`patch1.zip`):**
+  1. Descarga `patch1.zip` desde el Release del juego y cópialo en la raíz de un USB.
+  2. Abre **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (USB)** y selecciona `patch1.zip`.
+- **Método C — HDD (`patch1.zip`):**
+  1. Copia `patch1.zip` por FTP a `/user/data/CheatsManager/backup/patches/patch1.zip`.
+  2. Abre **PS4 Cheats Manager → Update → Update Cheats, Patches, Plugins (HDD)**.
+
+### ▶️ Activación
+1. Abre **PS4 Cheats Manager → Patches → [Juego]**.
+2. Marca los toggles deseados.
+3. **Cierra el juego COMPLETAMENTE** y relánzalo (los parches de GoldHEN se aplican en frío).
+
+---
+
+### 🎮 Juegos
+
+#### 1. Marvel's Spider-Man: Miles Morales (`01.14`)
+- **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0) | **Carpeta y README técnico:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
+- **TitleIDs:** `CUSA17722` (probado), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748` (`mask`, multiversión)
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS Unlock** | Sube el límite `30.0` → `60.0` | 45–60 FPS en interiores y zonas tranquilas | Ventilador de la Pro más ruidoso; ciudad abierta baja a 35–40 sin los toggles extra |
+| **Disable Motion Blur** | Fija `MotionBlurEnable = 0` | Imagen más limpia al girar la cámara | Elimina el desenfoque de movimiento |
+| **Reduce Draw Distance (640m)** | Baja `HibernateInstDrawDistance` `1280m` → `640m` | Menos tirones de streaming y más estabilidad | Pop-in de objetos lejanos más cercano |
+| **Reduce Off-Screen Draw Distance (150m)** | Baja `HibernateInstOffScrDrawDistance` `300m` → `150m` | Libera CPU/IO sin vaciar las calles | Objetos fuera de cámara hibernan antes |
+| **Reduce GPU Particles** | Limita `MaxVFXGPUParticles` `32768` → `16384` | Más margen de FPS en combate | Menos partículas VFX simultáneas |
+| **Reduce Ambient Animation Distance (64m)** | Baja `AmbientAnimationFadeDistance` `128m` → `64m` | Mejora FPS en ciudad (`40–50` moviéndose, `45–60` quieto) | NPCs lejanos animan a menor distancia |
+
+- **📊 Resultados medidos (PS4 Pro, 1080p):** Ciudad abierta `35–40 FPS` (solo 60 FPS) → **`40–50 FPS`** en movimiento / **`45–60 FPS`** quieto con todos los toggles; combate `35–50 FPS`; cinemáticas `45–59 FPS`.
+- **⚠️ Limitaciones:** Los tirones restantes al balancearse rápido son límite de HDD + CPU Jaguar. Lecturas puntuales de `30` son vsync normal a 60 Hz; FPS irregulares en menú de pausa (`30–59`) son cosméticos.
+- **🧪 Probado / Sin probar:** ✅ `CUSA17722` `01.14` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en PS4 base, retail `01.14` ni otras regiones.
+
+#### 2. Jump Force (`03.03`)
+- **Release:** [`jf-03.03-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/jf-03.03-v1.0) | **Carpeta y README técnico:** [`patches/JumpForce/`](patches/JumpForce/README.md)
+- **TitleIDs:** `CUSA11638` (EU, probado), `CUSA11625` (US, sin probar) (`mask`)
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(toggle atómico de 2 líneas)* | Fuerza `t.MaxFPS = 60.0` + `AJ5BattleGameSystem` `FPSMode = FPS60` | Menús, lobby y batallas a ~60 FPS con velocidad 1x normal, hit-stop/KO normales y audio sincronizado | Lógica de batalla atada a frame (`velocidad = FPS / 60`): caídas bajo 60 FPS ralentizan proporcionalmente |
+
+- **📊 Resultados medidos (PS4 Pro, FW 9.00):** Mediciones canónicas de 30 s vía `FApp::DeltaTime`: **`0.92x–1.00x`** de media según escena (`55.48 FPS` en 3v3/efectos pesados, `59.83 FPS` en combate tranquilo), con caídas breves en efectos pesados (mín `~33 FPS` = `~0.55x`).
+- **⚠️ Limitaciones:** Lógica atada a frame — si los FPS caen de 60, la velocidad del combate baja proporcionalmente (`FPS / 60`).
+- **🧪 Probado / Sin probar:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11625` (US), PS4 base ni retail `03.03`.
+
+### 🔬 Investigado y Descartado
+- **Miles Morales:**
+  - *DRS Lock (`0x0588cbdc` → `2`)*: Diferencia marginal/nula (a 60 FPS el DRS ya se mantiene en el escalón bajo `2304x1296`).
+  - *Escalera DRS estática (`1080p` / `720p`)*: Igualar escalones rompe el invariante estrictamente decreciente al iniciar y crashea en el arranque (`720p` además cuelga la GPU).
+- **Jump Force:**
+  - *Flag de framerate variable (`0x05a33f62` / `0x02d9d217`)*: **NO viable.** Provoca doble dilatación en hit-stop y freeze-frames de KO (pausas de varios segundos mientras el audio sigue normal).
+
+### 🙏 Créditos
+- **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
+- **illusion** — Parche base `01.09` de 60 FPS para *Miles Morales* y convenciones de `PS-Game-Patch`.
+- **Escena PS4** — **GoldHEN**, **PS4 Cheats Manager** y **ps4debug-NG** (`Pharaoh2k`).
+
+### ⚖️ Licencia y Aviso
+Licencia MIT ([LICENSE](LICENSE)). Uso offline, single-player sobre tu propia copia. Sin garantía.
