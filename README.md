@@ -79,6 +79,8 @@
   - *Static DRS Ladder (`1080p` / `720p`)*: Equal ladder steps break the init strictly-decreasing invariant and crash on boot (`720p` also hangs the GPU).
 - **Jump Force:**
   - *Variable-framerate battle flag (`0x05a33f62` / `0x02d9d217`)*: **Not viable.** Causes double-dilation on hit-stop and KO freeze-frames (prolonged freezes while audio continues normally).
+  - *`r.ScreenPercentage` (`100` → `50`)*: **Discarded.** Image becomes noticeably blurry and average gain was only `+3.65 FPS` (`55.40` → `59.05` FPS, min `21.93`), confirming Jump Force is mostly **CPU-bound** (shadow resolution CVars skipped due to expected marginal gain).
+  - *Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`)*: **No toggle needed** — `r.DefaultFeature.MotionBlur = 0` by default (blur already off; `r.MotionBlur.Amount = -1` = no override; local post-process volumes in cutscenes out of scope). `r.MotionBlurQuality` is set by `sg.*` scalability from the `.pak` ini at boot, so patching its constructor default is inert (verified cold: code byte patched to `00`, live value still `4`).
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -161,6 +163,8 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
   - *Escalera DRS estática (`1080p` / `720p`)*: Igualar escalones rompe el invariante estrictamente decreciente al iniciar y crashea en el arranque (`720p` además cuelga la GPU).
 - **Jump Force:**
   - *Flag de framerate variable (`0x05a33f62` / `0x02d9d217`)*: **NO viable.** Provoca doble dilatación en hit-stop y freeze-frames de KO (pausas de varios segundos mientras el audio sigue normal).
+  - *`r.ScreenPercentage` (`100` → `50`)*: **Descartado.** La imagen se vuelve claramente borrosa y la ganancia media fue solo `+3.65 FPS` (`55.40` → `59.05` FPS, mín `21.93`), confirmando que Jump Force es mayormente **CPU-bound** (sombras no perseguidas por ganancia marginal esperada).
+  - *Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`)*: **No necesita toggle** — `r.DefaultFeature.MotionBlur = 0` de fábrica (desenfoque ya desactivado; `r.MotionBlur.Amount = -1` = sin override; volúmenes locales en cinemáticas fuera de alcance). `r.MotionBlurQuality` se fija vía escalabilidad `sg.*` desde el ini del `.pak` al arrancar, por lo que parchear su constructor es inerte (verificado en frío: byte parcheado a `00`, valor vivo sigue en `4`).
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.

@@ -17,6 +17,8 @@ Jump Force v1.0 provides **1 atomic 2-line `60 FPS` toggle** (`Author="AJ"`). Bo
 
 ### Investigated & Discarded
 - **Variable-framerate battle flag (`0x05a33f62` / `0x02d9d217`):** **Not viable.** UE4's `UWorld::Tick` multiplies `DeltaSeconds * CustomTimeDilation` before calling `AJ5BattleGameSystem::Tick`. Enabling real `DeltaTime` causes **double-dilation** during hit-stop and KO freeze-frames (multi-second freezes while audio continues normally).
+- **`r.ScreenPercentage` (`100` → `50`):** **Discarded.** Image becomes noticeably blurry and average gain was only `+3.65 FPS` (`55.40` → `59.05` FPS, min `21.93`), confirming the game is mostly **CPU-bound** (shadow resolution CVars not pursued due to expected marginal gain).
+- **Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`):** **No toggle needed** — `r.DefaultFeature.MotionBlur = 0` by default (blur already off; `r.MotionBlur.Amount = -1` = no override; local post-process volumes in cutscenes out of scope). `r.MotionBlurQuality` is set by `sg.*` scalability from the `.pak` ini at boot, so patching its constructor default is inert (verified cold: code byte patched to `00`, live value still `4`).
 
 ---
 
