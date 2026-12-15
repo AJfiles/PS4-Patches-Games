@@ -66,7 +66,7 @@ GoldHEN (`mask`-based, version-agnostic) XML patches for PS4 games, developed an
   - Remaining hitches during fast traversal are HDD streaming + Jaguar CPU limits (cannot be eliminated by software).
   - Occasional `30` readings in the FPS counter are normal 60 Hz vsync misses; pause menu irregular FPS (`30–59`) is cosmetic.
 - **Tester Matrix:**
-  - ✅ Tested: `CUSA17722` `01.14` (backported fpkg) on PS4 Pro FW 9.00.
+  - ✅ Tested: `CUSA17722` `01.14` (fpkg backport) on PS4 Pro FW 9.00.
   - ❓ Needs testers: Base PS4, retail `01.14` (`eboot.bin`), and other TitleIDs (`CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748`).
 
 ---
@@ -89,8 +89,18 @@ Jump Force (`Author="AJ"`) uses a **single atomic 2-line `60 FPS` toggle** (do n
 - **Known Limitations:**
   - **Frame-tied battle logic:** Game speed in battle = `FPS / 60`. If FPS drops below 60, the battle slows down proportionally. (Enabling UE4's variable-delta battle flag `0x05a33f62` was tested and rejected: it causes double-dilation on hit-stop and KO freeze-frames).
 - **Tester Matrix:**
-  - ✅ Tested: `CUSA11638` (EU) `03.03` on PS4 Pro FW 9.00.
-  - ❓ Needs tester: `CUSA11625` (US), Base PS4.
+  - ✅ Tested: `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00.
+  - ❓ Needs testers: `CUSA11625` (US), Base PS4, and retail `03.03`.
+
+---
+
+## Investigated & Discarded / Investigado y Descartado
+
+- **Marvel's Spider-Man: Miles Morales (`01.14`):**
+  - **DRS Lock (`0x0588cbdc` override → `2`):** Marginal/no perceptible difference — with 60 FPS unlocked, DRS already stays on the lowest Pro step (`2304x1296`).
+  - **Static DRS Ladder Resolution Patch (`1080p` / `720p`):** Equalizing all 3 ladder steps breaks the engine's strictly-decreasing invariant at init and crashes on boot (`720p` also hangs the GPU below the engine minimum).
+- **Jump Force (`03.03`):**
+  - **Variable-framerate battle path (`0x05a33f62` / `0x02d9d217`):** **Not viable.** While it scales battle movement to real `DeltaTime`, UE4's `UWorld::Tick` passes `DeltaSeconds * CustomTimeDilation` into `AJ5BattleGameSystem::Tick`, causing **double-dilation** on hit-stop and KO freeze-frames (prolonged multi-second freezes). The shipping fixed `1/60s` step path with `FPSMode=FPS60` is required (`speed = FPS / 60`, `0.92x–1.00x` measured).
 
 ---
 
