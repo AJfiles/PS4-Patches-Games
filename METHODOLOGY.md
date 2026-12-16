@@ -28,3 +28,22 @@
 5. **Respetar invariantes de init:** No igualar tablas estrictamente decrecientes (escaleras DRS) ni forzar valores bajo el mínimo del motor (riesgo de crash al arrancar o GPU hang).
 6. **Medir, no suponer:** Usar muestreo real de `DeltaTime` (`FPS_medio = 1 / media(DeltaTime)`) para medir FPS y velocidad (`FPS/60`). Los cronómetros de UI pueden ocultarse o pausarse y no sirven como juez.
 7. **Flujo disciplinado:** Una hipótesis a la vez → `write_journal.jsonl` + readback → validación en vivo → `mask` único → prueba **en frío** en solo lectura → publicar con limitaciones honestas y matriz de testers.
+
+
+8. **Arithmetic identity & struct padding:** Validate your speed/frame metric with an arithmetic identity (`residual ≈ 0`) before trusting it as a judge; always check real struct padding (`cacacaca` gaps) instead of assuming contiguous fields.
+9. **CPU delta ≠ present-to-present & pause guard:** CPU frame-to-frame deltas can spike above refresh rate on catch-up; measure `N_frames / wall` and cross-check with GoldHEN's FPS overlay. Abort and report invalid if `N == 0` (paused/loading).
+10. **Self-contained persistence & one-shot hardening:** When `eboot.bin` lacks a system import (`libSceVideoOut`), resolve the target `.prx` base dynamically via `eboot` GOT + PRX GOT (`plugins.ini` is only read at GoldHEN boot or loader toggle). Every one-shot code cave MUST:
+    - Follow **SLEEP (`0x20`) → write → baseline → TRIGGER (`0x00`)** during live testing.
+    - Use **distinct sentinels** (`0x00` unattempted, `0x01–0x0F` retries, `0x10` exhausted, `0x20` success, `0x40` unsupported build) so cold verification never lies.
+    - Guard alignment + build signature before dereferencing, validate handles (`!= 0 && != -1`), preserve `xmm0` & 16-byte stack alignment, and pass **negative controls** + **forced latent branch** tests.
+    - Gate the call site on the target state (e.g., active gameplay) to avoid firing during intro videos/menus.
+
+---
+
+8. **Identidad aritmética y padding de structs:** Valida tu métrica con una identidad aritmética (`residuo ≈ 0`) antes de usarla de juez; comprueba el padding real (`cacacaca`) en lugar de asumir campos contiguos.
+9. **Delta de CPU ≠ present-to-present y guard de pausa:** El delta de CPU puede superar la tasa de refresco al recuperarse; mide `N_frames / wall` y haz cross-check con el overlay de GoldHEN. Aborta si `N == 0` (pausa/carga).
+10. **Persistencia autocontenida y one-shot endurecido:** Si `eboot.bin` no importa la API (`libSceVideoOut`), resuelve la base del `.prx` desde el GOT de `eboot` + GOT del `.prx` (`plugins.ini` solo se lee al iniciar GoldHEN o recargar el loader). Todo code cave one-shot DEBE:
+    - Seguir el orden **DORMITAR → escribir → baseline → DISPARAR** en vivo.
+    - Usar **centinelas distintos** (`0x00` sin intentar, `0x01–0x0F` reintentos, `0x10` agotado, `0x20` éxito, `0x40` build no soportado) para que la verificación en frío no mienta.
+    - Incluir guard de alineación + firma antes de dereferenciar, validar handles (`!= 0 && != -1`), preservar `xmm0` y alineación de pila de 16 B, y superar **controles negativos** y **rama latente forzada**.
+    - Colocar el call site gateado por estado (gameplay activo) para no disparar en vídeos de intro.
