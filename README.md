@@ -98,6 +98,8 @@
   - *`fliprate_remover.prx` plugin dependency*: **Avoided.** Resolved `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directly inside `eboot.bin` as a guarded one-shot hook.
   - *Resolution / Bloom CVars (`D1`)*: **CPU-bound confirmed.** Pause (`60.09 FPS` via `GameTime+4`) vs Gameplay (`44.57 FPS`, `+15.52 FPS`) reflects `Timeline[1]` gating in Pause rather than a like-for-like GPU headroom delta; in active gameplay both `N/wall` (`39.33 FPS`) and `GameTime+4` (`39.43 FPS`) agree closely, confirming CPU-bound simulation/scene traversal limits.
   - *`0x0244ae08` (`50 → 25`) (`D3`)*: **Discarded & reverted.** Live 30s A/B yielded `45.37 → 45.60 FPS` (`+0.23 FPS`, below the `+3.0 FPS` pre-registered threshold).
+  - *`Animation Max Distance` / `Fade Distance`*: **No global togglable equivalent in Control.** `r::Reflect` metadata registration (`0x00fdd310` / `0x0120ca23`) on per-instance heap offsets (`[rbx+0x28]` / `[rbx+0xc8]`), not per-frame global scalars.
+  - *`Hierarchy LOD:Distance scale` (`0x0243f358`)*: **Discarded & reverted to `1.0`.** Live 30s A/B/C/A' ladder in *Zona Beta de la Cantera* (`pid=76`): `A (1.0) = 38.17`, `B (0.75) = 37.63 (-0.53)`, `C (0.50) = 37.53 (-0.63)`, `A' (1.0) = 37.07 FPS` (`|A - A'| = 1.10 ≤ 1.5 FPS` valid; below `+3.0 FPS` threshold).
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -199,6 +201,8 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
   - *Dependencia del plugin `fliprate_remover.prx`*: **Evitada.** Se resuelve `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directamente desde `eboot.bin` con guard de firma/alineación.
   - *CVars de resolución / Bloom (`D1`)*: **Confirmado CPU-bound.** La diferencia Pausa (`60.09 FPS` vía `GameTime+4`) vs Gameplay (`44.57 FPS`, `+15.52 FPS`) refleja que `Timeline[1]` se pausa en menú y no es una comparación *like-for-like*; en gameplay activo, `N/wall` (`39.33 FPS`) y `GameTime+4` (`39.43 FPS`) coinciden, confirmando cuello de botella en CPU.
   - *`0x0244ae08` (`50 → 25`) (`D3`)*: **Descartado y revertido.** El A/B en vivo de 30 s dio `45.37 → 45.60 FPS` (`+0.23 FPS`, por debajo del umbral pre-registrado de `+3.0 FPS`).
+  - *`Animation Max Distance` / `Fade Distance`*: **Sin equivalente global togglable en Control.** Son registros de reflexión `r::Reflect` (`0x00fdd310` / `0x0120ca23`) sobre offsets por instancia en heap (`[rbx+0x28]` / `[rbx+0xc8]`), no escalares globales por frame.
+  - *`Hierarchy LOD:Distance scale` (`0x0243f358`)*: **Descartado y revertido a `1.0`.** Escalera A/B/C/A' de 30 s en vivo en *Zona Beta de la Cantera* (`pid=76`): `A (1.0) = 38.17`, `B (0.75) = 37.63 (-0.53)`, `C (0.50) = 37.53 (-0.63)`, `A' (1.0) = 37.07 FPS` (`|A - A'| = 1.10 ≤ 1.5 FPS` válido; por debajo del umbral `+3.0 FPS`).
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
