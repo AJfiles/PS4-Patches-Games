@@ -73,6 +73,18 @@
 - **⚠️ Limitations:** Frame-tied battle logic — if FPS drops below 60, game speed scales proportionally (`FPS / 60`).
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11625` (US), Base PS4, and retail `03.03` need testers.
 
+#### 3. Control (`01.12`)
+- **Release:** [`control-01.12-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0) | **Folder & Technical README:** [`patches/Control/`](patches/Control/README.md)
+- **TitleIDs:** `CUSA11461` (US, tested), `CUSA11454` (EU, untested) (`mask`)
+
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS (1x Speed / Self-Contained)** *(atomic 3-line toggle)* | Unlocks 30 Hz flip rate via one-shot `eboot`→`d3d` GOT hook (no plugin needed) + semi-fixed `min(real_dt, 1/30f)` on `Timeline[1..2]` | ~40–50 FPS on PS4 Pro with 1.00x game speed across interiors, combat, traversal, physics, and cutscenes | GPU/CPU limits keep Pro below 60 FPS; drops below 30 FPS slow logic proportionally |
+
+- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):** Cold-boot verified (`fliprate_remover.prx` disabled): `44.13 FPS` avg (`1.00x`). 30s scenes: Interior `40.63 FPS` (`0.9981x`), Combat `40.77 FPS` (`0.9932x`), Traversal `41.73 FPS` (`0.9955x`, `>50ms = 1/900`). Safe at 30 Hz (`30.00 FPS`, `0.9825x`).
+- **⚠️ Limitations:** PS4 Pro hardware keeps gameplay around ~40–50 FPS; drops below 30 FPS slow down proportionally.
+- **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
+
 ### 🔬 Investigated & Discarded
 - **Miles Morales:**
   - *DRS Lock (`0x0588cbdc` → `2`)*: Marginal/no difference (DRS already stays at `2304x1296` at 60 FPS).
@@ -81,6 +93,9 @@
   - *Variable-framerate battle flag (`0x05a33f62` / `0x02d9d217`)*: **Not viable.** Causes double-dilation on hit-stop and KO freeze-frames (prolonged freezes while audio continues normally).
   - *`r.ScreenPercentage` (`100` → `50`)*: **Discarded.** Image becomes noticeably blurry and average gain was only `+3.65 FPS` (`55.40` → `59.05` FPS, min `21.93`), confirming Jump Force is mostly **CPU-bound** (shadow resolution CVars skipped due to expected marginal gain).
   - *Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`)*: **No toggle needed** — `r.DefaultFeature.MotionBlur = 0` by default (blur already off; `r.MotionBlur.Amount = -1` = no override; local post-process volumes in cutscenes out of scope). `r.MotionBlurQuality` is set by `sg.*` scalability from the `.pak` ini at boot, so patching its constructor default is inert (verified cold: code byte patched to `00`, live value still `4`).
+- **Control:**
+  - *Fixed `1/60f` timestep (Option 1)*: **Discarded.** Causes `FPS/60` slow-motion whenever FPS drops below 60 (`~0.68x` at 41 FPS); replaced by semi-fixed `min(real_dt, 1/30f)`.
+  - *`fliprate_remover.prx` plugin dependency*: **Avoided.** Resolved `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directly inside `eboot.bin` as a one-shot hook.
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -156,6 +171,18 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **📊 Resultados medidos (PS4 Pro, FW 9.00):** Mediciones canónicas de 30 s vía `FApp::DeltaTime`: **`0.92x–1.00x`** de media según escena (`55.48 FPS` en 3v3/efectos pesados, `59.83 FPS` en combate tranquilo), con caídas breves en efectos pesados (mín `~33 FPS` = `~0.55x`).
 - **⚠️ Limitaciones:** Lógica atada a frame — si los FPS caen de 60, la velocidad del combate baja proporcionalmente (`FPS / 60`).
 - **🧪 Probado / Sin probar:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11625` (US), PS4 base ni retail `03.03`.
+
+#### 3. Control (`01.12`)
+- **Release:** [`control-01.12-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0) | **Carpeta y README técnico:** [`patches/Control/`](patches/Control/README.md)
+- **TitleIDs:** `CUSA11461` (US, probado), `CUSA11454` (EU, sin probar) (`mask`)
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS (1x Speed / Self-Contained)** *(toggle atómico de 3 líneas)* | Desbloquea el flip rate de 30 Hz desde `eboot`→`d3d` GOT (sin plugin externo) + paso semi-fijo `min(real_dt, 1/30f)` en `Timeline[1..2]` | ~40–50 FPS en PS4 Pro a velocidad `1.00x` en interiores, combate, travesía, física y cinemáticas | Límites de GPU/CPU mantienen la Pro bajo 60 FPS; caídas bajo 30 FPS ralentizan proporcionalmente |
+
+- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Verificado en frío (sin `fliprate_remover.prx`): `44.13 FPS` de media (`1.00x`). Ventanas de 30 s: Interior `40.63 FPS` (`0.9981x`), Combate `40.77 FPS` (`0.9932x`), Travesía `41.73 FPS` (`0.9955x`, `>50ms = 1/900`). Seguro a 30 Hz (`30.00 FPS`, `0.9825x`).
+- **⚠️ Limitaciones:** El hardware de PS4 Pro mantiene el juego en ~40–50 FPS; caídas por debajo de 30 FPS ralentizan la lógica proporcionalmente.
+- **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
 
 ### 🔬 Investigado y Descartado
 - **Miles Morales:**
