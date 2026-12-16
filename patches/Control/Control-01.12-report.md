@@ -50,6 +50,8 @@
 - **Option 1 (`1/60f` fixed step):** Causes slow-motion whenever FPS < 60 (**DERIVED** `~0.68x` at ~41 FPS; earlier `0.9549/0.9288` logs came from misaligned struct parser). Also showed streaming hitch (`88/900` samples `>50 ms` at 60 Hz vs `0/900` at 30 Hz, same route; not reproduced in `v1.0.1` normal movement `1/900` samples `>50 ms`).
 - **`fliprate_remover.prx` in `plugins.ini`:** Avoided via self-contained `eboot`→`d3d` GOT hook.
 - **Patching `d3d_ps4_f.prx` in FPKG / Live RPC:** FPKG rebuild unnecessary; live RPC is non-persistent.
+- **`Streaming:Max StaticObject instantiations/frame` (`0x0244ae08`: `50 → 25`, `eboot.bin`):** **Discarded.** Pre-registered 30 s A/B (`pid=76`, same scene): A (`50`) = `45.37 FPS` (`dt_max=32.20 ms`, `0 >33.33 ms`) vs B (`25`) = `45.60 FPS` (`dt_max=28.87 ms`, `0 >33.33 ms`), delta **`+0.23 FPS`** (failed `>= +3.0 FPS` criterion; auto-reverted to `50`).
+- **Coregame `.prx` streaming limits (`Max GameObject instantiations/frame`, `Max BroadPhase Objects/frame`):** Not XML-togglable (`game_patch` `g_PRX=false`).
 
 ---
 
@@ -89,3 +91,5 @@
 - **Opción 1 (`1/60f` fijo):** provoca cámara lenta `FPS/60` bajo 60 FPS (cifras **DERIVADAS** `~0.68x` a ~41 FPS; las lecturas previas `0.9549/0.9288` usaban parser desalineado). Tirón de streaming en variante descartada: `88/900` muestras `>50 ms` a 60 Hz vs `0/900` a 30 Hz, misma ruta; no reproducido en `v1.0.1` movimiento normal (`1/900` muestras `>50 ms`).
 - **`fliprate_remover.prx` en `plugins.ini`:** evitado con hook autocontenido `eboot`→`d3d` GOT.
 - **Parchear `d3d_ps4_f.prx` en FPKG / RPC en vivo:** reconstrucción de FPKG innecesaria; RPC no persiste.
+- **`Streaming:Max StaticObject instantiations/frame` (`0x0244ae08`: `50 → 25`, `eboot.bin`):** **Descartado.** A/B pre-registrado de 30 s (`pid=76`, misma escena): A (`50`) = `45.37 FPS` (`dt_max=32.20 ms`, `0 >33.33 ms`) vs B (`25`) = `45.60 FPS` (`dt_max=28.87 ms`, `0 >33.33 ms`), delta **`+0.23 FPS`** (no alcanzó el criterio `>= +3.0 FPS`; revertido automáticamente a `50`).
+- **Límites de streaming en `coregame_ps4_f.prx` (`Max GameObject instantiations/frame`, `Max BroadPhase Objects/frame`):** No togglables por XML (`game_patch` `g_PRX=false`).
