@@ -8,10 +8,11 @@
 
 ## 🇬🇧 English
 
-### Environment
+### Environment & Quick-Start Card
 - Console: PS4 Pro jailbroken (GoldHEN), FW `9.00`, IP `192.168.20.39`, FTP `2121`, BinLoader `9090`, `ps4debug-NG` `744`.
-- Target Game: `<TITLE>`, `<CUSAXXXXX>`, `<APP_VER>` (confirm via `0xBDDD0006` + `param.sfo`).
-- Mode: Offline, single-player, user-owned copy.
+- Target Game: `<TITLE>` | `<CUSAXXXXX>` (`US`/`EU`/`JP`) | `APP_VER <XX.XX>` | `SYSTEM_VER <X.XX>` (confirm via `0xBDDD0006` + `param.sfo`).
+- Dump Source: `pfsmnt` FTP / `pkg` | Engine: `<UE4 / Insomniac / Northlight / Unity / Other>` | Mode: Offline, single-player, user-owned copy.
+- Pre-Flight Safety: verify `ps4debug-NG` (`CMD_VERSION`) + `write_journal.jsonl` path, and stage the exact **revert bytes** before every live write.
 
 ### S6 — Non-Negotiable Rules
 - **NEVER** publish a patch that leaves the game at `2x` or in slow motion.
@@ -114,16 +115,25 @@ Deliverables: cold-verified XML, per-game report, root `README.md` entry (EN+ES)
 | **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atomic 2-line `60 FPS` (`1x`) | Variable delta / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Report](patches/JumpForce/JF-03.03-report.md) |
 | **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Self-contained 3-line `60 FPS` (`1x`) | Fixed `1/60` / `.prx` CVars / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Report](patches/Control/Control-01.12-report.md) |
 
+**Tester Matrix Template (copy into each game README & release):**
+`| TitleID / Region | AppVer | Console | Dump Type | Status | Tester |`
+
+### S13 — Maintenance & Future Updates
+- **New `AppVer` / Region:** re-verify `1` exact `mask` match on the new decrypted ELF (never assume offsets). If builds diverge, split XML by region (S7).
+- **Release bump:** increment `PatchVer` (`1.0 → 1.0.1`), regenerate `patch1.zip` (`illusion` layout), update full SHA-256s in `README.md` + release body (UTF-8 API + `updated_at` check, Lesson 11 & 15), and mark prior release superseded if applicable.
+- **New game closure:** add **1 row** to **S10** and **S12** linking to `patches/<Game>/` (single source of truth).
+
 ---
 
 ## 🇪🇸 Español
 
 > **Referencia:** Los principios base (Lecciones 1–15) viven en [`METHODOLOGY.md`](METHODOLOGY.md) — no se duplican aquí. Los datos por juego viven en [`patches/`](patches/).
 
-### Entorno
+### Entorno y Ficha Rápida
 - Consola: PS4 Pro con jailbreak (GoldHEN), FW `9.00`, IP `192.168.20.39`, FTP `2121`, BinLoader `9090`, `ps4debug-NG` `744`.
-- Juego objetivo: `<TÍTULO>`, `<CUSAXXXXX>`, `<APP_VER>` (confirmar vía `0xBDDD0006` + `param.sfo`).
-- Modo: Offline, single-player, sobre copia propia.
+- Juego objetivo: `<TÍTULO>` | `<CUSAXXXXX>` (`US`/`EU`/`JP`) | `APP_VER <XX.XX>` | `SYSTEM_VER <X.XX>` (confirmar vía `0xBDDD0006` + `param.sfo`).
+- Origen del dump: `pfsmnt` FTP / `pkg` | Motor: `<UE4 / Insomniac / Northlight / Unity / Otro>` | Modo: Offline, single-player, copia propia.
+- Pre-flight: verificar `ps4debug-NG` (`CMD_VERSION`) + ruta `write_journal.jsonl` y tener listos los **bytes de reversión** antes de cada escritura en vivo.
 
 ### S6 — Reglas No Negociables
 - **NUNCA** publicar un parche que deje el juego a `2x` o en cámara lenta.
@@ -225,3 +235,11 @@ Entregables: XML verificado en frío, informe por juego, entrada en `README.md` 
 | **Miles Morales** (`CUSA17722 01.14`) | Insomniac | Cap float + `RenderPipeline` | `0x039b6804`, `RenderPipeline` | `60 FPS` + 5 toggles perf | Escalera DRS / `720p` | [README](patches/MarvelsSpiderManMilesMorales/README.md) · [Informe](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
 | **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atómico 2 líneas `60 FPS` (`1x`) | Delta variable / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Informe](patches/JumpForce/JF-03.03-report.md) |
 | **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Autocontenido 3 líneas `60 FPS` (`1x`) | Paso `1/60` / CVars `.prx` / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Informe](patches/Control/Control-01.12-report.md) |
+
+**Plantilla de Matriz de Testers (copiar en cada README y release):**
+`| TitleID / Región | AppVer | Consola | Tipo de Dump | Estado | Tester |`
+
+### S13 — Mantenimiento y Actualizaciones Futuras
+- **Nuevo `AppVer` / Región:** re-verificar `1` coincidencia exacta del `mask` en el nuevo ELF descifrado (nunca asumir offsets). Si los builds divergen, separar XML por región (S7).
+- **Nueva versión de release:** subir `PatchVer` (`1.0 → 1.0.1`), regenerar `patch1.zip` (layout `illusion`), actualizar SHA-256 completos en `README.md` + cuerpo del release (API UTF-8 + check `updated_at`, Lecciones 11 y 15), y marcar el release previo como *superseded* si aplica.
+- **Cierre de nuevo juego:** añadir **1 fila** en **S10** y **S12** enlazando a `patches/<Juego>/` (fuente única de verdad).
