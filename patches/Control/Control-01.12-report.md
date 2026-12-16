@@ -36,7 +36,7 @@
   - Fail-safe: missing anchor in another build → `game_patch` skips Line 3 only → Lines 1+2 stay → 30 FPS at `~0.98x`.
 
 ### 3. Measurements & Validation (`PS4 Pro`, `FW 9.00`, `1080p`, `N/wall`)
-- **30 Hz arithmetic check (3.0 s):** `N=91`, `FPS_avg=30.33`, `speed_fixed=1.0111`, `(N/wall)/30=1.0111`, `residual=0.000000`.
+- **30 Hz consistency check (3.0 s):** `N=91`, `FPS_avg=30.33`, `speed_fixed=1.0111`, `(N/wall)/30=1.0111`, `residual=0.000000` (tautological internal consistency check since `speed_fixed = Σfed/wall`; independent validation is **I1** above: `3.346 ms` loss vs `3.342 ms` clamp excess).
 - **Cold-Boot Interior (`v1.0.1`, `pid=1478`, 15 s):** `N=735`, **`49.00 FPS`**, `speed_real=0.9990`, `speed_fixed=1.0004`, `dt_max=21.76 ms`, `0/450` samples `>50 ms`.
 - **Post-Guards (`v1.0.1`, `pid=1478`, 10 s):** `N=437`, **`43.63 FPS`**, `speed_real=0.9975`, `speed_fixed=0.9996`, `dt_max=30.57 ms`.
 - **Cold Boot After Console Reboot (`v1.0.1`, `pid=76`, 30 s):** `N=1373`, **`45.77 FPS`**, `speed_real=0.9995`, `speed_fixed=0.9971`, `dt_max=79.50 ms`, `1/900` samples `>50 ms`, `0/900` `>100 ms` (`flag=0x20`, `fliprate_remover.prx=False`). **Rest Mode:** unverified/untested (test PS4 reboots on Rest Mode).
@@ -53,6 +53,9 @@
 - **Patching `d3d_ps4_f.prx` in FPKG / Live RPC:** FPKG rebuild unnecessary; live RPC is non-persistent.
 - **`Streaming:Max StaticObject instantiations/frame` (`0x0244ae08`: `50 → 25`, `eboot.bin`):** **Discarded.** Pre-registered 30 s A/B (`pid=76`, same scene): A (`50`) = `45.37 FPS` (`dt_max=32.20 ms`, `0 >33.33 ms`) vs B (`25`) = `45.60 FPS` (`dt_max=28.87 ms`, `0 >33.33 ms`), delta **`+0.23 FPS`** (failed `>= +3.0 FPS` criterion; auto-reverted to `50`).
 - **Coregame `.prx` streaming limits (`Max GameObject instantiations/frame`, `Max BroadPhase Objects/frame`):** Not XML-togglable (`game_patch` `g_PRX=false`).
+- **`Animation Max Distance` / `Fade Distance`:** **No global togglable equivalent in Control.** `r::Reflect` metadata registration (`0x00fdd310` / `0x0120ca23`) on per-instance heap offsets (`[rbx+0x28]` / `[rbx+0xc8]`), not per-frame global scalars.
+- **`Hierarchy LOD:Distance scale` (`0x0243f358`):** **Discarded & reverted to `1.0` (no measurable FPS effect within drift).** Live 30s A/B/C/A' ladder in *Zona Beta de la Cantera* (`pid=76`): `A (1.0) = 38.17`, `B (0.75) = 37.63`, `C (0.50) = 37.53`, `A' (1.0) = 37.07 FPS` (monotonic drift `-0.367 FPS/window`, `A'` stutter burst `dt_max=69.91 ms`, `9/1108 >33.33 ms`; detrended `B = -0.17 FPS`, `C = +0.10 FPS`; `0.05` visual check skipped by user).
+- **Conclusion (`L3`):** **Closed with 1 toggle (`60 FPS`).** No togglable performance levers exist in `eboot.bin`; Northlight simulation/rendering CVars reside in `.prx` modules (`coregame`/`bonsai`/`renderer`) not patchable by GoldHEN (`g_PRX=false`).
 
 ---
 
@@ -78,7 +81,7 @@
 - **Línea 3 — Cave One-Shot Endurecido (`0x0207db10`, `Offset="+240"` → `0x0207dc00`, 136 B, 1 coincidencia):** resuelve `d3d_base` vía GOT de `eboot.bin` (`[0x0231c650] - 0x28750`), valida alineación (`low12 == 0`), firma (`base+0x2c01b == be 01 00 00 00 89 c7`), `handle != 0 && != -1`, preserva `xmm0` y pila a 16 B, y llama `sceVideoOutSetFlipRate(handle, 0)`. Centinelas `[0x0247ac00]`: `0x00` sin intentar | `0x01–0x0F` reintentos | `0x10` agotado | `0x20` éxito | `0x40` build no soportado. Fail-safe: sin ancla Línea 3 → 30 FPS a `~0.98x`.
 
 ### 3. Mediciones y Validación (`PS4 Pro`, `FW 9.00`, `1080p`, `N/wall`)
-- **Identidad aritmética a 30 Hz (3.0 s):** `N=91`, `FPS_avg=30.33`, `speed_fixed=1.0111`, `(N/wall)/30=1.0111`, `residuo=0.000000`.
+- **Comprobación de consistencia a 30 Hz (3.0 s):** `N=91`, `FPS_avg=30.33`, `speed_fixed=1.0111`, `(N/wall)/30=1.0111`, `residuo=0.000000` (verificación tautológica de consistencia interna ya que `speed_fixed = Σfed/wall`; la validación independiente real es **I1**: `3.346 ms` de pérdida vs `3.342 ms` de exceso del clamp).
 - **Interior en frío (`v1.0.1`, `pid=1478`, 15 s):** `N=735`, **`49.00 FPS`**, `speed_real=0.9990`, `speed_fixed=1.0004`, `dt_max=21.76 ms`, `0/450` muestras `>50 ms`.
 - **Post-guards (`v1.0.1`, `pid=1478`, 10 s):** `N=437`, **`43.63 FPS`**, `speed_real=0.9975`, `speed_fixed=0.9996`, `dt_max=30.57 ms`.
 - **Arranque en frío tras reinicio de consola (`v1.0.1`, `pid=76`, 30 s):** `N=1373`, **`45.77 FPS`**, `speed_real=0.9995`, `speed_fixed=0.9971`, `dt_max=79.50 ms`, `1/900` muestras `>50 ms`, `0/900` `>100 ms` (`flag=0x20`, `fliprate_remover.prx=False`). **Rest Mode:** sin verificar/por probar (la PS4 de pruebas se reinicia al pedir Modo Reposo).
@@ -95,3 +98,6 @@
 - **Parchear `d3d_ps4_f.prx` en FPKG / RPC en vivo:** reconstrucción de FPKG innecesaria; RPC no persiste.
 - **`Streaming:Max StaticObject instantiations/frame` (`0x0244ae08`: `50 → 25`, `eboot.bin`):** **Descartado.** A/B pre-registrado de 30 s (`pid=76`, misma escena): A (`50`) = `45.37 FPS` (`dt_max=32.20 ms`, `0 >33.33 ms`) vs B (`25`) = `45.60 FPS` (`dt_max=28.87 ms`, `0 >33.33 ms`), delta **`+0.23 FPS`** (no alcanzó el criterio `>= +3.0 FPS`; revertido automáticamente a `50`).
 - **Límites de streaming en `coregame_ps4_f.prx` (`Max GameObject instantiations/frame`, `Max BroadPhase Objects/frame`):** No togglables por XML (`game_patch` `g_PRX=false`).
+- **`Animation Max Distance` / `Fade Distance`:** **Sin equivalente global togglable en Control.** Son registros de reflexión `r::Reflect` (`0x00fdd310` / `0x0120ca23`) sobre offsets por instancia en heap (`[rbx+0x28]` / `[rbx+0xc8]`), no escalares globales por frame.
+- **`Hierarchy LOD:Distance scale` (`0x0243f358`):** **Descartado y revertido a `1.0` (sin efecto medible dentro de la deriva).** Escalera A/B/C/A' de 30 s en vivo en *Zona Beta de la Cantera* (`pid=76`): `A (1.0) = 38.17`, `B (0.75) = 37.63`, `C (0.50) = 37.53`, `A' (1.0) = 37.07 FPS` (deriva monótona `-0.367 FPS/ventana`, brote de tirones en `A'` `dt_max=69.91 ms`, `9/1108 >33.33 ms`; descontando pendiente: `B = -0.17 FPS`, `C = +0.10 FPS`; comprobación visual `0.05` omitida por el usuario).
+- **Conclusión (`L3`):** **Cerrado con 1 toggle (`60 FPS`).** No hay palancas de rendimiento togglables en `eboot.bin`; la simulación y render de Northlight viven en módulos `.prx` (`coregame`/`bonsai`/`renderer`) no parcheables por GoldHEN (`g_PRX=false`).
