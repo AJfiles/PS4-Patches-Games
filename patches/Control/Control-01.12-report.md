@@ -41,7 +41,8 @@
 - **Post-Guards (`v1.0.1`, `pid=1478`, 10 s):** `N=437`, **`43.63 FPS`**, `speed_real=0.9975`, `speed_fixed=0.9996`, `dt_max=30.57 ms`.
 - **Cold Boot After Console Reboot (`v1.0.1`, `pid=76`, 30 s):** `N=1373`, **`45.77 FPS`**, `speed_real=0.9995`, `speed_fixed=0.9971`, `dt_max=79.50 ms`, `1/900` samples `>50 ms`, `0/900` `>100 ms` (`flag=0x20`, `fliprate_remover.prx=False`). **Rest Mode:** unverified/untested (test PS4 reboots on Rest Mode).
 - **~1x Speed at 3 Framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
-- **Safe 30 Hz Degradation:** `30.00–30.15 FPS`, `speed_fixed=0.9837–0.9938` (~1–2% clamp/CPU cost; ~2–3% measured in `30 Hz` negative controls `3.1 / 3.2` under load with `dt_max=92.35–102.36 ms`).
+- **Safe 30 Hz Degradation & Framerate-Dependent Clamp Cost (`I1`):** `30.00–30.15 FPS`, `speed_fixed=0.9837–0.9938` (`~1–3%` clamp cost at `30 Hz` where `dt ≈ 33.3 ms` hits the `1/30f` threshold on nearly half of frames; `~2–3%` measured in `30 Hz` negative controls `3.1 / 3.2` under load with `dt_max=92.35–102.36 ms`). At `~40 FPS` (atomic `1201/1201` `100.00%` coverage check), clamp cost is only `0.011%` (`3.346 ms` total loss vs `3.342 ms` clamp excess, `gate_skip=0`, `[rax+0x34]=1.0`).
+- **Calibrated Present Counter (`L1`, `d3d_base+0x49aee0`, *Zona Beta de la Cantera*, `pid=76`):** Gameplay 30s (`46.43 FPS` `N/wall` vs `46.43 FPS` `Present/wall`, `diff=+0.00`) vs Pause 30s (`0.00 FPS` `N/wall` vs `59.94 FPS` `Present/wall`), confirming CPU/simulation-bound limits.
 - **Forced Branch (`0x0207dc4b: 74→eb`, 15 s):** `t0=0x00 → t1s=0x00 → end=0x00`, `30.00 FPS`, `0.9855x`, no crash.
 - **Negative Control A (sig `0x0207dc28: be→bf`, 10 s):** `t0=0x00 → t1s=0x40 → end=0x40`, `30.00 FPS`, `0.9837x`, no crash.
 - **Negative Control B (align `0x0207dc17: 50→51`, 10 s):** `t0=0x00 → t1s=0x40 → end=0x40`, `29.95 FPS`, `0.9836x`, no crash.
@@ -82,7 +83,8 @@
 - **Post-guards (`v1.0.1`, `pid=1478`, 10 s):** `N=437`, **`43.63 FPS`**, `speed_real=0.9975`, `speed_fixed=0.9996`, `dt_max=30.57 ms`.
 - **Arranque en frío tras reinicio de consola (`v1.0.1`, `pid=76`, 30 s):** `N=1373`, **`45.77 FPS`**, `speed_real=0.9995`, `speed_fixed=0.9971`, `dt_max=79.50 ms`, `1/900` muestras `>50 ms`, `0/900` `>100 ms` (`flag=0x20`, `fliprate_remover.prx=False`). **Rest Mode:** sin verificar/por probar (la PS4 de pruebas se reinicia al pedir Modo Reposo).
 - **Velocidad ≈1x a 3 framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
-- **Degradación segura a 30 Hz:** `30.00–30.15 FPS`, `speed_fixed=0.9837–0.9938` (~1–2% coste clamp/CPU; ~2–3% medido en controles negativos a `30 Hz` `3.1 / 3.2` bajo carga con `dt_max=92.35–102.36 ms`).
+- **Degradación segura a 30 Hz y coste del clamp dependiente del framerate (`I1`):** `30.00–30.15 FPS`, `speed_fixed=0.9837–0.9938` (`~1–3%` de coste a `30 Hz` donde `dt ≈ 33.3 ms` roza el umbral `1/30f` en casi la mitad de frames; `~2–3%` medido en controles negativos a `30 Hz` `3.1 / 3.2` bajo carga con `dt_max=92.35–102.36 ms`). A `~40 FPS` (lectura atómica `1201/1201` `100.00%` cobertura), el clamp solo muerde `0.011%` (`3.346 ms` pérdida vs `3.342 ms` exceso del clamp, `gate_skip=0`, `[rax+0x34]=1.0`).
+- **Contador de presentes calibrado (`L1`, `d3d_base+0x49aee0`, *Zona Beta de la Cantera*, `pid=76`):** Gameplay 30 s (`46.43 FPS` `N/wall` vs `46.43 FPS` `Present/wall`, `diff=+0.00`) vs Pausa 30 s (`0.00 FPS` `N/wall` vs `59.94 FPS` `Present/wall`), confirmando límite CPU/simulación-bound.
 - **Rama forzada (`0x0207dc4b: 74→eb`, 15 s):** `t0=0x00 → t1s=0x00 → fin=0x00`, `30.00 FPS`, `0.9855x`, sin crash.
 - **Control Negativo A (firma `0x0207dc28: be→bf`, 10 s):** `t0=0x00 → t1s=0x40 → fin=0x40`, `30.00 FPS`, `0.9837x`, sin crash.
 - **Control Negativo B (alineación `0x0207dc17: 50→51`, 10 s):** `t0=0x00 → t1s=0x40 → fin=0x40`, `29.95 FPS`, `0.9836x`, sin crash.
