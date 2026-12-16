@@ -2,6 +2,8 @@
 
 🌐 [🇬🇧 English](#-english) | [🇪🇸 Español](#-español)
 
+> **Reference:** Core principles (Lessons 1–15) live in [`METHODOLOGY.md`](METHODOLOGY.md) — not duplicated here. Per-game data lives in [`patches/`](patches/).
+
 ---
 
 ## 🇬🇧 English
@@ -11,32 +13,77 @@
 - Target Game: `<TITLE>`, `<CUSAXXXXX>`, `<APP_VER>` (confirm via `0xBDDD0006` + `param.sfo`).
 - Mode: Offline, single-player, user-owned copy.
 
-### Phase 0 — Preparation (Read-Only)
+### S6 — Non-Negotiable Rules
+- **NEVER** publish a patch that leaves the game at `2x` or in slow motion.
+- **NEVER** trade visible image quality for marginal FPS gains (precedents: JF `ScreenPercentage` `100→50` = blurry image for `+3.65 FPS`; MM DRS marginal). Close with **fewer toggles** and honest limitations rather than degrading visuals.
+- **Resolution & mip bias:** ruled out upfront as a first option.
+- **One hypothesis at a time:** announce every write beforehand → `write_journal.jsonl` + readback (Lessons 4, 7).
+- **Bounded feasibility studies:** fixed time budget with hard abort (e.g. Dev Menu: 30 min max).
+- **No risky end-of-project `ptrace`/attach:** never risk hanging the process for a cosmetic confirmation at closure.
+
+### Phase 0 — Preparation & S8 Shortcuts (Read-Only)
 1. Check existing patches (`illusionyy/PS-Game-Patch`, issues/PRs, forums).
-2. Confirm `CMD_VERSION`, `CMD_FW_VERSION` (`900`), and `0xBDDD0006` (`pid`, `TitleID`, `app_ver`).
-3. Obtain decrypted ELF (`eboot.bin` + any `.prx` engine modules from `/mnt/sandbox/pfsmnt/<TitleID>-app0-patch0-union/`), record SHA-256 & size, and check `param.sfo` (`APP_VER`, `SYSTEM_VER`).
-4. Identify the **engine** before choosing a method (UE4 ≠ Insomniac ≠ Northlight ≠ Unity).
+2. Confirm `CMD_VERSION`, `CMD_FW_VERSION` (`900`), and `0xBDDD0006` (`pid`, `TitleID`, `app_ver`). Note: `foreground-app` can return a **homebrew** (`LAPY20009` = Itemzflow) — always verify `TitleID`, not just `pid`.
+3. Obtain **already-decrypted ELF** (`eboot.bin` + `.prx` modules) via GoldHEN FTP from `/mnt/sandbox/pfsmnt/<TitleID>-app0-patch0-union/` (**primary path**; LibOrbisPkg / Itemzflow only as fallback). Ghidra base `0x00400000` (no ASLR).
+4. **PowerShell globbing trap:** `.pkg` filenames with `[brackets]` or `(parens)` break PowerShell globbing — copy to a simple filename before extracting, and verify the `.pkg` hash before trusting patterns.
+5. Record ELF SHA-256 & size, and check real `param.sfo` (`APP_VER`, `SYSTEM_VER` — e.g. MM was `7.50`, not the `5.05` web tag).
+6. **Rest Mode caveat:** jailbroken consoles may reboot on Rest Mode (environment limit, not the patch). Discriminant is `pid_before == pid_after`; a success flag alone cannot distinguish resume from cold boot.
+7. Identify the **engine** before choosing a method (Lesson 2).
 
-### Phase 1 — Time / Frame Architecture (Read-Only)
-1. Locate strings, CVars, config tables, and time constants (`30.0f`, `60.0f`, `1/30`, `1/60`) in the **main loop** (filter out irrelevant subsystems).
-2. Identify the mechanism:
-   - **H1:** Logic uses real delta → only render cap needed.
-   - **H2:** Fixed step per frame (`1/30`) → update that step (or semi-fixed `min(real_dt, 1/30f)`).
-   - **H3:** Internal mode/enum (`FPS30`/`FPS60`) → switch to native 60 FPS mode.
-3. Use short-lived `DR0–DR3` read watchpoints only in calm/paused scenes (`attach → set → 1-3 hits → clear → detach`).
-4. Locate the engine's real frame delta & frame-counter struct: inspect **actual struct padding** (`cacacaca` gaps), validate the metric with an **arithmetic identity** / loss-budget check, measure `N_frames / wall` (CPU delta ≠ present-to-present), cross-check with GoldHEN's FPS overlay, and **abort if `N == 0`** (paused/loading).
+### S1 — Lever Triage Table (Classify Before Any A/B)
+Mandatory map columns: `address | value | consumer RIP | per-frame? | class`.
 
-### Phase 2 — Live Validation (One Hypothesis at a Time)
-- Announce every write beforehand; record in `write_journal.jsonl` with readback.
-- Verify: `~1x` speed (animations, physics, hit-stop/KO, audio sync), HUD/menus, and objective 30s measurements (explicitly note sampling rate & duration bias).
-- Never stack blind compensating writes; revert on regression.
+| Class | Real Example | XML-togglable? |
+| :--- | :--- | :--- |
+| Global scalar in `eboot.bin` read every frame | MM: `HibernateInstDrawDistance` `1280→640 m`, `HibernateInstOffScrDrawDistance` `300→150 m`, `MaxVFXGPUParticles` `32768→16384`, `AmbientAnimationFadeDistance` `128→64 m`, `MotionBlurEnable=0`. Control: `Streaming:Max StaticObject instantiations/frame` `0x0244ae08=50` (RIP `0x00a7a815`), `Hierarchy LOD:Distance scale` `0x0243f358=1.0` (RIP `0x00b910d5`). | **YES** |
+| Per-instance heap offset (`[rbx+0x28]`, `[rbx+0xc8]`) | Control: `Animation Max Distance` / `Fade Distance`. | **NO** |
+| Reflection registration (`r::Reflect` `0x00fdd310` / `0x0120ca23`) | Control: metadata registration, NOT a per-frame consumer. | **NO** (discard immediately) |
+| Value inside `.prx` module (`g_PRX=false` in `game_patch`) | Control: `coregame` / `bonsai` / `renderer` `.prx` limits. **Structural wall**, not lack of searching. | **NO** |
+| CVar overwritten by scalability (`sg.*` from `.pak` ini) | JF `r.MotionBlurQuality`: cold constructor patched to `00`, live value still `4` (inert). | **NO** |
 
-### Phase 3 — Persistence & Publication
-- Never put heap addresses in XML; patch static initializers or code consumers with **unique** `mask` patterns (`1` match).
-- If `eboot.bin` lacks a system import (e.g. `libSceVideoOut`), resolve the `.prx` base dynamically via `eboot` GOT + PRX GOT (`plugins.ini` is only read at GoldHEN boot or loader toggle).
-- Atomic multi-line toggles when required together; independent toggles for optional extras.
-- Cold-boot verify with read-only RAM checks (`0xBDDD0006` + code bytes + runtime/sentinel values).
-- Publish to `AJfiles/PS4-Patches-Games` (per-game folder, release with loose XML + `patch1.zip` in `illusion` layout, full bilingual EN/ES README & release notes, honest limitations & tester matrix).
+### S2 — String Sweep Rules
+- Search real **engine naming families** (substrings `"Streaming:"`, `"/frame"`, `"Max "`, case-insensitive) and **single tokens** (`"Animation"`, `"LOD"`, `"Update"`, `"Fade"`, `"Distance"`, `"Budget"`, `"Tick"`).
+- **Forbidden:** invented compound names (`"AnimationFade"`, `"UpdateBudget"`). `0` matches on invented names proves nothing.
+
+### S3 — Engine Playbooks
+- **UE4 (JF):** UTF-16LE `"t.MaxFPS"` → CVar global pointer → `UEngine::GetMaxFPS` → force `60.0` (reusable across 30-capped UE4 titles). Also check internal enum (`AJ5BattleGameSystem::BeginPlay` `FPSMode=FPS60`) — keep **atomic** with the cap. Canonical judge: `FApp::DeltaTime`. Check if logic is frame-tied (`speed = FPS/60`). Always check CVar **defaults** before building a toggle (`r.DefaultFeature.MotionBlur=0` out of the box).
+- **Insomniac (MM):** Float cap in `eboot` (`01.14` at same address as `01.09`, `0x039b6804` — port by semantics, never assume offset). Static `RenderPipeline` + DRS tables: DRS ladder MUST be **strictly decreasing** (equalizing steps crashes at init; `720p` hangs GPU; DRS lock marginal because 60 FPS already sits on `2304x1296`).
+- **Northlight (Control):** Cap is NOT in `eboot` — flip rate lives in `d3d_ps4_f.prx` (`d3d_base+0x2c01b`, `mov esi, 1`). Two Timelines with fixed `1/30` at `+0x18`. Solution: guarded one-shot hook from `eboot` via GOT (`[0x0231c650]-0x28750`) + semi-fixed `min(real_dt, 1/30f)`.
+- **Unity / Others:** No precedent yet — declare `"no precedent"` and apply **S1/S2**.
+
+### Phase 1 — Time / Frame Architecture & S4 Measurement Instruments (Read-Only)
+1. Locate strings, CVars, config tables, and time constants (`30.0f`, `60.0f`, `1/30`, `1/60`) in the **main loop**.
+2. Determine mechanism: **H1** real delta (render cap only) | **H2** fixed step `1/30` (or semi-fixed `min(real_dt, 1/30f)`) | **H3** internal `FPS30`/`FPS60` mode.
+3. **S4 — Measurement Instruments (by state):**
+   - **Gameplay:** `N_frames / wall` from engine frame counter + **single atomic `proc_read`** of the entire struct (never separate reads; cross-read skew fakes ~1 frame loss; Lesson 8).
+   - **Pause:** engine counter may be **gated** (Control `Timeline[1]+0x28` → `dN=0`). Use an un-gated **present counter** (Control `d3d_base+0x49aee0`), **calibrated** against `N/wall` in gameplay (`±1 FPS`) first.
+   - **Forbidden as judge:** `1/mean(CPU delta)`. Control `GameTime::Update` has no lower clamp (`2.18 ms = 459 FPS` catch-up) and runs twice per tick (Lesson 9).
+   - **Mandatory error bar:** `±1 frame/wall`. Any loss smaller than this bar is **indistinguishable from zero**.
+   - **1 s bucket guard (`dN > 0`):** a global `N > 0` guard misses mid-window pauses (`914` frames in `30 s` = `~20 s` active + `~10 s` paused).
+   - **Sampling:** counts are over **samples**, not frames; report rate, coverage (`900/1373 = 65.5%`), and duration bias. Any frame **longer** than the poll interval cannot be missed (long-frame census is complete).
+   - **Tautology vs real validation:** `residual = 0.000000` is tautological (`speed = Σfed/wall`). Real validation is the **loss budget**: `Σ max(0, dt - clamp) ≈ (speed_real - speed_fixed) × wall`.
+   - **Framerate-dependent clamp cost:** `~0.011%` at `40 FPS` vs `1–3%` at `30 Hz` (`dt ≈ 33.3 ms` hits threshold on nearly half of frames).
+
+### Phase 2 — Live Validation & S5 A/B Protocol
+- **S5 — Pre-Registered A/B Protocol:**
+  - Use a scene that **exercises** the lever (a static interior does not test streaming or LOD).
+  - Run an `A → B → C → A'` ladder with drift control: if `|A - A'| > 1.5 FPS`, window is invalid. If the series is **monotonic**, detrend the slope before attributing effect (Control: `A 38.17 / B 37.63 / C 37.53 / A' 37.07` → detrended `B -0.17`, `C +0.10 FPS`).
+  - Pre-registered PASS criteria (set **before** looking): `>= +3 FPS` mean AND `dt_max`/buckets not worse AND zero pop-in/missing floor. Fail any → revert and document with numbers.
+  - **Judge by the metric the mechanism affects:** a streaming cap smooths hitches (`dt_max`/p95 during traversal), not mean FPS (Lesson 12).
+  - Verify functionally that the write is **live** before accepting a null result (JF: user-confirmed blurry image). If unverified, write `"liveness not confirmed"`, not `"discarded"`.
+
+### Phase 3, S7 Cross-Build Portability & S9 Publication
+- **S7 — Cross-Build Portability:**
+  - `5` replaceable bytes ≠ compatible hook site: compare **stolen bytes** against what the code cave **re-executes** (Control `0x00a04c30`: `55 48 89 e5 41 56` vs cave expecting `41 56 53 50 48` → FAIL; Lesson 13).
+  - RW segment start can hold `SceKernelProcessParam` (`"ORBI"`, `0x58`). Place caves & flags in verified padding at the **END** of the segment (Lesson 14).
+  - Unguarded absolutes on a different build = code corruption/crash; `mask` + signature guard = **safe** degradation (`flag=0x40` → `30 FPS ~0.98x`). Split XML by region when builds diverge (`CrashTeamRacingEU-Orbis.xml` / `CrashTeamRacingUS-Orbis.xml`).
+  - `fpkg backport != retail`: layouts can diverge.
+- **S9 — Publication Checklist (see Lessons 11 & 15):**
+  - XML: lowercase hex, uppercase `TitleID`, `bytes` without spaces, `mask` with spaces, explicit `Offset`, distinct `Name` per toggle.
+  - `patch1.zip`: copy exact `illusion` layout (`patches/build.txt`, `patches/misc/patch_ver.txt`, `patches/patch_built.md`, `patches/xml/CUSAXXXXX.xml`), **zero** game binaries.
+  - Release & Repo: UTF-8 API + preflight + exact readback, ASCII titles, verify response `updated_at`, verify remote via `contents API?ref=main` & `git branch -r --contains <sha>` (never trust CDN-cached `raw`).
+  - Label every figure `MEASURED` / `DERIVED` / `EXPECTED`, separate measured vs expected range (Control: measured `37.07–51.27` vs expected `~35–55`), and include plain-language fallback: *"if still at 30 FPS after enabling, your build is unsupported: DISABLE the toggle and report it."*
+  - Upstream PRs: minimal diff, leave other entries untouched, exact filename (`MarvelsSpider-ManMilesMorales-Orbis.xml`), credits, honest limitations, tester matrix.
 
 ### Code Cave Robustness Checklist (if using an `eboot` → PRX GOT one-shot)
 - Verify free padding in the **static ELF file** (`p_filesz`..`aligned_end` for RX cave, `.bss` end for flag) with zero `.text` xrefs.
@@ -46,41 +93,109 @@
 - **Gate the call site:** place the hook inside the target state (e.g. active gameplay) so intro videos/menus remain untouched.
 - **Live proof:** test in **SLEEP (`0x20`) → write → baseline → TRIGGER (`0x00`)** order, plus **negative controls** (mutate signature & alignment) and **forced latent branch** test, with `N > 0` pause guard.
 
+### S10 — Dead-End Catalog
+| Game | Discarded Path | Evidence / Root Cause | Report |
+| :--- | :--- | :--- | :--- |
+| **MM** | DRS lock / static ladder edit / `720p` | Marginal gain (`60 FPS` already on `2304x1296`); equalizing ladder crashes init; `720p` GPU hang. | [`MM-01.14-report.md`](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
+| **JF** | Variable delta flag / `ScreenPercentage 50` / `MotionBlur` | Double dilation on hit-stop/KO; blurry `+3.65 FPS`; `DefaultFeature=0` + `sg.*` overwrites constructor. | [`JF-03.03-report.md`](patches/JumpForce/JF-03.03-report.md) |
+| **Control** | Fixed `1/60` / `fliprate_remover.prx` / FPKG / RPC / `0x0244ae08` / `0x0243f358` / `Anim`/`Fade` / Dev Menu | `FPS/60` slow-mo; avoided via GOT; unnecessary/non-persistent; `+0.23 FPS`; null after detrend; per-instance `r::Reflect`; layout divergence NO-GO. | [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) |
+
+### S11 — Genre Acceptance Tests
+- **Fighting (JF):** full battle ending in KO, normal hit-stop & freeze-frames, synced audio.
+- **Action (MM / Control):** fast traversal, heavy combat, long cutscene, intros/main menu, app suspend.
+- **Always:** HUD/menus & `~1x` game speed.
+
+### S12 — Deliverables & Real-Cases Annex
+Deliverables: cold-verified XML, per-game report, root `README.md` entry (EN+ES) with `Investigated & Discarded`, GitHub release + `patch1.zip`, optional upstream PR.
+
+| Game | Engine | Mechanism | Key Addresses | What Worked | What Didn't | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Miles Morales** (`CUSA17722 01.14`) | Insomniac | Float cap + `RenderPipeline` | `0x039b6804`, `RenderPipeline` | `60 FPS` + 5 perf toggles | DRS static ladder / `720p` | [README](patches/MarvelsSpiderManMilesMorales/README.md) · [Report](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
+| **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atomic 2-line `60 FPS` (`1x`) | Variable delta / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Report](patches/JumpForce/JF-03.03-report.md) |
+| **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Self-contained 3-line `60 FPS` (`1x`) | Fixed `1/60` / `.prx` CVars / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Report](patches/Control/Control-01.12-report.md) |
+
 ---
 
 ## 🇪🇸 Español
+
+> **Referencia:** Los principios base (Lecciones 1–15) viven en [`METHODOLOGY.md`](METHODOLOGY.md) — no se duplican aquí. Los datos por juego viven en [`patches/`](patches/).
 
 ### Entorno
 - Consola: PS4 Pro con jailbreak (GoldHEN), FW `9.00`, IP `192.168.20.39`, FTP `2121`, BinLoader `9090`, `ps4debug-NG` `744`.
 - Juego objetivo: `<TÍTULO>`, `<CUSAXXXXX>`, `<APP_VER>` (confirmar vía `0xBDDD0006` + `param.sfo`).
 - Modo: Offline, single-player, sobre copia propia.
 
-### Fase 0 — Preparación (Solo Lectura)
+### S6 — Reglas No Negociables
+- **NUNCA** publicar un parche que deje el juego a `2x` o en cámara lenta.
+- **NUNCA** cambiar calidad visible por ganancias marginales (precedentes: JF `ScreenPercentage` `100→50` = imagen borrosa por `+3.65 FPS`; MM DRS marginal). Se cierra con **menos toggles** y limitaciones honestas antes que degradar imagen.
+- **Resolución y mip bias:** descartados de entrada como primera opción.
+- **Una hipótesis a la vez:** aviso antes de cada escritura → `write_journal.jsonl` + readback (Lecciones 4, 7).
+- **Estudios de viabilidad acotados:** presupuesto fijo con aborto duro (ej. Dev Menu: 30 min máx).
+- **Sin `ptrace`/attach arriesgado al cierre:** no arriesgar colgar el proceso al final por una confirmación cosmética.
+
+### Fase 0 — Preparación y Atajos S8 (Solo Lectura)
 1. Revisar parches existentes (`illusionyy/PS-Game-Patch`, issues/PRs, foros).
-2. Confirmar `CMD_VERSION`, `CMD_FW_VERSION` (`900`) y `0xBDDD0006` (`pid`, `TitleID`, `app_ver`).
-3. Obtener ELF descifrado (`eboot.bin` + módulos `.prx` desde `/mnt/sandbox/pfsmnt/<TitleID>-app0-patch0-union/`), registrar SHA-256/tamaño y revisar `param.sfo` (`APP_VER`, `SYSTEM_VER`).
-4. Identificar el **motor** antes de elegir el método (UE4 ≠ Insomniac ≠ Northlight ≠ Unity).
+2. Confirmar `CMD_VERSION`, `CMD_FW_VERSION` (`900`) y `0xBDDD0006` (`pid`, `TitleID`, `app_ver`). Ojo: `foreground-app` puede devolver un **homebrew** (`LAPY20009` = Itemzflow) — verificar siempre `TitleID`, no solo `pid`.
+3. Obtener **ELF ya descifrado** (`eboot.bin` + `.prx`) por FTP de GoldHEN en `/mnt/sandbox/pfsmnt/<TitleID>-app0-patch0-union/` (**ruta primaria**; LibOrbisPkg / Itemzflow solo si falla). Base Ghidra `0x00400000` (sin ASLR).
+4. **Trampa de PowerShell:** nombres `.pkg` con `[corchetes]` o `(paréntesis)` rompen el globbing — copiar a nombre simple antes de extraer y verificar el hash del `.pkg` antes de confiar en patrones.
+5. Registrar SHA-256/tamaño y revisar `param.sfo` real (`APP_VER`, `SYSTEM_VER` — en MM era `7.50`, no el `5.05` de la etiqueta web).
+6. **Nota de Modo Reposo:** en entorno jailbreak puede reiniciar la consola (limitación de entorno, no del parche). El discriminante es `pid_before == pid_after`; un flag de éxito no distingue reanudación de arranque en frío.
+7. Identificar el **motor** antes de elegir el método (Lección 2).
 
-### Fase 1 — Arquitectura de Tiempo / Frames (Solo Lectura)
-1. Localizar strings, CVars, tablas de config y constantes de tiempo (`30.0f`, `60.0f`, `1/30`, `1/60`) en el **bucle principal** (filtrar subsistemas irrelevantes).
-2. Determinar el mecanismo:
-   - **H1:** Lógica con delta real → solo falta cap de render.
-   - **H2:** Paso fijo por frame (`1/30`) → actualizar ese paso (o semi-fijo `min(real_dt, 1/30f)`).
-   - **H3:** Modo/enum interno (`FPS30`/`FPS60`) → activar el camino nativo de 60 FPS.
-3. Watchpoints de lectura `DR0–DR3` solo en escena tranquila/pausa (`attach → set → 1-3 hits → limpiar → detach`).
-4. Localizar el delta real y contador de frames: comprobar el **padding real del struct** (`cacacaca`), validar la métrica con **identidad aritmética / presupuesto de pérdida**, medir `N_frames / wall` (delta CPU ≠ present-to-present), hacer cross-check con el overlay de GoldHEN y **abortar si `N == 0`** (pausa/carga).
+### S1 — Tabla de Triaje de Palancas (Clasificar Antes de Cualquier A/B)
+Columnas obligatorias en el mapa: `dirección | valor | RIP consumidor | ¿cada frame? | clase`.
 
-### Fase 2 — Validación en Vivo (Una Hipótesis a la Vez)
-- Aviso previo antes de cada escritura; registrar en `write_journal.jsonl` con readback.
-- Verificar: velocidad `~1x` (animaciones, físicas, hit-stop/KO, audio), HUD/menús y ventanas objetivas de 30 s (anotando tasa de muestreo y sesgo por duración).
-- Nunca apilar escrituras ciegas para compensar; revertir ante regresiones.
+| Clase | Ejemplo Real | ¿XML-togglable? |
+| :--- | :--- | :--- |
+| Escalar global en `eboot.bin` consumido cada frame | MM: `HibernateInstDrawDistance` `1280→640 m`, `HibernateInstOffScrDrawDistance` `300→150 m`, `MaxVFXGPUParticles` `32768→16384`, `AmbientAnimationFadeDistance` `128→64 m`, `MotionBlurEnable=0`. Control: `Streaming:Max StaticObject instantiations/frame` `0x0244ae08=50` (RIP `0x00a7a815`), `Hierarchy LOD:Distance scale` `0x0243f358=1.0` (RIP `0x00b910d5`). | **SÍ** |
+| Offset por instancia en heap (`[rbx+0x28]`, `[rbx+0xc8]`) | Control: `Animation Max Distance` / `Fade Distance`. | **NO** |
+| Registro de reflexión (`r::Reflect` `0x00fdd310` / `0x0120ca23`) | Control: metadata de reflexión, NO consumidor por frame. | **NO** (descartar de entrada) |
+| Valor en módulo `.prx` (`g_PRX=false` en `game_patch`) | Control: límites en `coregame` / `bonsai` / `renderer`. **Muro estructural**, no falta de búsqueda. | **NO** |
+| CVar pisado por escalabilidad (`sg.*` desde ini del `.pak`) | JF `r.MotionBlurQuality`: constructor en frío a `00`, valor vivo sigue en `4` (inerte). | **NO** |
 
-### Fase 3 — Persistencia y Publicación
-- Nunca poner direcciones heap en el XML; parchear inicializadores estáticos o consumidores con patrones `mask` **únicos** (`1` coincidencia).
-- Si `eboot.bin` no importa la API del sistema (ej. `libSceVideoOut`), resolver la base del `.prx` vía GOT de `eboot` + GOT del `.prx` (`plugins.ini` solo se lee al iniciar GoldHEN o recargar el loader).
-- Toggles atómicos multilínea cuando dependan entre sí; toggles independientes para extras.
-- Verificación en frío solo lectura (`0xBDDD0006` + bytes de código + valores/centinelas en RAM).
-- Publicar en `AJfiles/PS4-Patches-Games` (carpeta por juego, release con XML + `patch1.zip` layout `illusion`, README y notas bilingües ES/EN completas, limitaciones honestas y matriz de testers).
+### S2 — Barrido de Strings Correcto
+- Buscar la **familia de nomenclatura real** del motor (subcadenas `"Streaming:"`, `"/frame"`, `"Max "`, case-insensitive) y **tokens sueltos** (`"Animation"`, `"LOD"`, `"Update"`, `"Fade"`, `"Distance"`, `"Budget"`, `"Tick"`).
+- **Prohibido:** buscar nombres compuestos inventados (`"AnimationFade"`, `"UpdateBudget"`). `0` coincidencias con nombres inventados no descarta nada.
+
+### S3 — Playbooks por Motor
+- **UE4 (JF):** string UTF-16LE `"t.MaxFPS"` → puntero global del CVar → `UEngine::GetMaxFPS` → forzar `60.0` (reutilizable en cualquier UE4 capado a 30). Buscar enum interno (`AJ5BattleGameSystem::BeginPlay` `FPSMode=FPS60`) y hacerlo **atómico** con el cap. Juez canónico: `FApp::DeltaTime`. Comprobar si la lógica va atada a frame (`speed = FPS/60`). Verificar **defaults** antes de hacer toggle (`r.DefaultFeature.MotionBlur=0` de fábrica).
+- **Insomniac (MM):** cap float en `eboot` (`01.14` en la misma dirección que `01.09`, `0x039b6804` — portar por semántica, no asumir offset). Tablas estáticas `RenderPipeline` + DRS: la escalera DRS debe ser **estrictamente decreciente** (igualar escalones crashea en init; `720p` cuelga la GPU; DRS lock marginal porque a 60 FPS ya está en `2304x1296`).
+- **Northlight (Control):** el cap NO está en `eboot` — el flip rate vive en `d3d_ps4_f.prx` (`d3d_base+0x2c01b`, `mov esi, 1`). Dos Timelines con paso fijo `1/30` en `+0x18`. Solución: hook one-shot desde `eboot` vía GOT (`[0x0231c650]-0x28750`) + paso semi-fijo `min(real_dt, 1/30f)`.
+- **Unity / Otros:** sin caso propio todavía — declarar `"sin precedente"` y aplicar **S1/S2**.
+
+### Fase 1 — Arquitectura de Tiempo y S4 Instrumentos de Medida (Solo Lectura)
+1. Localizar strings, CVars, tablas de config y constantes de tiempo (`30.0f`, `60.0f`, `1/30`, `1/60`) en el **bucle principal**.
+2. Determinar mecanismo: **H1** delta real (solo cap de render) | **H2** paso fijo `1/30` (o semi-fijo `min(real_dt, 1/30f)`) | **H3** modo interno `FPS30`/`FPS60`.
+3. **S4 — Instrumentos de Medida (según estado):**
+   - **Gameplay:** `N_frames / wall` del contador de frames del motor + **una lectura `proc_read` atómica** del struct completo (nunca campos sueltos; el desfase simula pérdidas de ~1 frame; Lección 8).
+   - **Pausa:** el contador del motor puede **gatearse** (Control `Timeline[1]+0x28` → `dN=0`). Usar un contador de **presentes** no gateado (Control `d3d_base+0x49aee0`), **calibrado** antes contra `N/wall` en gameplay (`±1 FPS`).
+   - **Prohibido como juez:** `1/mean(delta de CPU)`. Control `GameTime::Update` sin clamp inferior (`2.18 ms = 459 FPS` catch-up) y llamado 2 veces por tick (Lección 9).
+   - **Barra de error obligatoria:** `±1 frame/wall`. Una pérdida menor es **indistinguible de cero**.
+   - **Guard por buckets de 1 s (`dN > 0`):** el guard global `N > 0` no detecta pausas a mitad de ventana (`914` frames en `30 s` = `~20 s` activos + `~10 s` en pausa).
+   - **Muestreo:** los counts son sobre **muestras**, no frames; declarar tasa, cobertura (`900/1373 = 65.5%`) y sesgo por duración. Un frame **más largo** que el intervalo de poll no puede perderse (censo completo de frames largos).
+   - **Tautología vs validación real:** `residuo = 0.000000` es tautológico (`speed = Σfed/wall`). La validación real es el **presupuesto de pérdida**: `Σ max(0, dt - clamp) ≈ (speed_real - speed_fixed) × wall`.
+   - **Coste del clamp dependiente del framerate:** `~0.011%` a `40 FPS` vs `1–3%` a `30 Hz` (`dt ≈ 33.3 ms` roza el umbral en casi la mitad de los frames).
+
+### Fase 2 — Validación en Vivo y S5 Protocolo A/B
+- **S5 — Protocolo A/B Pre-Registrado:**
+  - Escena que **ejercite** la palanca (un interior quieto no prueba streaming ni LOD).
+  - Escalera `A → B → C → A'` con control de deriva: si `|A - A'| > 1.5 FPS`, inválido. Si la serie es **monótona**, descontar la pendiente antes de atribuir efecto (Control: `A 38.17 / B 37.63 / C 37.53 / A' 37.07` → `B -0.17`, `C +0.10 FPS` tras detrend).
+  - Criterio fijado **antes** de mirar: `>= +3 FPS` de media Y sin empeorar `dt_max`/buckets Y sin pop-in/suelo ausente. Fallo en uno → revertir y documentar con números.
+  - **Juzgar por la métrica que el mecanismo afecta:** un cap de streaming suaviza tirones (`dt_max`/p95 en travesía), no sube la media (Lección 12).
+  - Verificar funcionalmente que el write está **vivo** antes de aceptar un nulo (JF: imagen borrosa confirmada por el usuario). Si no se confirma, escribir `"liveness no confirmada"`, no `"descartado"`.
+
+### Fase 3, S7 Portabilidad entre Builds y S9 Publicación
+- **S7 — Portabilidad entre Builds:**
+  - `5` bytes sustituibles ≠ sitio compatible: comparar bytes **robados** con los que el cave **re-ejecuta** (Control `0x00a04c30`: `55 48 89 e5 41 56` vs cave `41 56 53 50 48` → FAIL; Lección 13).
+  - El inicio del RW puede ser `SceKernelProcessParam` (`"ORBI"`, `0x58`). Cave y flag **siempre** en padding verificado del **final** del segmento (Lección 14).
+  - Absolutos sin guard en build distinto = corrupción/crash; `mask` + guard de firma = degradación **segura** (`flag=0x40` → `30 FPS ~0.98x`). Separar XML por región cuando divergen (`CrashTeamRacingEU-Orbis.xml` / `CrashTeamRacingUS-Orbis.xml`).
+  - `fpkg backport != retail`: el layout puede diferir.
+- **S9 — Checklist de Publicación (ver Lecciones 11 y 15):**
+  - XML: hex minúsculas, `TitleID` mayúsculas, `bytes` sin espacios, `mask` con espacios, `Offset` definido, `Name` distinto por toggle.
+  - `patch1.zip`: copiar layout real de `illusion` (`patches/build.txt`, `patches/misc/patch_ver.txt`, `patches/patch_built.md`, `patches/xml/CUSAXXXXX.xml`), **cero** binarios del juego.
+  - Release y Repo: API UTF-8 + preflight + readback exacto, títulos en ASCII, verificar `updated_at` de respuesta, verificar remoto vía `contents API?ref=main` y `git branch -r --contains <sha>` (nunca fiarse de `raw` cacheado).
+  - Etiquetar cada cifra `MEDIDO` / `DERIVADO` / `ESPERADO`, separar rango medido vs esperado (Control: medido `37.07–51.27` vs esperado `~35–55`), e incluir instrucción llana: *"si tras activar sigues a 30 FPS, tu build no está soportado: DESACTIVA el toggle y repórtalo."*
+  - PRs upstream: diff mínimo, entradas ajenas intactas, nombre exacto (`MarvelsSpider-ManMilesMorales-Orbis.xml`), créditos, limitaciones honestas, matriz de testers.
 
 ### Checklist de Robustez para Code Caves (`eboot` → PRX GOT one-shot)
 - Verificar padding libre en el **fichero ELF estático** (`p_filesz`..`aligned_end` para cave RX, fin de `.bss` para el flag) sin xrefs desde `.text`.
@@ -89,3 +204,24 @@
 - **Seguridad ABI y handle:** validar `handle != 0 && != -1`, preservar `xmm0`, registros callee-saved y alineación de pila de 16 B en el `call`.
 - **Gatear el call site:** colocar el hook en el estado objetivo (gameplay activo) para no disparar en intros/menús.
 - **Prueba en vivo:** orden **DORMITAR (`0x20`) → escribir → baseline → DISPARAR (`0x00`)**, más **controles negativos** (mutar firma y alineación) y **prueba de rama latente forzada**, con guard de pausa `N > 0`.
+
+### S10 — Catálogo de Caminos Muertos
+| Juego | Camino Descartado | Evidencia / Causa Raíz | Informe |
+| :--- | :--- | :--- | :--- |
+| **MM** | DRS lock / escalera estática / `720p` | Ganancia marginal (`60 FPS` ya en `2304x1296`); igualar escalera crashea init; `720p` cuelga GPU. | [`MM-01.14-report.md`](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
+| **JF** | Flag delta variable / `ScreenPercentage 50` / `MotionBlur` | Doble dilatación hit-stop/KO; borroso `+3.65 FPS`; `DefaultFeature=0` + `sg.*` pisa constructor. | [`JF-03.03-report.md`](patches/JumpForce/JF-03.03-report.md) |
+| **Control** | Paso `1/60` / `fliprate_remover.prx` / FPKG / RPC / `0x0244ae08` / `0x0243f358` / `Anim`/`Fade` / Dev Menu | Cámara lenta `FPS/60`; evitado vía GOT; innecesario/no persiste; `+0.23 FPS`; nulo tras detrend; `r::Reflect` por instancia; NO-GO por divergencia de layout. | [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) |
+
+### S11 — Tests de Aceptación por Género
+- **Lucha (JF):** batalla completa terminada por KO, hit-stop y freeze-frames normales, audio sincronizado.
+- **Acción (MM / Control):** travesía rápida, combate, cinemática larga, intros/menú principal, suspensión de app.
+- **Siempre:** HUD/menús y velocidad `~1x`.
+
+### S12 — Entregables y Anexo de Casos Reales
+Entregables: XML verificado en frío, informe por juego, entrada en `README.md` raíz (EN+ES) con `Investigado y Descartado`, release + `patch1.zip`, PR upstream opcional.
+
+| Juego | Motor | Mecanismo | Direcciones Clave | Qué Funcionó | Qué No | Enlaces |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Miles Morales** (`CUSA17722 01.14`) | Insomniac | Cap float + `RenderPipeline` | `0x039b6804`, `RenderPipeline` | `60 FPS` + 5 toggles perf | Escalera DRS / `720p` | [README](patches/MarvelsSpiderManMilesMorales/README.md) · [Informe](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
+| **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atómico 2 líneas `60 FPS` (`1x`) | Delta variable / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Informe](patches/JumpForce/JF-03.03-report.md) |
+| **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Autocontenido 3 líneas `60 FPS` (`1x`) | Paso `1/60` / CVars `.prx` / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Informe](patches/Control/Control-01.12-report.md) |
