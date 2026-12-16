@@ -96,6 +96,8 @@
 - **Control:**
   - *Fixed `1/60f` timestep (Option 1)*: **Discarded.** Causes `FPS/60` slow-motion whenever FPS drops below 60 (**DERIVED** `~0.68x` at ~41 FPS; earlier `0.9549/0.9288` logs came from a misaligned struct parser); replaced by semi-fixed `min(real_dt, 1/30f)`.
   - *`fliprate_remover.prx` plugin dependency*: **Avoided.** Resolved `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directly inside `eboot.bin` as a guarded one-shot hook.
+  - *Resolution / Bloom CVars (`D1`)*: **CPU-bound confirmed.** Pause (`60.09 FPS` via `GameTime+4`) vs Gameplay (`44.57 FPS`, `+15.52 FPS`) reflects `Timeline[1]` gating in Pause rather than a like-for-like GPU headroom delta; in active gameplay both `N/wall` (`39.33 FPS`) and `GameTime+4` (`39.43 FPS`) agree closely, confirming CPU-bound simulation/scene traversal limits.
+  - *`0x0244ae08` (`50 → 25`) (`D3`)*: **Discarded & reverted.** Live 30s A/B yielded `45.37 → 45.60 FPS` (`+0.23 FPS`, below the `+3.0 FPS` pre-registered threshold).
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -195,6 +197,8 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **Control:**
   - *Paso fijo `1/60f` (Opción 1)*: **Descartado.** Provoca cámara lenta `FPS/60` cuando los FPS bajan de 60 (cifras **DERIVADAS**: `~0.68x` a ~41 FPS; las lecturas previas `0.9549/0.9288` usaban un parser desalineado); sustituido por paso semi-fijo `min(real_dt, 1/30f)`.
   - *Dependencia del plugin `fliprate_remover.prx`*: **Evitada.** Se resuelve `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directamente desde `eboot.bin` con guard de firma/alineación.
+  - *CVars de resolución / Bloom (`D1`)*: **Confirmado CPU-bound.** La diferencia Pausa (`60.09 FPS` vía `GameTime+4`) vs Gameplay (`44.57 FPS`, `+15.52 FPS`) refleja que `Timeline[1]` se pausa en menú y no es una comparación *like-for-like*; en gameplay activo, `N/wall` (`39.33 FPS`) y `GameTime+4` (`39.43 FPS`) coinciden, confirmando cuello de botella en CPU.
+  - *`0x0244ae08` (`50 → 25`) (`D3`)*: **Descartado y revertido.** El A/B en vivo de 30 s dio `45.37 → 45.60 FPS` (`+0.23 FPS`, por debajo del umbral pre-registrado de `+3.0 FPS`).
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.

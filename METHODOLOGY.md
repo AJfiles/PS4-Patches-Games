@@ -23,6 +23,8 @@
     - Use **distinct sentinels** (`0x00` unattempted, `0x01–0x0F` retries, `0x10` exhausted, `0x20` success, `0x40` unsupported build) so cold verification never lies.
     - Guard alignment + build signature before dereferencing, validate handles (`!= 0 && != -1`), preserve `xmm0` & 16-byte stack alignment, and pass **negative controls** + **forced latent branch** tests.
     - Gate the call site on the target state (e.g., active gameplay) to avoid firing during intro videos/menus.
+    - Read timing accumulators (`Timeline[1]` `0x38` B) in a **single atomic `proc_read`** to eliminate cross-read snapshot skew, and report `±1/N` error bars.
+11. **UTF-8 API publishing (never trust Windows console codepages):** Never pass non-ASCII release/PR text (`—`, `ñ`, emojis) through PowerShell arguments, here-strings, or `chcp 850` pipes (which mangle UTF-8 into `ÔÇö` or `?`). Build payloads in Python (`PYTHONUTF8=1`, `ensure_ascii=False`, `encode("utf-8")`), pipe via `gh api --input -`, run a preflight check (`assert` expected UTF-8 chars & no mojibake), and verify exact `==` equality via API readback. Keep upstream PR titles pure ASCII.
 
 ---
 
@@ -42,3 +44,5 @@
     - Usar **centinelas distintos** (`0x00` sin intentar, `0x01–0x0F` reintentos, `0x10` agotado, `0x20` éxito, `0x40` build no soportado) para que la verificación en frío no mienta.
     - Incluir guard de alineación + firma antes de dereferenciar, validar handles (`!= 0 && != -1`), preservar `xmm0` y alineación de pila de 16 B, y superar **controles negativos** y **rama latente forzada**.
     - Colocar el call site gateado por estado (gameplay activo) para no disparar en vídeos de intro.
+    - Leer los acumuladores de tiempo (`Timeline[1]` `0x38` B) en **una única lectura `proc_read` atómica** para eliminar sesgos entre lecturas y reportar barras de error `±1/N`.
+11. **Publicación UTF-8 por API (no fiarse del codepage de consola Windows):** Nunca pases texto no-ASCII (`—`, `ñ`, emojis) por argumentos de PowerShell, here-strings o pipes `chcp 850` (corrompen UTF-8 en `ÔÇö` o `?`). Construye el payload en Python (`PYTHONUTF8=1`, `ensure_ascii=False`, `encode("utf-8")`), envíalo por `gh api --input -`, pasa un preflight (`assert` de caracteres esperados y sin mojibake) y verifica igualdad exacta `==` por readback de API. Mantén los títulos de PR upstream en ASCII puro.
