@@ -22,7 +22,7 @@ Control v1.0.1 provides **1 atomic 3-line `60 FPS (1x Speed / Self-Contained)` t
 - **FPS range:** ~35–55 FPS depending on scene (not locked 60 FPS).
 - **Cold-boot interior (`15 s`):** `N=735`, **`49.00 FPS`**, `speed_fixed = 1.0004`, `dt_max = 21.76 ms`, `0/450 >50 ms`.
 - **Post-guards (`10 s`):** `N=437`, **`43.63 FPS`**, `speed_fixed = 0.9996`, `dt_max = 30.57 ms`.
-- **Normal gameplay + movement (`30 s`, post-Rest Mode):** `N=1373`, **`45.77 FPS`**, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900 >50 ms`, `0/900 >100 ms` (`flag = 0x20`, `fliprate_remover.prx` absent).
+- **Cold boot after console reboot (`pid=76`, `30 s`):** `N=1373`, **`45.77 FPS`**, `speed_real = 0.9995`, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900` samples `>50 ms` (30 Hz sampling, ~65.5% coverage), `0/900` `>100 ms` (`flag = 0x20`, `fliprate_remover.prx` absent).
 - **~1x speed (`0.9785x–1.0004x`) measured at three framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
 - **Safe 30 Hz degradation:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% clamp/CPU delta cost under load; ~2–3% measured in `30 Hz` negative controls `3.1 / 3.2` under load with `dt_max = 92.35–102.36 ms`).
 - **Streaming hitch note:** Streaming hitch observed in the **discarded** fixed `1/60f` + plugin variant (`88/900` samples `>50 ms` at 60 Hz vs `0/900` at 30 Hz, same route). In `v1.0.1` (self-contained semi-fixed), normal gameplay with movement measured **`1/900 >50 ms`**, `0/900 >100 ms`, `dt_max = 79.50 ms` (original hitch did not reproduce; exact route was not re-tested).
@@ -60,7 +60,7 @@ Control v1.0.1 incluye **1 toggle atómico de 3 líneas `"60 FPS (1x Speed / Sel
 - **Rango de FPS:** ~35–55 FPS según escena (no 60 estables).
 - **Arranque en frío, interior (`15 s`):** `N=735`, **`49.00 FPS`**, `speed_fixed = 1.0004`, `dt_max = 21.76 ms`, `0/450 >50 ms`.
 - **Post-guards (`10 s`):** `N=437`, **`43.63 FPS`**, `speed_fixed = 0.9996`, `dt_max = 30.57 ms`.
-- **Juego normal con movimiento (`30 s`, post-Rest Mode):** `N=1373`, **`45.77 FPS`**, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900 >50 ms`, `0/900 >100 ms` (`flag = 0x20`, sin `fliprate_remover.prx`).
+- **Arranque en frío tras reinicio de consola (`pid=76`, `30 s`):** `N=1373`, **`45.77 FPS`**, `speed_real = 0.9995`, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900` muestras `>50 ms` (muestreo a 30 Hz, ~65.5% cobertura), `0/900` `>100 ms` (`flag = 0x20`, sin `fliprate_remover.prx`).
 - **Velocidad ≈1x (`0.9785x–1.0004x`) medida a tres framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
 - **Degradación segura a 30 Hz:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% de coste del clamp/delta CPU bajo carga; ~2–3% medido en los controles negativos a `30 Hz` `3.1 / 3.2` bajo carga con `dt_max = 92.35–102.36 ms`).
 - **Tirón de streaming:** Tirón de streaming observado en la variante **DESCARTADA** de paso fijo `1/60` + plugin (`88/900` muestras `>50 ms` a 60 Hz vs `0/900` a 30 Hz, misma ruta). En `v1.0.1` (paso semi-fijo autocontenido), juego normal con movimiento: **`1/900 >50 ms`**, `0/900 >100 ms`, `dt_max = 79.50 ms`. No se reprodujo el tirón original; no se reprobó la ruta exacta.
