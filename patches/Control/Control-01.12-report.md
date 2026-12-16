@@ -9,8 +9,8 @@
 - **TitleID / Version:** `CUSA11461` (`01.12`, US `UP4040-CUSA11461_00-CONTROL000000000`, fpkg backport; `CUSA11454` EU untested)
 - **Hardware / Firmware:** PS4 Pro, FW 9.00, GoldHEN, 1080p output
 - **Engine:** Remedy Northlight (`eboot.bin` + `rl_ps4_f.prx`, `d3d_ps4_f.prx`, `coregame_ps4_f.prx`, `bonsai_ps4_f.prx`)
-- **XML (`v1.0.1`):** `CUSA11461.xml` (`1896 B`, SHA-256 `31504fae41bae2efca710d8f752aac5d70d6b5592fd9760af79430a52e17a88f`)
-- **Release:** `control-01.12-v1.0.1` (`patch1.zip` `1471 B`, SHA-256 `fcd7529a545209d827f9bf6bb3d94187f16d14d0c5caade4b1608e1e09cc1b88`)
+- **XML (`v1.0.2`):** `CUSA11461.xml` (`1502 B`, SHA-256 `3871c6a8bc970464f631f74f3f469966bee7cf3c794a7cd19601ab9b1686a414`)
+- **Release:** `control-01.12-v1.0.1` (`patch1.zip` `1224 B`, SHA-256 `382e08d1eb59419fe9007cd6fc2da9fa502ffc69e2723fbe704464b1a23b1831`)
 
 ### 1. Root Cause & Clock Architecture
 1. **30 Hz FlipRate (`d3d_ps4_f.prx`):** `d3d_base + 0x2c01b` unconditionally executes `mov esi, 1` before `call 0x2c026` (`sceVideoOutSetFlipRate(handle, 1)`). `eboot.bin` has no `libSceVideoOut` import, and GoldHEN `game_patch` (`g_PRX = false`) only patches `eboot.bin`.
@@ -70,8 +70,8 @@
 - **TitleID / Versión:** `CUSA11461` (`01.12`, US `UP4040-CUSA11461_00-CONTROL000000000`, fpkg backport; `CUSA11454` EU sin probar)
 - **Hardware / Firmware:** PS4 Pro, FW 9.00, GoldHEN, salida 1080p
 - **Motor:** Remedy Northlight (`eboot.bin` + `rl_ps4_f.prx`, `d3d_ps4_f.prx`, `coregame_ps4_f.prx`, `bonsai_ps4_f.prx`)
-- **XML (`v1.0.1`):** `CUSA11461.xml` (`1896 B`, SHA-256 `31504fae41bae2efca710d8f752aac5d70d6b5592fd9760af79430a52e17a88f`)
-- **Release:** `control-01.12-v1.0.1` (`patch1.zip` `1471 B`, SHA-256 `fcd7529a545209d827f9bf6bb3d94187f16d14d0c5caade4b1608e1e09cc1b88`)
+- **XML (`v1.0.2`):** `CUSA11461.xml` (`1502 B`, SHA-256 `3871c6a8bc970464f631f74f3f469966bee7cf3c794a7cd19601ab9b1686a414`)
+- **Release:** `control-01.12-v1.0.1` (`patch1.zip` `1224 B`, SHA-256 `382e08d1eb59419fe9007cd6fc2da9fa502ffc69e2723fbe704464b1a23b1831`)
 
 ### 1. Causa Raíz y Arquitectura del Reloj
 1. **FlipRate a 30 Hz (`d3d_ps4_f.prx`):** `d3d_base + 0x2c01b` ejecuta incondicionalmente `mov esi, 1` antes de `call 0x2c026` (`sceVideoOutSetFlipRate(handle, 1)`). `eboot.bin` no importa `libSceVideoOut` y `game_patch` de GoldHEN (`g_PRX = false`) solo parchea `eboot.bin`.

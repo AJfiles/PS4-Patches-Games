@@ -1,7 +1,7 @@
 # Jump Force (`03.03`) — Technical Notes
 
 - **TitleIDs:** `CUSA11638` (EU, tested), `CUSA11625` (US, needs tester)
-- **XML:** [`CUSA11638.xml`](CUSA11638.xml)
+- **XML:** [`CUSA11638.xml`](CUSA11638.xml) (`919 B`, SHA-256 `f2c10ba4ca61240db9da19611e937e2339fd17d32391ed2520a9946251efd7af`)
 - **Release:** [`jf-03.03-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/jf-03.03-v1.0)
 
 ## Technical Details (EN)

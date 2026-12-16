@@ -8,10 +8,10 @@
         <ID>CUSA18748</ID>
     </TitleID>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="60 FPS Unlock"
-              Note="Port by AJ of illusion's 01.09 patch. Unlocks framerate to 60 FPS. / Port de AJ del parche 01.09 de illusion. Desbloquea el framerate a 60 FPS."
+              Name="60 FPS Unlock / Desbloquear 60 FPS"
+              Note="Unlocks 60 FPS. Port of illusion's 01.09 patch. / Desbloquea 60 FPS. Port del parche 01.09 de illusion."
               Author="AJ, illusion"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
@@ -19,10 +19,10 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="Disable Motion Blur"
-              Note="Disables motion blur for a cleaner image. / Desactiva el desenfoque de movimiento para una imagen más limpia."
+              Name="Disable Motion Blur / Desactivar desenfoque de movimiento"
+              Note="Turns off motion blur. / Desactiva el desenfoque de movimiento."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
@@ -31,10 +31,10 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="Reduce Draw Distance (640m)"
-              Note="Reduces hibernation draw distance (1280m to 640m) to improve CPU and streaming. / Reduce distancia de dibujo de hibernación (1280m a 640m) para mejorar CPU y streaming."
+              Name="Reduce Draw Distance (640m) / Reducir distancia de dibujado (640m)"
+              Note="Draw distance 1280m to 640m: fewer stutters. / Distancia de dibujado 1280m a 640m: menos tirones."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
@@ -44,10 +44,10 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="Reduce Off-Screen Draw Distance (150m)"
-              Note="Halves off-screen hibernation draw distance (300m to 150m) to cut CPU/IO stutters without reducing visible city life. / Reduce a la mitad distancia fuera de cámara (300m a 150m) para eliminar tirones sin vaciar la ciudad."
+              Name="Reduce Off-Screen Draw Distance (150m) / Reducir distancia fuera de pantalla (150m)"
+              Note="Off-screen distance 300m to 150m: fewer stutters. / Distancia fuera de pantalla 300m a 150m: menos tirones."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
@@ -57,10 +57,10 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="Reduce GPU Particles"
-              Note="Lowers max VFX GPU particles (32768 to 16384) for better combat framerate. / Reduce máximo de partículas VFX GPU (32768 a 16384) para mejorar FPS en combate."
+              Name="Reduce GPU Particles / Reducir partículas GPU"
+              Note="GPU particles 32768 to 16384: more FPS in combat. / Partículas GPU 32768 a 16384: más FPS en combate."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
@@ -69,10 +69,10 @@
         </PatchList>
     </Metadata>
     <Metadata Title="Marvel's Spider-Man Miles Morales"
-              Name="Reduce Ambient Animation Distance (64m)"
-              Note="Halves distant NPC ambient animation fade distance (128m to 64m) to ease city CPU load. / Reduce a la mitad distancia de animación ambiental de NPCs (128m a 64m) para aliviar CPU."
+              Name="Reduce Ambient Animation Distance (64m) / Reducir animación ambiental (64m)"
+              Note="Distant NPC animation 128m to 64m: less CPU load. / Animación de NPCs lejanos 128m a 64m: menos CPU."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>

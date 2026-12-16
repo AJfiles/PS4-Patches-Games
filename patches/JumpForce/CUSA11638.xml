@@ -5,10 +5,10 @@
         <ID>CUSA11625</ID>
     </TitleID>
     <Metadata Title="JUMP FORCE"
-              Name="60 FPS"
-              Note="Unlocks 60 FPS and sets battle FPSMode=FPS60 (1x speed). Battle logic is frame-tied: game speed = FPS/60. Measured averages 0.92x-1.00x depending on scene; brief dips during heavy effects (min ~33 FPS = ~0.55x). / Desbloquea 60 FPS y fija FPSMode=FPS60 (velocidad 1x). Lógica atada a frame: velocidad = FPS/60. Media medida 0.92x-1.00x según escena; caídas breves en efectos pesados (mín ~33 FPS = ~0.55x)."
+              Name="60 FPS (1x Speed) / 60 FPS (velocidad 1x)"
+              Note="Unlocks 60 FPS at 1x speed. Below 60 FPS the game slows proportionally. / Desbloquea 60 FPS a velocidad 1x. Bajo 60 FPS el juego se ralentiza."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>

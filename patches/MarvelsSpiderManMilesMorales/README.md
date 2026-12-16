@@ -1,7 +1,7 @@
 # Marvel's Spider-Man: Miles Morales (`01.14`) — Technical Notes
 
 - **TitleIDs:** `CUSA17722` (tested), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748`
-- **XML:** [`CUSA17722.xml`](CUSA17722.xml)
+- **XML:** [`CUSA17722.xml`](CUSA17722.xml) (`4771 B`, SHA-256 `39abbae43a43fecf1b2534cc77660a6210493ce2cf0d3e59175f5d09c67a2f03`)
 - **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0)
 
 ## Technical Details (EN)

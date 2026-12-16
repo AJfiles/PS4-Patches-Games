@@ -4,10 +4,10 @@
         <ID>CUSA11461</ID>
     </TitleID>
     <Metadata Title="Control"
-              Name="60 FPS (1x Speed / Self-Contained)"
-              Note="Unlocks 30 Hz flip rate via hardened one-shot eboot->d3d GOT hook (signature + alignment guarded, no plugin needed) and uses semi-fixed timestep min(real_dt, 1/30f) on Timeline[1..2] for 1x speed at any FPS >= 30. Verified on 01.12 only (PS4 Pro ~38-51 FPS depending on scene). / Desbloquea flip rate de 30 Hz desde eboot (con guard de firma/alineación, sin plugin) y usa paso semi-fijo min(real_dt, 1/30f) en Timeline[1..2] para velocidad 1x a cualquier FPS >= 30. Verificado solo en 01.12 (PS4 Pro ~38-51 FPS según escena)."
+              Name="60 FPS (1x, No Plugin) / 60 FPS (1x, sin plugin)"
+              Note="Unlocks 60 FPS at 1x speed, no plugin needed (~35-55 FPS). / Desbloquea 60 FPS a velocidad 1x, sin plugin (~35-55 FPS)."
               Author="AJ"
-              PatchVer="1.0.1"
+              PatchVer="1.0.2"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>

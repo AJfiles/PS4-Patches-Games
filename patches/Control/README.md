@@ -2,7 +2,7 @@
 
 - **TitleID:** `CUSA11461` (US, tested) — `CUSA11454` (EU, untested)
 - **Tested Version:** `01.12` only (`AppVer="mask"`)
-- **XML:** [`CUSA11461.xml`](CUSA11461.xml) (`1896 B`, SHA-256 `31504fae41bae2efca710d8f752aac5d70d6b5592fd9760af79430a52e17a88f`)
+- **XML:** [`CUSA11461.xml`](CUSA11461.xml) (`1502 B`, SHA-256 `3871c6a8bc970464f631f74f3f469966bee7cf3c794a7cd19601ab9b1686a414`)
 - **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1)
 
 ## 🇬🇧 Technical Details (EN)
