@@ -25,6 +25,8 @@
     - Gate the call site on the target state (e.g., active gameplay) to avoid firing during intro videos/menus.
     - Read timing accumulators (`Timeline[1]` `0x38` B) in a **single atomic `proc_read`** to eliminate cross-read snapshot skew, and report `±1/N` error bars.
 11. **UTF-8 API publishing (never trust Windows console codepages):** Never pass non-ASCII release/PR text (`—`, `ñ`, emojis) through PowerShell arguments, here-strings, or `chcp 850` pipes (which mangle UTF-8 into `ÔÇö` or `?`). Build payloads in Python (`PYTHONUTF8=1`, `ensure_ascii=False`, `encode("utf-8")`), pipe via `gh api --input -`, run a preflight check (`assert` expected UTF-8 chars & no mojibake), and verify exact `==` equality via API readback. Keep upstream PR titles pure ASCII.
+12. **Judge a lever by the metric its mechanism affects:** A streaming instantiation cap smooths hitches rather than raising average FPS: judging it by mean FPS was a category error (`dt_max`/p95 during heavy traversal was the right judge).
+13. **5 replaceable bytes ≠ compatible hook site:** Always compare the stolen bytes against what the code cave re-executes. Absolute-address patches do not survive build/backport divergence; `mask` + signature guards do. When builds diverge, split the XML by region (precedent: `CrashTeamRacingEU/US`) rather than sharing `<TitleID>`.
 
 ---
 
@@ -46,3 +48,5 @@
     - Colocar el call site gateado por estado (gameplay activo) para no disparar en vídeos de intro.
     - Leer los acumuladores de tiempo (`Timeline[1]` `0x38` B) en **una única lectura `proc_read` atómica** para eliminar sesgos entre lecturas y reportar barras de error `±1/N`.
 11. **Publicación UTF-8 por API (no fiarse del codepage de consola Windows):** Nunca pases texto no-ASCII (`—`, `ñ`, emojis) por argumentos de PowerShell, here-strings o pipes `chcp 850` (corrompen UTF-8 en `ÔÇö` o `?`). Construye el payload en Python (`PYTHONUTF8=1`, `ensure_ascii=False`, `encode("utf-8")`), envíalo por `gh api --input -`, pasa un preflight (`assert` de caracteres esperados y sin mojibake) y verifica igualdad exacta `==` por readback de API. Mantén los títulos de PR upstream en ASCII puro.
+12. **Juzga una palanca por la métrica que su mecanismo afecta:** El cap de streaming suaviza tirones, no sube la media: juzgarlo por FPS medios fue un error de categoría (`dt_max`/p95 en travesía era el juez correcto).
+13. **Un sitio de 5 bytes sustituibles NO es un sitio compatible:** Compara siempre los bytes robados con los que el code cave re-ejecuta. Los parches de direcciones absolutas no sobreviven a divergencia de build/backport; `mask` + guard de firma sí. Cuando los builds divergen, se separa el XML por región (precedente `CrashTeamRacingEU/US`), no se comparte `<TitleID>`.
