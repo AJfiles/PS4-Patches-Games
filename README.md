@@ -74,14 +74,14 @@
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11625` (US), Base PS4, and retail `03.03` need testers.
 
 #### 3. Control (`01.12`)
-- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Folder & Technical README:** [`patches/Control/`](patches/Control/README.md)
+- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Folder & Technical README:** [`patches/Control/`](patches/Control/README.md) | **Full Report:** [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) | **Brief Template:** [`BRIEF-TEMPLATE.md`](BRIEF-TEMPLATE.md)
 - **TitleIDs:** `CUSA11461` (US, tested), `CUSA11454` (EU, untested) (`AppVer="mask"`, **verified on `01.12` only**)
 
 | Toggle | What it does | What to expect | Cost / trade-off |
 | :--- | :--- | :--- | :--- |
 | **60 FPS (1x Speed / Self-Contained)** *(atomic 3-line toggle)* | Unlocks 30 Hz flip rate via hardened one-shot `eboot`→`d3d` GOT hook (no plugin needed) + semi-fixed `min(real_dt, 1/30f)` on `Timeline[1..2]` | ~35–55 FPS depending on scene on PS4 Pro at 1.00x speed (`49.00 FPS` interior, `45.77 FPS` movement); intros/menu stay at 30 Hz by design | Hardware limits keep Pro below locked 60 FPS; drops below 30 FPS slow logic proportionally (~1–3% clamp cost on hitches) |
 
-- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):** Cold-boot interior `49.00 FPS` (`1.0004x`, `0/450 >50ms`), normal gameplay + movement `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), Rest Mode + app suspend + long cutscene verified (`flag=0x20`). Safe 30 Hz degradation: `30.00–30.15 FPS` (`0.9837–0.9938x`).
+- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):** Cold-boot interior `49.00 FPS` (`1.0004x`, `0/450 >50ms`), normal gameplay + movement `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), app suspend + long cutscene verified (`flag=0x20`; Rest Mode unverified). Safe 30 Hz degradation: `30.00–30.15 FPS` (`0.9837–0.9938x`).
 - **⚠️ Limitations:** Intro/logo videos & main menu stay at **30 Hz by design**. If `videoOut` is reopened mid-session (e.g. system video setting change), the one-shot does not re-apply. Fail-safe: if Line 3 anchor is missing on another build, `game_patch` skips Line 3 → safe 30 FPS at ~0.98x. If animations ever run at 2x, disable the toggle and report it.
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
 
@@ -173,14 +173,14 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **🧪 Probado / Sin probar:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11625` (US), PS4 base ni retail `03.03`.
 
 #### 3. Control (`01.12`)
-- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Carpeta y README técnico:** [`patches/Control/`](patches/Control/README.md)
+- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Carpeta y README técnico:** [`patches/Control/`](patches/Control/README.md) | **Informe completo:** [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) | **Plantilla de Brief:** [`BRIEF-TEMPLATE.md`](BRIEF-TEMPLATE.md)
 - **TitleIDs:** `CUSA11461` (US, probado), `CUSA11454` (EU, sin probar) (`AppVer="mask"`, **verificado solo en `01.12`**)
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |
 | :--- | :--- | :--- | :--- |
 | **60 FPS (1x Speed / Self-Contained)** *(toggle atómico de 3 líneas)* | Desbloquea el flip rate de 30 Hz mediante hook one-shot endurecido `eboot`→`d3d` GOT (sin plugin) + paso semi-fijo `min(real_dt, 1/30f)` en `Timeline[1..2]` | ~35–55 FPS según escena en PS4 Pro a velocidad `1.00x` (`49.00 FPS` interior, `45.77 FPS` en movimiento); intros/menú quedan a 30 Hz por diseño | Límites de hardware mantienen la Pro bajo 60 FPS; caídas bajo 30 FPS ralentizan proporcionalmente (~1–3% de coste del clamp en tirones) |
 
-- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Interior en frío `49.00 FPS` (`1.0004x`, `0/450 >50ms`), juego normal con movimiento `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), Rest Mode + suspensión de app + cinemática larga verificados (`flag=0x20`). Degradación segura a 30 Hz: `30.00–30.15 FPS` (`0.9837–0.9938x`).
+- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Interior en frío `49.00 FPS` (`1.0004x`, `0/450 >50ms`), juego normal con movimiento `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), suspensión de app + cinemática larga verificados (`flag=0x20`; Rest Mode sin verificar). Degradación segura a 30 Hz: `30.00–30.15 FPS` (`0.9837–0.9938x`).
 - **⚠️ Limitaciones:** Intros/vídeos/menú principal quedan a **30 Hz por diseño**. Si el juego reabriera `videoOut` (cambio de ajustes de vídeo del sistema en caliente), el one-shot no se re-aplica. Fail-safe: si falta el ancla de la línea 3 en otro build, `game_patch` salta solo esa línea → 30 FPS seguros a ~0.98x. Si las animaciones fueran a 2x, desactiva el toggle y repórtalo.
 - **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
 

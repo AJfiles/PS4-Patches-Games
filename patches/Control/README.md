@@ -23,10 +23,10 @@ Control v1.0.1 provides **1 atomic 3-line `60 FPS (1x Speed / Self-Contained)` t
 - **Cold-boot interior (`15 s`):** `N=735`, **`49.00 FPS`**, `speed_fixed = 1.0004`, `dt_max = 21.76 ms`, `0/450 >50 ms`.
 - **Post-guards (`10 s`):** `N=437`, **`43.63 FPS`**, `speed_fixed = 0.9996`, `dt_max = 30.57 ms`.
 - **Normal gameplay + movement (`30 s`, post-Rest Mode):** `N=1373`, **`45.77 FPS`**, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900 >50 ms`, `0/900 >100 ms` (`flag = 0x20`, `fliprate_remover.prx` absent).
-- **1x speed verified at three framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
-- **Safe 30 Hz degradation:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% clamp/CPU delta cost under load; ~2–3% on `92–102 ms` hitches).
+- **~1x speed (`0.9785x–1.0004x`) measured at three framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
+- **Safe 30 Hz degradation:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% clamp/CPU delta cost under load; ~2–3% measured in `30 Hz` negative controls `3.1 / 3.2` under load with `dt_max = 92.35–102.36 ms`).
 - **Streaming hitch note:** Streaming hitch observed in the **discarded** fixed `1/60f` + plugin variant (`88/900` samples `>50 ms` at 60 Hz vs `0/900` at 30 Hz, same route). In `v1.0.1` (self-contained semi-fixed), normal gameplay with movement measured **`1/900 >50 ms`**, `0/900 >100 ms`, `dt_max = 79.50 ms` (original hitch did not reproduce; exact route was not re-tested).
-- **Tested functional cases:** Intro/logo videos & main menu (`30 Hz` by design, normal speed/audio), PS4 menu app suspend + resume (`flag = 0x20`, `>30 FPS`), console Rest Mode + resume (`flag = 0x20`, `>30 FPS`), long cutscene + return (`>30 FPS`, 1x speed, limited cutscene sample).
+- **Tested functional cases:** Intro/logo videos & main menu (`30 Hz` by design, normal speed/audio), PS4 menu app suspend + resume (`flag = 0x20`, `>30 FPS`), long cutscene + return (`>30 FPS`, 1x speed, limited cutscene sample). **Rest Mode:** unverified/untested (test PS4 rebooted on Rest Mode instead of suspending).
 
 ### Limitations & Fail-Safe
 - Intro videos, main menu, and loading remain at **30 Hz by design** (call site gated to active gameplay; keeps video/audio normal).
@@ -61,10 +61,10 @@ Control v1.0.1 incluye **1 toggle atómico de 3 líneas `"60 FPS (1x Speed / Sel
 - **Arranque en frío, interior (`15 s`):** `N=735`, **`49.00 FPS`**, `speed_fixed = 1.0004`, `dt_max = 21.76 ms`, `0/450 >50 ms`.
 - **Post-guards (`10 s`):** `N=437`, **`43.63 FPS`**, `speed_fixed = 0.9996`, `dt_max = 30.57 ms`.
 - **Juego normal con movimiento (`30 s`, post-Rest Mode):** `N=1373`, **`45.77 FPS`**, `speed_fixed = 0.9971`, `dt_max = 79.50 ms`, `1/900 >50 ms`, `0/900 >100 ms` (`flag = 0x20`, sin `fliprate_remover.prx`).
-- **Velocidad 1x a tres framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
-- **Degradación segura a 30 Hz:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% de coste del clamp/delta CPU bajo carga; ~2–3% en tirones de `92–102 ms`).
+- **Velocidad ≈1x (`0.9785x–1.0004x`) medida a tres framerates:** `30.07 FPS` (`0.9785x`), `38.40 FPS` (`0.9956x`), `51.27 FPS` (`1.0004x`).
+- **Degradación segura a 30 Hz:** `30.00–30.15 FPS`, `speed_fixed = 0.9837–0.9938` (~1–2% de coste del clamp/delta CPU bajo carga; ~2–3% medido en los controles negativos a `30 Hz` `3.1 / 3.2` bajo carga con `dt_max = 92.35–102.36 ms`).
 - **Tirón de streaming:** Tirón de streaming observado en la variante **DESCARTADA** de paso fijo `1/60` + plugin (`88/900` muestras `>50 ms` a 60 Hz vs `0/900` a 30 Hz, misma ruta). En `v1.0.1` (paso semi-fijo autocontenido), juego normal con movimiento: **`1/900 >50 ms`**, `0/900 >100 ms`, `dt_max = 79.50 ms`. No se reprodujo el tirón original; no se reprobó la ruta exacta.
-- **Casos funcionales probados:** Intros/vídeos/menú principal (`30 Hz` por diseño, velocidad y audio normales), suspensión de app en menú PS4 (`flag = 0x20`, `>30 FPS`), Rest Mode de consola + reanudación (`flag = 0x20`, `>30 FPS`), cinemática larga + vuelta (`>30 FPS`, velocidad 1x, muestra limitada de cinemáticas).
+- **Casos funcionales probados:** Intros/vídeos/menú principal (`30 Hz` por diseño, velocidad y audio normales), suspensión de app en menú PS4 (`flag = 0x20`, `>30 FPS`), cinemática larga + vuelta (`>30 FPS`, velocidad 1x, muestra limitada de cinemáticas). **Rest Mode:** sin verificar/por probar (la PS4 de pruebas se reinició al intentar Modo Reposo).
 
 ### Limitaciones y Fail-Safe
 - Intros, vídeos de logo, menú principal y carga permanecen a **30 Hz por diseño**.
