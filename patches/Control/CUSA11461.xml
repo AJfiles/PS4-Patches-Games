@@ -5,15 +5,15 @@
     </TitleID>
     <Metadata Title="Control"
               Name="60 FPS (1x Speed / Self-Contained)"
-              Note="Unlocks 30 Hz flip rate via one-shot eboot->d3d GOT hook (no fliprate_remover.prx needed) and uses semi-fixed timestep min(real_dt, 1/30f) on Timeline[1] and Timeline[2] for 1x speed at any FPS >= 30. Measured ~40-50 FPS on PS4 Pro. / Desbloquea el flip rate de 30 Hz desde eboot (sin fliprate_remover.prx) y usa paso semi-fijo min(real_dt, 1/30f) en Timeline[1] y Timeline[2] para velocidad 1x a cualquier FPS >= 30. Medido ~40-50 FPS en PS4 Pro."
+              Note="Unlocks 30 Hz flip rate via hardened one-shot eboot->d3d GOT hook (signature + alignment guarded, no plugin needed) and uses semi-fixed timestep min(real_dt, 1/30f) on Timeline[1..2] for 1x speed at any FPS >= 30. Verified on 01.12 only (PS4 Pro ~38-51 FPS depending on scene). / Desbloquea flip rate de 30 Hz desde eboot (con guard de firma/alineación, sin plugin) y usa paso semi-fijo min(real_dt, 1/30f) en Timeline[1..2] para velocidad 1x a cualquier FPS >= 30. Verificado solo en 01.12 (PS4 Pro ~38-51 FPS según escena)."
               Author="AJ"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>
             <Line Type="mask" Address="c5 fa 10 43 28 c5 fa 11 85 a0 fd ff ff e8 41 88 c5 00 c5 fa 10 85 a0 fd ff ff c5 fa 59 40 34" Value="e84e88c500c5fa10400cc5fa5d05d15ac600c5fa594034e807532801909090" Offset="0"/>
             <Line Type="mask" Address="c4 c1 7a 10 4e 30 bf 02 00 00 00 c4 e1 e3 2a 00 c5 fa 11 4d c0 c5 fb 11 45 b8 e8 bd 83 c5 00 c5 fa 10 45 c0 4c 89 7d a8 c5 fa 59 40 34" Value="bf02000000c4e1e32a00c5fb1145b84c897da8e8c483c500c5fa10400cc5fa5d054756c600c5fa594034909090" Offset="0"/>
-            <Line Type="mask" Address="4c ff ff ff b8 b9 ac ff 60 ff ff ff 08 ba ac ff 84 ff ff ff 18 ba ac ff 98 ff ff ff 28 ba ac ff ac ff ff ff d8 bb ac ff dc ff ff ff" Value="803df9cf3f00007546488b0540ea29004885c0743a482d50870200488b8828b049004885c974288b790485ff7421c605cbcf3f00014883ec08c5fa11042431f6ff90a0192000c5fa1004244883c408c3" Offset="+240"/>
+            <Line Type="mask" Address="4c ff ff ff b8 b9 ac ff 60 ff ff ff 08 ba ac ff 84 ff ff ff 18 ba ac ff 98 ff ff ff 28 ba ac ff ac ff ff ff d8 bb ac ff dc ff ff ff" Value="803df9cf3f0010737e488b0540ea29004885c07472482d50870200a9ff0f0000755d81b81bc00200be010000755181b81ec00200000089c77545488b8828b049004885c974388b790485ff743183ffff742c4883ec08c5fa11042431f6ff90a0192000c5fa1004244883c40885c07407fe058acf3f00c3c60582cf3f0020c3c6057acf3f0040c3c3" Offset="+240"/>
         </PatchList>
     </Metadata>
 </Patch>

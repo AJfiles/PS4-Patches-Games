@@ -22,7 +22,7 @@
 ### 📋 Requirements
 - Jailbroken PS4 with **GoldHEN**
 - **PS4 Cheats Manager >= 1.0.3** (XML patch support)
-- **Plugins / Patch Engine enabled** in GoldHEN settings (*GoldHEN → Plugin Settings / Enable Plugins*)
+- **Plugins / Patch Engine enabled** in GoldHEN settings (*GoldHEN → Plugin Settings / Enable Plugins*, required for `game_patch.prx`; *Control* requires **no** additional plugin)
 
 ### 💾 Installation
 - **Method A — FTP (single XML):**
@@ -74,15 +74,15 @@
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11625` (US), Base PS4, and retail `03.03` need testers.
 
 #### 3. Control (`01.12`)
-- **Release:** [`control-01.12-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0) | **Folder & Technical README:** [`patches/Control/`](patches/Control/README.md)
-- **TitleIDs:** `CUSA11461` (US, tested), `CUSA11454` (EU, untested) (`mask`)
+- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Folder & Technical README:** [`patches/Control/`](patches/Control/README.md)
+- **TitleIDs:** `CUSA11461` (US, tested), `CUSA11454` (EU, untested) (`AppVer="mask"`, **verified on `01.12` only**)
 
 | Toggle | What it does | What to expect | Cost / trade-off |
 | :--- | :--- | :--- | :--- |
-| **60 FPS (1x Speed / Self-Contained)** *(atomic 3-line toggle)* | Unlocks 30 Hz flip rate via one-shot `eboot`→`d3d` GOT hook (no plugin needed) + semi-fixed `min(real_dt, 1/30f)` on `Timeline[1..2]` | ~40–50 FPS on PS4 Pro with 1.00x game speed across interiors, combat, traversal, physics, and cutscenes | GPU/CPU limits keep Pro below 60 FPS; drops below 30 FPS slow logic proportionally |
+| **60 FPS (1x Speed / Self-Contained)** *(atomic 3-line toggle)* | Unlocks 30 Hz flip rate via hardened one-shot `eboot`→`d3d` GOT hook (no plugin needed) + semi-fixed `min(real_dt, 1/30f)` on `Timeline[1..2]` | ~35–55 FPS depending on scene on PS4 Pro at 1.00x speed (`49.00 FPS` interior, `45.77 FPS` movement); intros/menu stay at 30 Hz by design | Hardware limits keep Pro below locked 60 FPS; drops below 30 FPS slow logic proportionally (~1–3% clamp cost on hitches) |
 
-- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):** Cold-boot verified (`fliprate_remover.prx` disabled): `44.13 FPS` avg (`1.00x`). 30s scenes: Interior `40.63 FPS` (`0.9981x`), Combat `40.77 FPS` (`0.9932x`), Traversal `41.73 FPS` (`0.9955x`, `>50ms = 1/900`). Safe at 30 Hz (`30.00 FPS`, `0.9825x`).
-- **⚠️ Limitations:** PS4 Pro hardware keeps gameplay around ~40–50 FPS; drops below 30 FPS slow down proportionally.
+- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):** Cold-boot interior `49.00 FPS` (`1.0004x`, `0/450 >50ms`), normal gameplay + movement `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), Rest Mode + app suspend + long cutscene verified (`flag=0x20`). Safe 30 Hz degradation: `30.00–30.15 FPS` (`0.9837–0.9938x`).
+- **⚠️ Limitations:** Intro/logo videos & main menu stay at **30 Hz by design**. If `videoOut` is reopened mid-session (e.g. system video setting change), the one-shot does not re-apply. Fail-safe: if Line 3 anchor is missing on another build, `game_patch` skips Line 3 → safe 30 FPS at ~0.98x. If animations ever run at 2x, disable the toggle and report it.
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
 
 ### 🔬 Investigated & Discarded
@@ -94,8 +94,8 @@
   - *`r.ScreenPercentage` (`100` → `50`)*: **Discarded.** Image becomes noticeably blurry and average gain was only `+3.65 FPS` (`55.40` → `59.05` FPS, min `21.93`), confirming Jump Force is mostly **CPU-bound** (shadow resolution CVars skipped due to expected marginal gain).
   - *Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`)*: **No toggle needed** — `r.DefaultFeature.MotionBlur = 0` by default (blur already off; `r.MotionBlur.Amount = -1` = no override; local post-process volumes in cutscenes out of scope). `r.MotionBlurQuality` is set by `sg.*` scalability from the `.pak` ini at boot, so patching its constructor default is inert (verified cold: code byte patched to `00`, live value still `4`).
 - **Control:**
-  - *Fixed `1/60f` timestep (Option 1)*: **Discarded.** Causes `FPS/60` slow-motion whenever FPS drops below 60 (`~0.68x` at 41 FPS); replaced by semi-fixed `min(real_dt, 1/30f)`.
-  - *`fliprate_remover.prx` plugin dependency*: **Avoided.** Resolved `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directly inside `eboot.bin` as a one-shot hook.
+  - *Fixed `1/60f` timestep (Option 1)*: **Discarded.** Causes `FPS/60` slow-motion whenever FPS drops below 60 (**DERIVED** `~0.68x` at ~41 FPS; earlier `0.9549/0.9288` logs came from a misaligned struct parser); replaced by semi-fixed `min(real_dt, 1/30f)`.
+  - *`fliprate_remover.prx` plugin dependency*: **Avoided.** Resolved `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directly inside `eboot.bin` as a guarded one-shot hook.
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -121,7 +121,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 ### 📋 Requisitos
 - PS4 con jailbreak y **GoldHEN**
 - **PS4 Cheats Manager >= 1.0.3** (soporte de parches XML)
-- **Plugins / Patch Engine activado** en los ajustes de GoldHEN (*GoldHEN → Plugin Settings / Enable Plugins*)
+- **Plugins / Patch Engine activado** en los ajustes de GoldHEN (*GoldHEN → Plugin Settings / Enable Plugins*, necesario para `game_patch.prx`; *Control* **no** requiere ningún plugin adicional)
 
 ### 💾 Instalación
 - **Método A — FTP (XML suelto):**
@@ -173,15 +173,15 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **🧪 Probado / Sin probar:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11625` (US), PS4 base ni retail `03.03`.
 
 #### 3. Control (`01.12`)
-- **Release:** [`control-01.12-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0) | **Carpeta y README técnico:** [`patches/Control/`](patches/Control/README.md)
-- **TitleIDs:** `CUSA11461` (US, probado), `CUSA11454` (EU, sin probar) (`mask`)
+- **Release:** [`control-01.12-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/control-01.12-v1.0.1) | **Carpeta y README técnico:** [`patches/Control/`](patches/Control/README.md)
+- **TitleIDs:** `CUSA11461` (US, probado), `CUSA11454` (EU, sin probar) (`AppVer="mask"`, **verificado solo en `01.12`**)
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |
 | :--- | :--- | :--- | :--- |
-| **60 FPS (1x Speed / Self-Contained)** *(toggle atómico de 3 líneas)* | Desbloquea el flip rate de 30 Hz desde `eboot`→`d3d` GOT (sin plugin externo) + paso semi-fijo `min(real_dt, 1/30f)` en `Timeline[1..2]` | ~40–50 FPS en PS4 Pro a velocidad `1.00x` en interiores, combate, travesía, física y cinemáticas | Límites de GPU/CPU mantienen la Pro bajo 60 FPS; caídas bajo 30 FPS ralentizan proporcionalmente |
+| **60 FPS (1x Speed / Self-Contained)** *(toggle atómico de 3 líneas)* | Desbloquea el flip rate de 30 Hz mediante hook one-shot endurecido `eboot`→`d3d` GOT (sin plugin) + paso semi-fijo `min(real_dt, 1/30f)` en `Timeline[1..2]` | ~35–55 FPS según escena en PS4 Pro a velocidad `1.00x` (`49.00 FPS` interior, `45.77 FPS` en movimiento); intros/menú quedan a 30 Hz por diseño | Límites de hardware mantienen la Pro bajo 60 FPS; caídas bajo 30 FPS ralentizan proporcionalmente (~1–3% de coste del clamp en tirones) |
 
-- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Verificado en frío (sin `fliprate_remover.prx`): `44.13 FPS` de media (`1.00x`). Ventanas de 30 s: Interior `40.63 FPS` (`0.9981x`), Combate `40.77 FPS` (`0.9932x`), Travesía `41.73 FPS` (`0.9955x`, `>50ms = 1/900`). Seguro a 30 Hz (`30.00 FPS`, `0.9825x`).
-- **⚠️ Limitaciones:** El hardware de PS4 Pro mantiene el juego en ~40–50 FPS; caídas por debajo de 30 FPS ralentizan la lógica proporcionalmente.
+- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Interior en frío `49.00 FPS` (`1.0004x`, `0/450 >50ms`), juego normal con movimiento `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), Rest Mode + suspensión de app + cinemática larga verificados (`flag=0x20`). Degradación segura a 30 Hz: `30.00–30.15 FPS` (`0.9837–0.9938x`).
+- **⚠️ Limitaciones:** Intros/vídeos/menú principal quedan a **30 Hz por diseño**. Si el juego reabriera `videoOut` (cambio de ajustes de vídeo del sistema en caliente), el one-shot no se re-aplica. Fail-safe: si falta el ancla de la línea 3 en otro build, `game_patch` salta solo esa línea → 30 FPS seguros a ~0.98x. Si las animaciones fueran a 2x, desactiva el toggle y repórtalo.
 - **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
 
 ### 🔬 Investigado y Descartado
@@ -192,6 +192,9 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
   - *Flag de framerate variable (`0x05a33f62` / `0x02d9d217`)*: **NO viable.** Provoca doble dilatación en hit-stop y freeze-frames de KO (pausas de varios segundos mientras el audio sigue normal).
   - *`r.ScreenPercentage` (`100` → `50`)*: **Descartado.** La imagen se vuelve claramente borrosa y la ganancia media fue solo `+3.65 FPS` (`55.40` → `59.05` FPS, mín `21.93`), confirmando que Jump Force es mayormente **CPU-bound** (sombras no perseguidas por ganancia marginal esperada).
   - *Motion Blur (`r.MotionBlurQuality` / `r.DefaultFeature.MotionBlur`)*: **No necesita toggle** — `r.DefaultFeature.MotionBlur = 0` de fábrica (desenfoque ya desactivado; `r.MotionBlur.Amount = -1` = sin override; volúmenes locales en cinemáticas fuera de alcance). `r.MotionBlurQuality` se fija vía escalabilidad `sg.*` desde el ini del `.pak` al arrancar, por lo que parchear su constructor es inerte (verificado en frío: byte parcheado a `00`, valor vivo sigue en `4`).
+- **Control:**
+  - *Paso fijo `1/60f` (Opción 1)*: **Descartado.** Provoca cámara lenta `FPS/60` cuando los FPS bajan de 60 (cifras **DERIVADAS**: `~0.68x` a ~41 FPS; las lecturas previas `0.9549/0.9288` usaban un parser desalineado); sustituido por paso semi-fijo `min(real_dt, 1/30f)`.
+  - *Dependencia del plugin `fliprate_remover.prx`*: **Evitada.** Se resuelve `d3d_ps4_f.prx` GOT + `sceVideoOutSetFlipRate(handle, 0)` directamente desde `eboot.bin` con guard de firma/alineación.
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
