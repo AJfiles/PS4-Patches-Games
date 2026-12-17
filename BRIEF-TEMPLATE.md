@@ -50,7 +50,7 @@ Mandatory map columns: `address | value | consumer RIP | per-frame? | class`.
 - **UE4 (JF):** UTF-16LE `"t.MaxFPS"` → CVar global pointer → `UEngine::GetMaxFPS` → force `60.0` (reusable across 30-capped UE4 titles). Also check internal enum (`AJ5BattleGameSystem::BeginPlay` `FPSMode=FPS60`) — keep **atomic** with the cap. Canonical judge: `FApp::DeltaTime`. Check if logic is frame-tied (`speed = FPS/60`). Always check CVar **defaults** before building a toggle (`r.DefaultFeature.MotionBlur=0` out of the box).
 - **Insomniac (MM):** Float cap in `eboot` (`01.14` at same address as `01.09`, `0x039b6804` — port by semantics, never assume offset). Static `RenderPipeline` + DRS tables: DRS ladder MUST be **strictly decreasing** (equalizing steps crashes at init; `720p` hangs GPU; DRS lock marginal because 60 FPS already sits on `2304x1296`).
 - **Northlight (Control):** Cap is NOT in `eboot` — flip rate lives in `d3d_ps4_f.prx` (`d3d_base+0x2c01b`, `mov esi, 1`). Two Timelines with fixed `1/30` at `+0x18`. Solution: guarded one-shot hook from `eboot` via GOT (`[0x0231c650]-0x28750`) + semi-fixed `min(real_dt, 1/30f)`.
-- **AnvilNext 2.0 (AC Valhalla):** Flip-rate interval loaded right before `sceVideoOutSetFlipRate` in `eboot.bin` (`mov esi, [r13+0x18]` → `xor esi, esi; nop; nop`). Uses real delta-time (`1x` speed natively); port absolute patches across `AppVer` by anchoring a 1-match `mask` around the call site.
+- **AnvilNext 2.0 (AC Valhalla):** Flip-rate interval loaded right before `sceVideoOutSetFlipRate` in `eboot.bin` (`mov esi, [r13+0x18]` → `xor esi, esi; nop; nop`). Uses real delta-time (`1x` speed natively); port absolute patches across `AppVer` by anchoring a 1-match `mask` around the call site. No `.prx` wall, but render/LOD/clutter settings live in per-instance descriptors and shader tables (`r::Reflect`) rather than global per-frame scalars (`0` global levers found).
 - **Unity / Others:** No precedent yet — declare `"no precedent"` and apply **S1/S2**.
 
 ### Phase 1 — Time / Frame Architecture & S4 Measurement Instruments (Read-Only)
@@ -103,11 +103,11 @@ Mandatory map columns: `address | value | consumer RIP | per-frame? | class`.
 | **MM** | DRS lock / static ladder edit / `720p` | Marginal gain (`60 FPS` already on `2304x1296`); equalizing ladder crashes init; `720p` GPU hang. | [`MM-01.14-report.md`](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
 | **JF** | Variable delta flag / `ScreenPercentage 50` / `MotionBlur` | Double dilation on hit-stop/KO; blurry `+3.65 FPS`; `DefaultFeature=0` + `sg.*` overwrites constructor. | [`JF-03.03-report.md`](patches/JumpForce/JF-03.03-report.md) |
 | **Control** | Fixed `1/60` / `fliprate_remover.prx` / FPKG / RPC / `0x0244ae08` / `0x0243f358` / `Anim`/`Fade` / Dev Menu | `FPS/60` slow-mo; avoided via GOT; unnecessary/non-persistent; `+0.23 FPS`; null after detrend; per-instance `r::Reflect`; layout divergence NO-GO. | [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) |
-| **AC Valhalla** | `07.20` absolute `0x04e0c60a` on `08.00` | Absolute offsets do not port across `AppVer` (`07.20` `0x04e0c60a` vs `08.00` `0x04e0744a`); replaced by 1-match anchored `mask`. | [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
+| **AC Valhalla** | `07.20` absolute `0x04e0c60a` / `F1–F2.4` perf-lever census / `H-AQ` (`0x07a439e8`) | Offsets do not port across `AppVer` (`08.00` `0x04e0744a`); `575` unique strings (`638` xrefs) = parsers/`r::Reflect`/profiler only (`global/per-frame=0`); `H-AQ` `conservative=0` default & `adaptive=-1` live. | [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
 
 ### S11 — Genre Acceptance Tests
 - **Fighting (JF):** full battle ending in KO, normal hit-stop & freeze-frames, synced audio.
-- **Action (MM / Control):** fast traversal, heavy combat, long cutscene, intros/main menu, app suspend.
+- **Action (MM / Control / ACV):** fast traversal, heavy combat, long cutscene, intros/main menu, app suspend (ACV tested by AJ: cold boot, main menus `~60` overlay, gameplay `1x`, sky `48.00 FPS`; intros/cutscenes/fast travel/app suspend untested).
 - **Always:** HUD/menus & `~1x` game speed.
 
 ### S12 — Deliverables & Real-Cases Annex
@@ -118,7 +118,7 @@ Deliverables: cold-verified XML, per-game report, root `README.md` entry (EN+ES)
 | **Miles Morales** (`CUSA17722 01.14`) | Insomniac | Float cap + `RenderPipeline` | `0x039b6804`, `RenderPipeline` | `60 FPS` + 5 perf toggles | DRS static ladder / `720p` | [README](patches/MarvelsSpiderManMilesMorales/README.md) · [Report](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
 | **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atomic 2-line `60 FPS` (`1x`) | Variable delta / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Report](patches/JumpForce/JF-03.03-report.md) |
 | **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Self-contained 3-line `60 FPS` (`1x`) | Fixed `1/60` / `.prx` CVars / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Report](patches/Control/Control-01.12-report.md) |
-| **AC Valhalla** (`CUSA18534 08.00`) | AnvilNext 2.0 | `sceVideoOutSetFlipRate` arg `0` (`mask`) | `0x04e0744a`, `0x08fa52f0` | 1-line `60 FPS` (`1x`, `32.47–48.00 FPS`) | `07.20` absolute `0x04e0c60a` | [README](patches/AssassinsCreedValhalla/README.md) · [Report](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
+| **AC Valhalla** (`CUSA18534 08.00`) | AnvilNext 2.0 | `sceVideoOutSetFlipRate` arg `0` (`mask`) | `0x04e0744a`, `0x08fa52f0` | 1-line `60 FPS` (`1x`, `32.47–48.00 FPS`) | `07.20` `0x04e0c60a` / parsers, `r::Reflect`, profiler, `DRS-TAA` (no global scalars) | [README](patches/AssassinsCreedValhalla/README.md) · [Report](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
 
 **Tester Matrix Template (copy into each game README & release):**
 `| TitleID / Region | AppVer | Console | Dump Type | Status | Tester |`
@@ -176,7 +176,7 @@ Columnas obligatorias en el mapa: `dirección | valor | RIP consumidor | ¿cada 
 - **UE4 (JF):** string UTF-16LE `"t.MaxFPS"` → puntero global del CVar → `UEngine::GetMaxFPS` → forzar `60.0` (reutilizable en cualquier UE4 capado a 30). Buscar enum interno (`AJ5BattleGameSystem::BeginPlay` `FPSMode=FPS60`) y hacerlo **atómico** con el cap. Juez canónico: `FApp::DeltaTime`. Comprobar si la lógica va atada a frame (`speed = FPS/60`). Verificar **defaults** antes de hacer toggle (`r.DefaultFeature.MotionBlur=0` de fábrica).
 - **Insomniac (MM):** cap float en `eboot` (`01.14` en la misma dirección que `01.09`, `0x039b6804` — portar por semántica, no asumir offset). Tablas estáticas `RenderPipeline` + DRS: la escalera DRS debe ser **estrictamente decreciente** (igualar escalones crashea en init; `720p` cuelga la GPU; DRS lock marginal porque a 60 FPS ya está en `2304x1296`).
 - **Northlight (Control):** el cap NO está en `eboot` — el flip rate vive en `d3d_ps4_f.prx` (`d3d_base+0x2c01b`, `mov esi, 1`). Dos Timelines con paso fijo `1/30` en `+0x18`. Solución: hook one-shot desde `eboot` vía GOT (`[0x0231c650]-0x28750`) + paso semi-fijo `min(real_dt, 1/30f)`.
-- **AnvilNext 2.0 (AC Valhalla):** intervalo de flip rate cargado justo antes de `sceVideoOutSetFlipRate` en `eboot.bin` (`mov esi, [r13+0x18]` → `xor esi, esi; nop; nop`). Usa delta real (velocidad `1x` nativa); portar parches absolutos entre `AppVer` anclando un `mask` de 1 coincidencia.
+- **AnvilNext 2.0 (AC Valhalla):** intervalo de flip rate cargado justo antes de `sceVideoOutSetFlipRate` en `eboot.bin` (`mov esi, [r13+0x18]` → `xor esi, esi; nop; nop`). Usa delta real (velocidad `1x` nativa); portar parches absolutos entre `AppVer` anclando un `mask` de 1 coincidencia. Sin muro `.prx`, pero los ajustes de render/LOD/clutter viven en descriptores por instancia y tablas de shader (`r::Reflect`), no en escalares globales por frame (`0` palancas globales).
 - **Unity / Otros:** sin caso propio todavía — declarar `"sin precedente"` y aplicar **S1/S2**.
 
 ### Fase 1 — Arquitectura de Tiempo y S4 Instrumentos de Medida (Solo Lectura)
@@ -229,11 +229,11 @@ Columnas obligatorias en el mapa: `dirección | valor | RIP consumidor | ¿cada 
 | **MM** | DRS lock / escalera estática / `720p` | Ganancia marginal (`60 FPS` ya en `2304x1296`); igualar escalera crashea init; `720p` cuelga GPU. | [`MM-01.14-report.md`](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
 | **JF** | Flag delta variable / `ScreenPercentage 50` / `MotionBlur` | Doble dilatación hit-stop/KO; borroso `+3.65 FPS`; `DefaultFeature=0` + `sg.*` pisa constructor. | [`JF-03.03-report.md`](patches/JumpForce/JF-03.03-report.md) |
 | **Control** | Paso `1/60` / `fliprate_remover.prx` / FPKG / RPC / `0x0244ae08` / `0x0243f358` / `Anim`/`Fade` / Dev Menu | Cámara lenta `FPS/60`; evitado vía GOT; innecesario/no persiste; `+0.23 FPS`; nulo tras detrend; `r::Reflect` por instancia; NO-GO por divergencia de layout. | [`Control-01.12-report.md`](patches/Control/Control-01.12-report.md) |
-| **AC Valhalla** | Absoluto `07.20` `0x04e0c60a` en `08.00` | Los offsets absolutos no portan entre `AppVer` (`07.20` `0x04e0c60a` vs `08.00` `0x04e0744a`); sustituido por `mask` anclado de 1 coincidencia. | [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
+| **AC Valhalla** | Absoluto `07.20` `0x04e0c60a` / censo `F1–F2.4` / `H-AQ` (`0x07a439e8`) | Los offsets no portan entre `AppVer` (`08.00` `0x04e0744a`); `575` strings únicos (`638` xrefs) = parsers/`r::Reflect`/profiler (`global/per-frame=0`); `H-AQ` `conservative=0` y `adaptive=-1` en vivo. | [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
 
 ### S11 — Tests de Aceptación por Género
 - **Lucha (JF):** batalla completa terminada por KO, hit-stop y freeze-frames normales, audio sincronizado.
-- **Acción (MM / Control):** travesía rápida, combate, cinemática larga, intros/menú principal, suspensión de app.
+- **Acción (MM / Control / ACV):** travesía rápida, combate, cinemática larga, intros/menú principal, suspensión de app (ACV probado por AJ: frío, menús principales `~60` overlay, gameplay `1x`, cielo `48.00 FPS`; intros/cinemáticas/viaje rápido/suspensión sin probar).
 - **Siempre:** HUD/menús y velocidad `~1x`.
 
 ### S12 — Entregables y Anexo de Casos Reales
@@ -244,7 +244,7 @@ Entregables: XML verificado en frío, informe por juego, entrada en `README.md` 
 | **Miles Morales** (`CUSA17722 01.14`) | Insomniac | Cap float + `RenderPipeline` | `0x039b6804`, `RenderPipeline` | `60 FPS` + 5 toggles perf | Escalera DRS / `720p` | [README](patches/MarvelsSpiderManMilesMorales/README.md) · [Informe](patches/MarvelsSpiderManMilesMorales/MM-01.14-report.md) |
 | **Jump Force** (`CUSA11638 03.03`) | UE4 | `t.MaxFPS` + `FPSMode` | `0x021d0a32`, `0x02d9c5db` | Atómico 2 líneas `60 FPS` (`1x`) | Delta variable / `ScreenPercentage` / `MotionBlur` | [README](patches/JumpForce/README.md) · [Informe](patches/JumpForce/JF-03.03-report.md) |
 | **Control** (`CUSA11461 01.12`) | Northlight | `eboot→d3d` GOT + `min(dt,1/30)` | `0x00df88dd`, `0x00df8d54`, `0x0207dc00`, `0x0247ac00` | Autocontenido 3 líneas `60 FPS` (`1x`) | Paso `1/60` / CVars `.prx` / `LOD` / Dev Menu | [README](patches/Control/README.md) · [Informe](patches/Control/Control-01.12-report.md) |
-| **AC Valhalla** (`CUSA18534 08.00`) | AnvilNext 2.0 | `sceVideoOutSetFlipRate` arg `0` (`mask`) | `0x04e0744a`, `0x08fa52f0` | 1 línea `60 FPS` (`1x`, `32.47–48.00 FPS`) | Absoluto `07.20` `0x04e0c60a` | [README](patches/AssassinsCreedValhalla/README.md) · [Informe](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
+| **AC Valhalla** (`CUSA18534 08.00`) | AnvilNext 2.0 | `sceVideoOutSetFlipRate` arg `0` (`mask`) | `0x04e0744a`, `0x08fa52f0` | 1 línea `60 FPS` (`1x`, `32.47–48.00 FPS`) | Absoluto `07.20` `0x04e0c60a` / parsers, `r::Reflect`, profiler, `DRS-TAA` (sin escalares globales) | [README](patches/AssassinsCreedValhalla/README.md) · [Informe](patches/AssassinsCreedValhalla/ACV-08.00-report.md) |
 
 **Plantilla de Matriz de Testers (copiar en cada README y release):**
 `| TitleID / Región | AppVer | Consola | Tipo de Dump | Estado | Tester |`

@@ -36,6 +36,7 @@
     - The `'N Patches / M Patch Lines Applied'` boot notification is a free verifier: count expected toggles and lines before cold-boot checks.
     - `AppElf` matters: e.g. BO2 PS4 (`CUSA57548`) uses `codzm.elf`, not `eboot.bin`.
 17. **Porting an external absolute-address patch to `mask`:** Keep the original author's `AppVer` entry intact upstream (`<ID>` added + new `<Metadata AppVer="mask">` with dual credit, e.g. `"AJ, Jao"`). Anchor the `mask` with neighboring instructions until `1` exact match on the decrypted ELF, and label `"tested on this dump"` without claiming untested retail/backport status.
+18. **Closing a string-xref census (`init → static slot → per-frame reader`):** A string-xref census alone can miss a chain where a static init/parser writes a `.bss`/`.data` slot consumed elsewhere per frame (precedents: MM settings block, Control `Tweakable`). Close every `global/per-frame = 0` census by sweeping all xref functions for RIP-relative writes and disassembling registration helpers (`r::Reflect` / property triples) to verify they store only names/hashes, not pointers to scalar values.
 
 ---
 
@@ -68,3 +69,4 @@
     - La notificación `'N Patches / M Patch Lines Applied'` es un verificador gratuito: cuenta toggles y líneas esperados antes de la prueba en frío.
     - `AppElf` importa: ej. BO2 PS4 (`CUSA57548`) usa `codzm.elf`, no `eboot.bin`.
 17. **Portar un parche absoluto ajeno a `mask`:** Conserva intacta la entrada original del autor upstream (`<ID>` añadido + nuevo `<Metadata AppVer="mask">` con doble crédito, ej. `"AJ, Jao"`). Ancla el `mask` con instrucciones vecinas hasta `1` coincidencia exacta en el ELF descifrado y etiqueta `"probado en este dump"` sin afirmar estado retail/backport no verificado.
+18. **Cerrar un censo por xrefs de strings (`init → slot estático → lector por frame`):** Un censo por xrefs de string por sí solo puede pasar por alto cadenas donde un init/parser escribe un slot en `.bss`/`.data` leído en otro sitio cada frame (precedentes: bloque de settings en MM, `Tweakable` en Control). Cierra todo censo `global/per-frame = 0` barriendo escrituras RIP-relativas en todas las funciones con xref y desensamblando los registros (`r::Reflect` / triples de propiedad) para confirmar que solo guardan nombres/hashes, no punteros a valores escalares.

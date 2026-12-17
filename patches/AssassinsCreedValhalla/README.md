@@ -19,7 +19,8 @@ Port of `Jao`'s `CUSA18522` (`07.20`) 60 FPS patch to `CUSA18534` (`08.00`) usin
   - **Main menus (overlay-observed):** `~60 FPS` before loading into gameplay (measured in-game range: `31.25–48.00 FPS`).
 
 ### Limitations & Installation
-- Open-world gameplay on PS4 Pro remains hardware-limited (~31–35 FPS in heavy scenes, smoother frametimes than 30 Hz lock; menus/loading/sky reach ~46–48+ FPS).
+- Open-world gameplay on PS4 Pro remains hardware-limited (~31–35 FPS in heavy scenes, smoother frametimes than 30 Hz lock; main menus ~60 (overlay, AJ); sky ~46–48 measured; loading not separately measured).
+- **S11 Acceptance (AJ):** Cold boot (`pid=150`), main menus (`~60` overlay), open-world gameplay (`1x`), and sky (`48.00 FPS`) verified; intros, cutscenes, fast travel, and app suspend **untested**; Rest Mode omitted (console reboots on JB environment).
 - **Plain-language fallback (S9):** If you are still locked at `30 FPS` after enabling the toggle, your build is unsupported: **DISABLE** the toggle to return to exact `1.00x` speed and report it.
 - **Installation:** FTP `CUSA18534.xml` to `/user/data/GoldHEN/patches/xml/` (or install `patch1.zip` via PS4 Cheats Manager), enable `60 FPS`, close the game **COMPLETELY**, and relaunch.
 
@@ -39,7 +40,8 @@ Port del parche de 60 FPS de `Jao` (`CUSA18522` `07.20`) a `CUSA18534` (`08.00`)
   - **Menús principales (observado en overlay):** `~60 FPS` antes de entrar en partida (rango medido en partida: `31.25–48.00 FPS`).
 
 ### Limitaciones e Instalación
-- El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS; menús, carga y cielo alcanzan ~46–48+ FPS.
+- El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS; menús principales ~60 (overlay, AJ); cielo ~46–48 medido; carga sin medir por separado.
+- **Aceptación S11 (AJ):** Arranque en frío (`pid=150`), menús principales (`~60` overlay), gameplay abierto (`1x`) y cielo (`48.00 FPS`) verificados; intros, cinemáticas, viaje rápido y suspensión de app **sin probar**; Rest Mode omitido (la consola se reinicia en entorno JB).
 - **Instrucción llana (S9):** Si tras activar el toggle sigues a `30 FPS`, tu build no está soportado: **DESACTIVA** el toggle para volver a `1.00x` exacto y repórtalo.
 - **Instalación:** Sube `CUSA18534.xml` por FTP a `/user/data/GoldHEN/patches/xml/` (o instala `patch1.zip` vía PS4 Cheats Manager), activa `60 FPS`, cierra el juego **COMPLETAMENTE** y relánzalo.
 
