@@ -85,6 +85,20 @@
 - **⚠️ Limitations:** Intro/logo videos & main menu stay at **30 Hz by design**. If `videoOut` is reopened mid-session (e.g. system video setting change), the one-shot does not re-apply. Fail-safe: if Line 3 anchor is missing on another build, `game_patch` skips Line 3 → safe 30 FPS at ~0.98x. If animations ever run at 2x, disable the toggle and report it.
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
 
+#### 4. Assassin's Creed Valhalla (`08.00`)
+- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Folder & Technical README:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md)
+- **TitleIDs:** `CUSA18534` (EU `EP0001`, tested on dump `6295fdd4...`) (`AppVer="mask"`, **verified on `08.00` only**)
+
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(1-line `mask`)* | Replaces `mov esi, [r13+0x18]` (`41 8b 75 18`) with `xor esi, esi; nop; nop` (`31f69090`) before `sceVideoOutSetFlipRate` (`0x04e0744a`) | Unlocks 30 Hz cap at **1x speed**; menus/loading/sky ~46–48+ FPS, gameplay ~30–51 FPS by scene | PS4 Pro hardware limits keep open-world gameplay mostly ~31–35 FPS |
+
+- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):**
+  - Live RPC (`pid=109`): `31.25 FPS` (`20 s`, `dN=625`, `mean_dt=31.99 ms`) in scene; `46.40 FPS` (`5 s`, `dN=232`, `mean_dt=21.56 ms`) looking at sky.
+  - Cold boot (`pid=150`, `"1 Patch / 1 Patch Line Applied"`, `0x04e0744a = 31f69090`): `32.47 FPS` (`15 s`, `dN=487`, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, `40→31 FPS` buckets) in normal gameplay; `48.00 FPS` (`5 s`, `dN=240`, `mean_dt=20.87 ms`, `dt_max=21.78 ms`) looking at sky; **1x speed** confirmed.
+- **⚠️ Limitations:** Hardware-limited in heavy open-world scenes (~31–35 FPS). `mask` is version-agnostic (`0x04e0744a` in `08.00` EU vs `0x04e0c60a` in `07.20` EU `CUSA18522`), tested only on `08.00` dump `6295fdd4...`.
+- **🧪 Tested / Needs Testers:** ✅ `CUSA18534` (EU `EP0001`, `08.00`, `SYSTEM_VER 9.00`, dump `6295fdd4...`) on PS4 Pro FW 9.00. ❓ Retail `08.00`, Base PS4, and other TitleIDs/versions need testers.
+
 ### 🔬 Investigated & Discarded
 - **Miles Morales:**
   - *DRS Lock (`0x0588cbdc` → `2`)*: Marginal/no difference (DRS already stays at `2304x1296` at 60 FPS).
@@ -190,6 +204,20 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):** Interior en frío `49.00 FPS` (`1.0004x`, `0/450 >50ms`), juego normal con movimiento `45.77 FPS` (`0.9971x`, `1/900 >50ms`, `0/900 >100ms`), suspensión de app + cinemática larga verificados (`flag=0x20`; Rest Mode sin verificar). Degradación segura a 30 Hz: `30.00–30.15 FPS` (`0.9837–0.9938x`).
 - **⚠️ Limitaciones:** Intros/vídeos/menú principal quedan a **30 Hz por diseño**. Si el juego reabriera `videoOut` (cambio de ajustes de vídeo del sistema en caliente), el one-shot no se re-aplica. Fail-safe: si falta el ancla de la línea 3 en otro build, `game_patch` salta solo esa línea → 30 FPS seguros a ~0.98x. Si las animaciones fueran a 2x, desactiva el toggle y repórtalo.
 - **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
+
+#### 4. Assassin's Creed Valhalla (`08.00`)
+- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Carpeta y README técnico:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md)
+- **TitleIDs:** `CUSA18534` (EU `EP0001`, probado en dump `6295fdd4...`) (`AppVer="mask"`, **verificado solo en `08.00`**)
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(1 línea `mask`)* | Sustituye `mov esi, [r13+0x18]` (`41 8b 75 18`) por `xor esi, esi; nop; nop` (`31f69090`) antes de `sceVideoOutSetFlipRate` (`0x04e0744a`) | Desbloquea el límite de 30 Hz a **velocidad 1x**; menús/carga/cielo ~46–48+ FPS, gameplay ~30–51 FPS según escena | El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS en muchas zonas |
+
+- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):**
+  - En vivo por RPC (`pid=109`): `31.25 FPS` (`20 s`, `dN=625`, `mean_dt=31.99 ms`) en escena; `46.40 FPS` (`5 s`, `dN=232`, `mean_dt=21.56 ms`) mirando al cielo.
+  - En frío (`pid=150`, `"1 Patch / 1 Patch Line Applied"`, `0x04e0744a = 31f69090`): `32.47 FPS` (`15 s`, `dN=487`, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `40→31 FPS`) en juego normal; `48.00 FPS` (`5 s`, `dN=240`, `mean_dt=20.87 ms`, `dt_max=21.78 ms`) mirando al cielo; **velocidad 1x** confirmada.
+- **⚠️ Limitaciones:** Limitado por hardware en zonas abiertas (~31–35 FPS). El `mask` es multiversión (`0x04e0744a` en `08.00` EU vs `0x04e0c60a` en `07.20` EU `CUSA18522`), probado solo en el dump `08.00` `6295fdd4...`.
+- **🧪 Probado / Sin probar:** ✅ `CUSA18534` (EU `EP0001`, `08.00`, `SYSTEM_VER 9.00`, dump `6295fdd4...`) en PS4 Pro FW 9.00. ❓ Sin probar en retail `08.00`, PS4 base ni otros TitleIDs/versiones.
 
 ### 🔬 Investigado y Descartado
 - **Miles Morales:**

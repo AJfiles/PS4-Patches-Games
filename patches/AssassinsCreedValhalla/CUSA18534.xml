@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <TitleID>
+        <ID>CUSA18534</ID>
+    </TitleID>
+    <Metadata Title="Assassin's Creed Valhalla"
+              Name="60 FPS"
+              Note="Unlocks 60 FPS. Menus/loading ~60; gameplay ~30-51 by scene (hardware-limited), 1x speed.\nDesbloquea 60 FPS. Menús/carga ~60; juego ~30-51 según escena (límite de hardware), velocidad 1x."
+              Author="AJ, Jao"
+              PatchVer="1.0"
+              AppVer="mask"
+              AppElf="eboot.bin">
+        <PatchList>
+            <Line Type="mask" Address="41 8b 75 18 41 89 76 2c 41 8b 7e 18" Value="31f69090" Offset="0"/>
+        </PatchList>
+    </Metadata>
+</Patch>
