@@ -60,7 +60,7 @@
   - `(b)` `0x00b9c97b` (`cmp byte [rax+0x130], 0`, 7 B) → **PASS**.
   - `(c)` `0x01bc685c..0x01bc6a65` occupied (56 non-zero byte values + xref `0x01bc6858`) → **FAIL**.
   - `(d)` `0x02400004` overlaps `SceKernelProcessParam` (`"ORBI"`, `0x06508001`) at `.data` start → **FAIL**.
-  - **EU/Retail asymmetry & user instruction:** `illusion`'s `CUSA11454` patches use unguarded absolute addresses (wrong build = crash), so PR `#415` separates `ControlUS-Orbis.xml`; our entry uses `mask` + signature/alignment guard (`flag=0x40` → safe `30 FPS ~0.98x` fallback; measured `37.07–51.27 FPS`, expected `~35–55 FPS`), so EU can remain listed as untested. If you are still locked at 30 FPS after enabling the toggle, **DISABLE** it to return to exact `1.00x` speed and report it.
+  - **EU/Retail asymmetry & user instruction:** `illusion`'s `CUSA11454` patches use unguarded absolute addresses (wrong build = crash), so PR `#419` (superseding `#415`) separates `ControlUS-Orbis.xml`; our entry uses `mask` + signature/alignment guard (`flag=0x40` → safe `30 FPS ~0.98x` fallback; measured `37.07–51.27 FPS`, expected `~35–55 FPS`), so EU can remain listed as untested. If you are still locked at 30 FPS after enabling the toggle, **DISABLE** it to return to exact `1.00x` speed and report it.
 - **Conclusion (`L3`):** **Closed with 1 toggle (`60 FPS`).** No togglable performance levers exist in `eboot.bin`; Northlight simulation/rendering CVars reside in `.prx` modules (`coregame`/`bonsai`/`renderer`) not patchable by GoldHEN (`g_PRX=false`).
 
 ---
@@ -111,5 +111,5 @@
   - `(b)` `0x00b9c97b` (`cmp byte [rax+0x130], 0`, 7 B) → **PASS**.
   - `(c)` `0x01bc685c..0x01bc6a65` ocupado (56 bytes distintos no-cero + xref `0x01bc6858`) → **FAIL**.
   - `(d)` `0x02400004` pisa `SceKernelProcessParam` (`"ORBI"`, `0x06508001`) al inicio de `.data` → **FAIL**.
-  - **Asimetría EU/Retail e instrucción al usuario:** los parches de `illusion` (`CUSA11454`) usan direcciones absolutas sin guard (build distinto = crash), por eso el PR `#415` separa `ControlUS-Orbis.xml`; nuestra entrada usa `mask` + guard de firma/alineación (`flag=0x40` → fallback seguro a `30 FPS ~0.98x`; medido `37.07–51.27 FPS`, esperado `~35–55 FPS`), por lo que EU puede listarse como sin probar. Si tras activar el toggle sigues a 30 FPS, **DESACTIVA** el toggle para volver a `1.00x` exacto y repórtalo.
+  - **Asimetría EU/Retail e instrucción al usuario:** los parches de `illusion` (`CUSA11454`) usan direcciones absolutas sin guard (build distinto = crash), por eso el PR `#419` (que sustituye a `#415`) separa `ControlUS-Orbis.xml`; nuestra entrada usa `mask` + guard de firma/alineación (`flag=0x40` → fallback seguro a `30 FPS ~0.98x`; medido `37.07–51.27 FPS`, esperado `~35–55 FPS`), por lo que EU puede listarse como sin probar. Si tras activar el toggle sigues a 30 FPS, **DESACTIVA** el toggle para volver a `1.00x` exacto y repórtalo.
 - **Conclusión (`L3`):** **Cerrado con 1 toggle (`60 FPS`).** No hay palancas de rendimiento togglables en `eboot.bin`; la simulación y render de Northlight viven en módulos `.prx` (`coregame`/`bonsai`/`renderer`) no parcheables por GoldHEN (`g_PRX=false`).
