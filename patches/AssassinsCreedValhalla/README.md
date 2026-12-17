@@ -3,7 +3,7 @@
 - **TitleID / Region:** `CUSA18534` (EU, `EP0001-CUSA18534_00-GAME000000000000`)
 - **Tested Dump:** `08.00`, `SYSTEM_VER 0x9008000` (`9.00`, possible backport), `eboot.bin` SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853`
 - **XML:** [`CUSA18534.xml`](CUSA18534.xml) (`686 B`, SHA-256 `381b366ecb6849b2e581bdda31f1b0241bdb1a35e4e8ebe7f1c0c6f68378f4e8`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0)
+- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Full Report:** [`ACV-08.00-report.md`](ACV-08.00-report.md)
 
 ## 🇬🇧 Technical Details (EN)
 Port of `Jao`'s `CUSA18522` (`07.20`) 60 FPS patch to `CUSA18534` (`08.00`) using a version-agnostic `mask` (`Author="AJ, Jao"`, `AppVer="mask"`, `AppElf="eboot.bin"`):
@@ -17,21 +17,35 @@ Port of `Jao`'s `CUSA18522` (`07.20`) 60 FPS patch to `CUSA18534` (`08.00`) usin
   - Looking at sky (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
   - **Game speed:** `1x` (AnvilNext 2.0 uses real delta-time; no `2x` speedup).
 
-### Limitations, Installation & Testers
+### Limitations & Installation
 - Open-world gameplay on PS4 Pro remains hardware-limited (~31–35 FPS in heavy scenes, smoother frametimes than 30 Hz lock; menus/loading/sky reach ~46–48+ FPS).
+- **Plain-language fallback (S9):** If you are still locked at `30 FPS` after enabling the toggle, your build is unsupported: **DISABLE** the toggle to return to exact `1.00x` speed and report it.
 - **Installation:** FTP `CUSA18534.xml` to `/user/data/GoldHEN/patches/xml/` (or install `patch1.zip` via PS4 Cheats Manager), enable `60 FPS`, close the game **COMPLETELY**, and relaunch.
-- **Tested:** ✅ `CUSA18534` (EU `EP0001`, `08.00` dump `6295fdd4...`) on PS4 Pro FW 9.00. **Needs testers:** ❓ retail `08.00`, Base PS4, other regions/versions.
 
 ---
 
 ## 🇪🇸 Detalles Técnicos (ES)
 Port del parche de 60 FPS de `Jao` (`CUSA18522` `07.20`) a `CUSA18534` (`08.00`) mediante `mask` multiversión (`Author="AJ, Jao"`, `AppVer="mask"`, `AppElf="eboot.bin"`):
 - **Sitio FlipRate (`0x04e0744a`, `1` coincidencia en `eboot.bin`):** Sustituye `41 8b 75 18` (`mov esi, dword ptr [r13 + 0x18]`) por `31 f6 90 90` (`xor esi, esi; nop; nop`) justo antes de `call 0x5205810` (`GOT 0x06ead490` → `sceVideoOutSetFlipRate`).
+- **Mask (`12 B`, `Offset="0"`):** `41 8b 75 18 41 89 76 2c 41 8b 7e 18` → `31f69090`.
 
-### Resultados Medidos (`PS4 Pro`, `FW 9.00`, `1080p`)
+### Resultados Medidos (`PS4 Pro`, `FW 9.00`, `1080p`, `0x08fa52f0` / `0x08fa5308`)
 - **En vivo por RPC (`pid=109`):** `31.25 FPS` (`20 s`, `dN=625`, `mean_dt=31.99 ms`) en escena; `46.40 FPS` (`5 s`, `dN=232`, `mean_dt=21.56 ms`) mirando al cielo.
-- **En frío (`pid=150`, `"1 Patch / 1 Patch Line Applied"`, `0x04e0744a = 31f69090`):** `32.47 FPS` (`15 s`, `dN=487`, `mean_dt=31.03 ms`, `dt_max=37.63 ms`) en juego normal; `48.00 FPS` (`5 s`, `dN=240`, `mean_dt=20.87 ms`, `dt_max=21.78 ms`) mirando al cielo; **velocidad `1x`** confirmada.
-- **Probado:** ✅ `CUSA18534` (EU `EP0001`, `08.00`, `SYSTEM_VER 9.00`, dump `6295fdd4...`) en PS4 Pro FW 9.00. **Sin probar:** ❓ retail `08.00`, PS4 base, otras regiones/versiones.
+- **En frío (`pid=150`, `"1 Patch / 1 Patch Line Applied"`, `0x04e0744a = 31f69090`):**
+  - Juego normal (`15 s`): `dN=487`, **`32.47 FPS`**, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `[40, 37, 35, 32, 32, 31, 31, 31, 30, 32, 30, 32, 31, 32, 31]`.
+  - Mirando al cielo (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
+  - **Velocidad:** `1x` confirmada (AnvilNext 2.0 usa delta real).
+
+### Limitaciones e Instalación
+- El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS; menús, carga y cielo alcanzan ~46–48+ FPS.
+- **Instrucción llana (S9):** Si tras activar el toggle sigues a `30 FPS`, tu build no está soportado: **DESACTIVA** el toggle para volver a `1.00x` exacto y repórtalo.
+- **Instalación:** Sube `CUSA18534.xml` por FTP a `/user/data/GoldHEN/patches/xml/` (o instala `patch1.zip` vía PS4 Cheats Manager), activa `60 FPS`, cierra el juego **COMPLETAMENTE** y relánzalo.
+
+### Tester Matrix / Matriz de Testers
+| TitleID / Region | AppVer | Console | Dump Type | Status | Tester |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `CUSA18534` (EU `EP0001`) | `08.00` | PS4 Pro FW 9.00 | `6295fdd4...` (`SYSTEM_VER 9.00`) | ✅ Verified (`1x`, `32.47–48.00 FPS`) | AJ |
+| `CUSA18534` / `CUSA18522` | `08.00` / Retail | Base PS4 / Pro | Retail | ❓ Needs testers | — |
 
 ### Créditos / Credits
 - **AJ** — Port to `08.00`, `mask` pattern, live/cold-boot verification.

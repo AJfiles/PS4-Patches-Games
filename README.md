@@ -86,7 +86,7 @@
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
 
 #### 4. Assassin's Creed Valhalla (`08.00`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Folder & Technical README:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md)
+- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Folder & Technical README:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Full Report:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
 - **TitleIDs:** `CUSA18534` (EU `EP0001`, tested on dump `6295fdd4...`) (`AppVer="mask"`, **verified on `08.00` only**)
 
 | Toggle | What it does | What to expect | Cost / trade-off |
@@ -121,7 +121,7 @@
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
 - **illusion** — Original `01.09` 60 FPS patch for *Miles Morales* and `PS-Game-Patch` conventions.
 - **PS4 Scene** — **GoldHEN**, **PS4 Cheats Manager**, and **ps4debug-NG** (`Pharaoh2k`).
-- **Upstream PRs:** [#417](https://github.com/illusionyy/PS-Game-Patch/pull/417) (*Miles Morales*, supersedes [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413)), [#418](https://github.com/illusionyy/PS-Game-Patch/pull/418) (*Jump Force*, supersedes [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414)), [#419](https://github.com/illusionyy/PS-Game-Patch/pull/419) (*Control*, supersedes [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415)) — Open awaiting review (`AJfiles/PS-Game-Patch`). Canonical publication and updates: this repository.
+- **Upstream PRs:** [#417](https://github.com/illusionyy/PS-Game-Patch/pull/417) (*Miles Morales*, supersedes [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413)), [#418](https://github.com/illusionyy/PS-Game-Patch/pull/418) (*Jump Force*, supersedes [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414)), [#419](https://github.com/illusionyy/PS-Game-Patch/pull/419) (*Control*, supersedes [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415)), [#420](https://github.com/illusionyy/PS-Game-Patch/pull/420) (*AC Valhalla*) — Open awaiting review (`AJfiles/PS-Game-Patch`). Canonical publication and updates: this repository.
 
 ### ⚖️ License & Disclaimer
 MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. Provided as-is without warranty.
@@ -206,7 +206,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
 
 #### 4. Assassin's Creed Valhalla (`08.00`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Carpeta y README técnico:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md)
+- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Carpeta y README técnico:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Informe completo:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
 - **TitleIDs:** `CUSA18534` (EU `EP0001`, probado en dump `6295fdd4...`) (`AppVer="mask"`, **verificado solo en `08.00`**)
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |
@@ -241,7 +241,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
 - **illusion** — Parche base `01.09` de 60 FPS para *Miles Morales* y convenciones de `PS-Game-Patch`.
 - **Escena PS4** — **GoldHEN**, **PS4 Cheats Manager** y **ps4debug-NG** (`Pharaoh2k`).
-- **PRs upstream:** [#417](https://github.com/illusionyy/PS-Game-Patch/pull/417) (*Miles Morales*, sustituye a [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413)), [#418](https://github.com/illusionyy/PS-Game-Patch/pull/418) (*Jump Force*, sustituye a [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414)), [#419](https://github.com/illusionyy/PS-Game-Patch/pull/419) (*Control*, sustituye a [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415)) — Abiertos pendientes de revisión (`AJfiles/PS-Game-Patch`). Publicación canónica y actualizaciones: este repositorio.
+- **PRs upstream:** [#417](https://github.com/illusionyy/PS-Game-Patch/pull/417) (*Miles Morales*, sustituye a [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413)), [#418](https://github.com/illusionyy/PS-Game-Patch/pull/418) (*Jump Force*, sustituye a [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414)), [#419](https://github.com/illusionyy/PS-Game-Patch/pull/419) (*Control*, sustituye a [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415)), [#420](https://github.com/illusionyy/PS-Game-Patch/pull/420) (*AC Valhalla*) — Abiertos pendientes de revisión (`AJfiles/PS-Game-Patch`). Publicación canónica y actualizaciones: este repositorio.
 
 ### ⚖️ Licencia y Aviso
 Licencia MIT ([LICENSE](LICENSE)). Uso offline, single-player sobre tu propia copia. Sin garantía.
