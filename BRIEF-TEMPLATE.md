@@ -128,7 +128,7 @@ Deliverables: cold-verified XML, per-game report, root `README.md` entry (EN+ES)
 
 ## 🇪🇸 Español
 
-> **Referencia:** Los principios base (Lecciones 1–15) viven en [`METHODOLOGY.md`](METHODOLOGY.md) — no se duplican aquí. Los datos por juego viven en [`patches/`](patches/).
+> **Referencia:** Los principios base (Lecciones 1–16) viven en [`METHODOLOGY.md`](METHODOLOGY.md) — no se duplican aquí. Los datos por juego viven en [`patches/`](patches/).
 
 ### Entorno y Ficha Rápida
 - Consola: PS4 Pro con jailbreak (GoldHEN), FW `9.00`, IP `192.168.20.39`, FTP `2121`, BinLoader `9090`, `ps4debug-NG` `744`.
