@@ -37,6 +37,7 @@
   - Normal gameplay (`15 s`): `dN=487`, **`32.47 FPS`**, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `[40, 37, 35, 32, 32, 31, 31, 31, 30, 32, 30, 32, 31, 32, 31]`.
   - Looking at sky (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
   - **Game speed:** `1x` confirmed (AnvilNext 2.0 uses real delta-time).
+  - **Main menus (overlay-observed):** `~60 FPS` before entering gameplay (measured in-game range: `31.25–48.00 FPS`).
 
 ### 4. Limitations, Tester Matrix & Credits
 - PS4 Pro GPU/CPU limits keep open-world gameplay mostly `~31–35 FPS`; menus, loading, and sky reach `~46–48+ FPS`. If still locked at `30 FPS` after enabling, **DISABLE** the toggle and report it.
@@ -70,6 +71,7 @@
   - Juego normal (`15 s`): `dN=487`, **`32.47 FPS`**, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `[40, 37, 35, 32, 32, 31, 31, 31, 30, 32, 30, 32, 31, 32, 31]`.
   - Mirando al cielo (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
   - **Velocidad:** `1x` confirmada (AnvilNext 2.0 usa delta real).
+  - **Menús principales (observado en overlay):** `~60 FPS` antes de entrar en partida (rango medido en partida: `31.25–48.00 FPS`).
 
 ### 4. Limitaciones, Matriz de Testers y Créditos
 - El hardware de PS4 Pro limita el mundo abierto a `~31–35 FPS`; menús, carga y cielo alcanzan `~46–48+ FPS`. Si tras activar el toggle sigues a `30 FPS`, **DESACTIVA** el toggle y repórtalo.

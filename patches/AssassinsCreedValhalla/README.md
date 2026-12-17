@@ -16,6 +16,7 @@ Port of `Jao`'s `CUSA18522` (`07.20`) 60 FPS patch to `CUSA18534` (`08.00`) usin
   - Normal gameplay (`15 s`): `dN=487`, **`32.47 FPS`**, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `[40, 37, 35, 32, 32, 31, 31, 31, 30, 32, 30, 32, 31, 32, 31]`.
   - Looking at sky (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
   - **Game speed:** `1x` (AnvilNext 2.0 uses real delta-time; no `2x` speedup).
+  - **Main menus (overlay-observed):** `~60 FPS` before loading into gameplay (measured in-game range: `31.25–48.00 FPS`).
 
 ### Limitations & Installation
 - Open-world gameplay on PS4 Pro remains hardware-limited (~31–35 FPS in heavy scenes, smoother frametimes than 30 Hz lock; menus/loading/sky reach ~46–48+ FPS).
@@ -35,6 +36,7 @@ Port del parche de 60 FPS de `Jao` (`CUSA18522` `07.20`) a `CUSA18534` (`08.00`)
   - Juego normal (`15 s`): `dN=487`, **`32.47 FPS`**, `mean_dt=31.03 ms`, `dt_max=37.63 ms`, buckets `[40, 37, 35, 32, 32, 31, 31, 31, 30, 32, 30, 32, 31, 32, 31]`.
   - Mirando al cielo (`5 s`): `dN=240`, **`48.00 FPS`**, `mean_dt=20.87 ms`, `dt_max=21.78 ms`.
   - **Velocidad:** `1x` confirmada (AnvilNext 2.0 usa delta real).
+  - **Menús principales (observado en overlay):** `~60 FPS` antes de entrar en partida (rango medido en partida: `31.25–48.00 FPS`).
 
 ### Limitaciones e Instalación
 - El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS; menús, carga y cielo alcanzan ~46–48+ FPS.

@@ -91,7 +91,7 @@
 
 | Toggle | What it does | What to expect | Cost / trade-off |
 | :--- | :--- | :--- | :--- |
-| **60 FPS** *(1-line `mask`)* | Replaces `mov esi, [r13+0x18]` (`41 8b 75 18`) with `xor esi, esi; nop; nop` (`31f69090`) before `sceVideoOutSetFlipRate` (`0x04e0744a`) | Unlocks 30 Hz cap at **1x speed**; menus/loading/sky ~46–48+ FPS, gameplay ~30–51 FPS by scene | PS4 Pro hardware limits keep open-world gameplay mostly ~31–35 FPS |
+| **60 FPS** *(1-line `mask`)* | Replaces `mov esi, [r13+0x18]` (`41 8b 75 18`) with `xor esi, esi; nop; nop` (`31f69090`) before `sceVideoOutSetFlipRate` (`0x04e0744a`) | Unlocks 30 Hz cap at **1x speed**; main menus `~60 FPS` (overlay-observed); gameplay `31.25–48.00 FPS` measured (`31–35` open scene, `46–48` sky) | PS4 Pro hardware limits keep open-world gameplay mostly ~31–35 FPS |
 
 - **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):**
   - Live RPC (`pid=109`): `31.25 FPS` (`20 s`, `dN=625`, `mean_dt=31.99 ms`) in scene; `46.40 FPS` (`5 s`, `dN=232`, `mean_dt=21.56 ms`) looking at sky.
@@ -211,7 +211,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |
 | :--- | :--- | :--- | :--- |
-| **60 FPS** *(1 línea `mask`)* | Sustituye `mov esi, [r13+0x18]` (`41 8b 75 18`) por `xor esi, esi; nop; nop` (`31f69090`) antes de `sceVideoOutSetFlipRate` (`0x04e0744a`) | Desbloquea el límite de 30 Hz a **velocidad 1x**; menús/carga/cielo ~46–48+ FPS, gameplay ~30–51 FPS según escena | El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS en muchas zonas |
+| **60 FPS** *(1 línea `mask`)* | Sustituye `mov esi, [r13+0x18]` (`41 8b 75 18`) por `xor esi, esi; nop; nop` (`31f69090`) antes de `sceVideoOutSetFlipRate` (`0x04e0744a`) | Desbloquea el límite de 30 Hz a **velocidad 1x**; menús principales `~60 FPS` (observado en overlay); gameplay `31.25–48.00 FPS` medido (`31–35` escena abierta, `46–48` cielo) | El hardware de PS4 Pro limita el mundo abierto a ~31–35 FPS en muchas zonas |
 
 - **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):**
   - En vivo por RPC (`pid=109`): `31.25 FPS` (`20 s`, `dN=625`, `mean_dt=31.99 ms`) en escena; `46.40 FPS` (`5 s`, `dN=232`, `mean_dt=21.56 ms`) mirando al cielo.
