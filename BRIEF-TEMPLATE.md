@@ -86,6 +86,7 @@ Mandatory map columns: `address | value | consumer RIP | per-frame? | class`.
   - Release & Repo: UTF-8 API + preflight + exact readback, ASCII titles, verify response `updated_at`, verify remote via `contents API?ref=main` & `git branch -r --contains <sha>` (never trust CDN-cached `raw`).
   - Label every figure `MEASURED` / `DERIVED` / `EXPECTED`, separate measured vs expected range (Control: measured `37.07–51.27` vs expected `~35–55`), and include plain-language fallback: *"if still at 30 FPS after enabling, your build is unsupported: DISABLE the toggle and report it."*
   - Upstream PRs: minimal diff, leave other entries untouched, exact filename (`MarvelsSpider-ManMilesMorales-Orbis.xml`), credits, honest limitations, tester matrix.
+  - Upstream forks are optional infrastructure: a fork is only needed to open/update PRs to `illusionyy/PS-Game-Patch`. Deleting a fork auto-closes its open PRs (observed 2026-12-17: `#413–#415`); commits survive in upstream `refs/pull/N`. Keep the fork while PRs are open.
 
 ### Code Cave Robustness Checklist (if using an `eboot` → PRX GOT one-shot)
 - Verify free padding in the **static ELF file** (`p_filesz`..`aligned_end` for RX cave, `.bss` end for flag) with zero `.text` xrefs.
@@ -208,6 +209,7 @@ Columnas obligatorias en el mapa: `dirección | valor | RIP consumidor | ¿cada 
   - Release y Repo: API UTF-8 + preflight + readback exacto, títulos en ASCII, verificar `updated_at` de respuesta, verificar remoto vía `contents API?ref=main` y `git branch -r --contains <sha>` (nunca fiarse de `raw` cacheado).
   - Etiquetar cada cifra `MEDIDO` / `DERIVADO` / `ESPERADO`, separar rango medido vs esperado (Control: medido `37.07–51.27` vs esperado `~35–55`), e incluir instrucción llana: *"si tras activar sigues a 30 FPS, tu build no está soportado: DESACTIVA el toggle y repórtalo."*
   - PRs upstream: diff mínimo, entradas ajenas intactas, nombre exacto (`MarvelsSpider-ManMilesMorales-Orbis.xml`), créditos, limitaciones honestas, matriz de testers.
+  - Los forks upstream son infraestructura opcional: solo hacen falta para abrir/actualizar PRs a `illusionyy/PS-Game-Patch`. Eliminar un fork cierra automáticamente sus PRs abiertos (observado 2026-12-17: `#413–#415`); los commits sobreviven en `refs/pull/N` del upstream. Mantén el fork mientras haya PRs abiertos.
 
 ### Checklist de Robustez para Code Caves (`eboot` → PRX GOT one-shot)
 - Verificar padding libre en el **fichero ELF estático** (`p_filesz`..`aligned_end` para cave RX, fin de `.bss` para el flag) sin xrefs desde `.text`.

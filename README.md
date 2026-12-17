@@ -107,6 +107,7 @@
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
 - **illusion** — Original `01.09` 60 FPS patch for *Miles Morales* and `PS-Game-Patch` conventions.
 - **PS4 Scene** — **GoldHEN**, **PS4 Cheats Manager**, and **ps4debug-NG** (`Pharaoh2k`).
+- **Upstream PRs:** [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413) (*Miles Morales*), [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414) (*Jump Force*), [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415) (*Control*) — Upstream PRs `#413` / `#414` / `#415` (`illusionyy/PS-Game-Patch`) were auto-closed on 2026-12-17 when the contribution fork was deleted; their diffs remain public. Canonical publication and updates: this repository.
 
 ### ⚖️ License & Disclaimer
 MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. Provided as-is without warranty.
@@ -212,6 +213,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
 - **illusion** — Parche base `01.09` de 60 FPS para *Miles Morales* y convenciones de `PS-Game-Patch`.
 - **Escena PS4** — **GoldHEN**, **PS4 Cheats Manager** y **ps4debug-NG** (`Pharaoh2k`).
+- **PRs upstream:** [#413](https://github.com/illusionyy/PS-Game-Patch/pull/413) (*Miles Morales*), [#414](https://github.com/illusionyy/PS-Game-Patch/pull/414) (*Jump Force*), [#415](https://github.com/illusionyy/PS-Game-Patch/pull/415) (*Control*) — Los PRs upstream `#413` / `#414` / `#415` (`illusionyy/PS-Game-Patch`) se cerraron automáticamente el 2026-12-17 al eliminarse el fork de contribución; sus diffs siguen públicos. Publicación canónica y actualizaciones: este repositorio.
 
 ### ⚖️ Licencia y Aviso
 Licencia MIT ([LICENSE](LICENSE)). Uso offline, single-player sobre tu propia copia. Sin garantía.
