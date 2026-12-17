@@ -45,7 +45,7 @@
 ### 🎮 Games
 
 #### 1. Marvel's Spider-Man: Miles Morales (`01.14`)
-- **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0) | **Folder & Technical README:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
+- **Release:** [`mm-01.14-v1.0.2`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0.2) | **Folder & Technical README:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
 - **TitleIDs:** `CUSA17722` (tested), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748` (`mask`, version-agnostic)
 
 | Toggle | What it does | What to expect | Cost / trade-off |
@@ -150,7 +150,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 ### 🎮 Juegos
 
 #### 1. Marvel's Spider-Man: Miles Morales (`01.14`)
-- **Release:** [`mm-01.14-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0) | **Carpeta y README técnico:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
+- **Release:** [`mm-01.14-v1.0.2`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/mm-01.14-v1.0.2) | **Carpeta y README técnico:** [`patches/MarvelsSpiderManMilesMorales/`](patches/MarvelsSpiderManMilesMorales/README.md)
 - **TitleIDs:** `CUSA17722` (probado), `CUSA17776`, `CUSA20177`, `CUSA17839`, `CUSA18748` (`mask`, multiversión)
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |

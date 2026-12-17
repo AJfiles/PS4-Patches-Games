@@ -2,7 +2,7 @@
 
 🌐 [🇬🇧 English](#-english) | [🇪🇸 Español](#-español)
 
-> **Reference:** Core principles (Lessons 1–15) live in [`METHODOLOGY.md`](METHODOLOGY.md) — not duplicated here. Per-game data lives in [`patches/`](patches/).
+> **Reference:** Core principles (Lessons 1–16) live in [`METHODOLOGY.md`](METHODOLOGY.md) — not duplicated here. Per-game data lives in [`patches/`](patches/).
 
 ---
 
@@ -80,7 +80,7 @@ Mandatory map columns: `address | value | consumer RIP | per-frame? | class`.
   - Unguarded absolutes on a different build = code corruption/crash; `mask` + signature guard = **safe** degradation (`flag=0x40` → `30 FPS ~0.98x`). Split XML by region when builds diverge (`CrashTeamRacingEU-Orbis.xml` / `CrashTeamRacingUS-Orbis.xml`).
   - `fpkg backport != retail`: layouts can diverge.
 - **S9 — Publication Checklist (see Lessons 11, 15 & 16):**
-  - XML: lowercase hex, uppercase `TitleID`, `bytes` without spaces, `mask` with spaces (each `mask` patches **only** its first match — use `N` distinct masks for `N` sites), explicit `Offset`, correct `AppElf` (e.g. `codzm.elf` for BO2 `CUSA57548`, not `eboot.bin`).
+  - XML: lowercase hex, uppercase `TitleID`, `bytes` without spaces, `mask` with spaces (live `PatternScan` per `<Line>`, writes immediately to first match — prefer `N` distinct 1-match masks; `'?'`/`'??'` compile to `0xff`, so literal `0xff` cannot be expressed in a `mask`), explicit `Offset`, correct `AppElf` (e.g. `codzm.elf` for BO2 `CUSA57548`, not `eboot.bin`).
   - UI metadata (T6 / U4): `Name = "English / Español"`, short, plain text without internal `"/"` (neutral names like `60 FPS` not duplicated); `Note` = 1 user-friendly sentence per language (<= ~160 chars total; `\n` line break confirmed in **GoldHEN Patch Menu**, unconfirmed in PS4 Cheats Manager; emojis like `🎮` render in **GoldHEN Patch Menu** but were not rendered in **PS4 Cheats Manager** (observed), so keep `Name` plain text and all published XMLs (repo + upstream PRs) emoji-free; emojis are fine in GitHub READMEs/releases); `Author` mandatory on every `<Metadata>` (crediting base patch author). Note: renaming `Name` resets ON/OFF state (`hash(Title, Name, AppVer, path, AppElf)`), whereas editing `Note` is free; metadata updates require an identical-bytes gate + hash cascade + console check (`'N Patches / M Patch Lines Applied'`).
   - `patch1.zip`: copy exact `illusion` layout (`patches/build.txt`, `patches/misc/patch_ver.txt`, `patches/patch_built.md`, `patches/xml/CUSAXXXXX.xml`), **zero** game binaries.
   - Release & Repo: UTF-8 API + preflight + exact readback, ASCII titles, verify response `updated_at`, verify remote via `contents API?ref=main` & `git branch -r --contains <sha>` (never trust CDN-cached `raw`).
@@ -202,7 +202,7 @@ Columnas obligatorias en el mapa: `dirección | valor | RIP consumidor | ¿cada 
   - Absolutos sin guard en build distinto = corrupción/crash; `mask` + guard de firma = degradación **segura** (`flag=0x40` → `30 FPS ~0.98x`). Separar XML por región cuando divergen (`CrashTeamRacingEU-Orbis.xml` / `CrashTeamRacingUS-Orbis.xml`).
   - `fpkg backport != retail`: el layout puede diferir.
 - **S9 — Checklist de Publicación (ver Lecciones 11, 15 y 16):**
-  - XML: hex minúsculas, `TitleID` mayúsculas, `bytes` sin espacios, `mask` con espacios (cada `mask` parchea **solo** su primera coincidencia — usar `N` masks distintos para `N` sitios), `Offset` definido, `AppElf` correcto (ej. `codzm.elf` en BO2 `CUSA57548`, no `eboot.bin`).
+  - XML: hex minúsculas, `TitleID` mayúsculas, `bytes` sin espacios, `mask` con espacios (`PatternScan` en vivo por `<Line>`, escribe al instante en la primera coincidencia — preferir `N` masks distintos de `1` coincidencia; `'?'`/`'??'` compilan a `0xff`, un `0xff` literal no puede expresarse en un `mask`), `Offset` definido, `AppElf` correcto (ej. `codzm.elf` en BO2 `CUSA57548`, no `eboot.bin`).
   - Metadatos UI (T6 / U4): `Name = "English / Español"`, corto, texto plano sin `"/"` interno (neutros como `60 FPS` no se duplican); `Note` = 1 frase llana por idioma (<= ~160 caracteres totales; salto de línea `\n` confirmado en **GoldHEN Patch Menu**, sin confirmar en PS4 Cheats Manager; emojis como `🎮` se ven en **GoldHEN Patch Menu** pero no se vieron en **PS4 Cheats Manager** (observado), así que mantener `Name` en texto plano y todos los XML publicados (repo + PRs upstream) sin emojis; los emojis sí valen en READMEs/releases de GitHub); `Author` obligatorio en cada `<Metadata>` (con crédito al autor base). Nota: renombrar `Name` resetea el estado ON/OFF (`hash(Title, Name, AppVer, ruta, AppElf)`), mientras editar `Note` es gratis; los cambios de metadatos requieren puerta de bytes idénticos + cascada de hashes + check en consola (`'N Patches / M Patch Lines Applied'`).
   - `patch1.zip`: copiar layout real de `illusion` (`patches/build.txt`, `patches/misc/patch_ver.txt`, `patches/patch_built.md`, `patches/xml/CUSAXXXXX.xml`), **cero** binarios del juego.
   - Release y Repo: API UTF-8 + preflight + readback exacto, títulos en ASCII, verificar `updated_at` de respuesta, verificar remoto vía `contents API?ref=main` y `git branch -r --contains <sha>` (nunca fiarse de `raw` cacheado).
