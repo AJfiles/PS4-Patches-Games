@@ -99,6 +99,24 @@
 - **⚠️ Limitations:** Hardware-limited in heavy open-world scenes (~31–35 FPS). `mask` is version-agnostic (`0x04e0744a` in `08.00` EU vs `0x04e0c60a` in `07.20` EU `CUSA18522`), tested only on `08.00` dump `6295fdd4...`.
 - **🧪 Tested / Needs Testers:** ✅ `CUSA18534` (EU `EP0001`, `08.00`, `SYSTEM_VER 9.00`, dump `6295fdd4...`) on PS4 Pro FW 9.00. ❓ Retail `08.00`, Base PS4, and other TitleIDs/versions need testers.
 
+#### 5. Marvel's Spider-Man (2018) (`01.19`)
+- **Release:** [`sm2018-01.19-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/sm2018-01.19-v1.0) | **Folder & Technical README:** [`patches/MarvelsSpiderMan/`](patches/MarvelsSpiderMan/README.md) | **Full Report:** [`SM2018-01.19-report.md`](patches/MarvelsSpiderMan/SM2018-01.19-report.md)
+- **TitleIDs:** `CUSA02299` (US, tested on `01.19` `fpkg`), `CUSA11993`, `CUSA11994`, `CUSA11995`, `CUSA09751`, `CUSA09893` (`60 FPS` + `Debug Menu` preserved at `01.19`; 4 new toggles use `AppVer="mask"`)
+
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(preserved from `illusion`)* | Unlocks 30 Hz cap (`0x0179f2a5` / `0x0179f30f`) | Gameplay ~40–50 FPS on PS4 Pro | Hardware/GPU-pipeline limited (`47.97 FPS` even in pause) |
+| **Disable Motion Blur** | `MotionBlurEnable = 0` (`0x01a03c11`) | Clearer image in motion | Visual preference; no FPS claim alone |
+| **Reduce Draw Distance (640m)** | `HibernateInstDrawDistance` `1152→640`, `Long` `3072→1536` | Part of the `+7.26 FPS` combined stack | Individual A/B `-0.03` / `-0.30 FPS`; stack all 4 for +FPS |
+| **Reduce FX Particles (64m)** | `HibernateFXDrawDistance` `256→64`, `MaxCount` `3000→500` | Part of the `+7.26 FPS` combined stack | Individual A/B `+1.57 FPS`; stack all 4 for +FPS |
+| **Reduce Ambient Animation Distance (64m)** | `AmbientAnimationFadeDistance` `128→64` (`0x01a03bf0`) | Part of the `+7.26 FPS` combined stack | Individual A/B `0.00 FPS`; stack all 4 for +FPS |
+
+- **📊 Measured Results (PS4 Pro, 1080p, FW 9.00):**
+  - Combined STACK (`A → B → A'`, heavy traversal, 30 s): Factory `39.98` → **STACK `46.87 FPS`** (`buckets 46..48`) → Factory `39.24 FPS` (`|A-A'|=0.74 FPS`, **`+7.26 FPS` combined**, zero objectionable pop-in).
+  - Cold boot (`pid=395`, `"5 Patches / 10 Patch Lines Applied"`): all 10 lines verified byte-for-byte, `15 s` **`49.95 FPS`** (`buckets [50]×15`).
+- **⚠️ Limitations:** Individual performance toggles do not reach `+3.0 FPS` alone — enable all 4 new toggles together (with `60 FPS`) for the measured `+7.26 FPS` gain.
+- **🧪 Tested / Needs Testers:** ✅ `CUSA02299` `01.19` (`fpkg`, `SYSTEM_VER 7.50`, `e94c0ceb...`) on PS4 Pro FW 9.00. ❓ Retail `01.19`, Base PS4, and other TitleIDs need testers.
+
 ### 🔬 Investigated & Discarded
 - **Miles Morales:**
   - *DRS Lock (`0x0588cbdc` → `2`)*: Marginal/no difference (DRS already stays at `2304x1296` at 60 FPS).
@@ -120,6 +138,10 @@
   - *Absolute `07.20` offset (`0x04e0c60a`)*: **Discarded.** Shifted to `0x04e0744a` in `08.00`; ported via 1-match anchored `mask`.
   - *Performance-lever census (`F1/F2/F2.4`, `575` unique strings across `8` large families + `13` small-family strings + `Grass`/`Tree`):* **Closed with 1 toggle (`60 FPS`, `global/per-frame = 0` in all families).** No `.prx` wall (`eboot.bin` holds the engine), but parameters live in parsers, `r::Reflect`/shader descriptors, or per-instance structs (`638` xrefs RIP-write swept; `0xe227d0`/`0xee6f35`/`0x5048948` stores name/hash metadata only).
   - *`H-AQ` (`0x07a439e8`, `0x07a439ec`, `0x05307e00`, `0x08fa1730`):* **Discarded with evidence.** `.bss` CLI slots initialized to `(-1, -1)` at `0x1683d91`; live `pid=150` has `temporalaadynamicresconservative = 0` (already off) and `adaptive = -1` (path skipped at `0x12061ac`); `0x5307e00` belongs to `r::Reflect` heap property descriptors (`0x4e373e7`). Hardware-limited (`31.25–48.00 FPS` measured).
+- **Marvel's Spider-Man (2018) (`CUSA02299 01.19`):**
+  - *Gameplay vs Pause (`F3.0`):* Gameplay **`49.02 FPS`** vs Pause **`47.97 FPS`** (`0x056e8914`, 30 s) — hardware/GPU-pipeline limited (`~48 FPS` even with simulation paused).
+  - *Individual distance/FX A/Bs:* `#1` (`-0.03 FPS`), `#2` (`-0.30 FPS`), `#3` (`0.00 FPS`), `#5` (`+1.57 FPS`) failed `+3.0 FPS` individually; **stacking all 4 (`F3.2`)** yielded **`+7.26 FPS`** (`39.61 → 46.87 FPS`).
+  - *`#4 Impostors` (`+0x20`/`+0x24`), `RenderBudgets`, `PedestrianDensity`, DRS:* **Discarded.** Impostor distances overwritten per-zone (`0x19042c1`, `0x1904c53`); `RenderBudgets` are memory sizes; crowd density is per-instance + content trade.
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -223,6 +245,24 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **⚠️ Limitaciones:** Limitado por hardware en zonas abiertas (~31–35 FPS). El `mask` es multiversión (`0x04e0744a` en `08.00` EU vs `0x04e0c60a` en `07.20` EU `CUSA18522`), probado solo en el dump `08.00` `6295fdd4...`.
 - **🧪 Probado / Sin probar:** ✅ `CUSA18534` (EU `EP0001`, `08.00`, `SYSTEM_VER 9.00`, dump `6295fdd4...`) en PS4 Pro FW 9.00. ❓ Sin probar en retail `08.00`, PS4 base ni otros TitleIDs/versiones.
 
+#### 5. Marvel's Spider-Man (2018) (`01.19`)
+- **Release:** [`sm2018-01.19-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/sm2018-01.19-v1.0) | **Carpeta y README técnico:** [`patches/MarvelsSpiderMan/`](patches/MarvelsSpiderMan/README.md) | **Informe completo:** [`SM2018-01.19-report.md`](patches/MarvelsSpiderMan/SM2018-01.19-report.md)
+- **TitleIDs:** `CUSA02299` (US, probado en `01.19` `fpkg`), `CUSA11993`, `CUSA11994`, `CUSA11995`, `CUSA09751`, `CUSA09893` (`60 FPS` + `Debug Menu` conservados en `01.19`; 4 toggles nuevos en `AppVer="mask"`)
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(conservado de `illusion`)* | Desbloquea límite de 30 Hz (`0x0179f2a5` / `0x0179f30f`) | Juego ~40–50 FPS en PS4 Pro | Limitado por hardware/pipeline GPU (`47.97 FPS` incluso en pausa) |
+| **Disable Motion Blur / Desactivar desenfoque de movimiento** | `MotionBlurEnable = 0` (`0x01a03c11`) | Imagen más nítida en movimiento | Preferencia visual; sin promesa de FPS aislado |
+| **Reduce Draw Distance (640m) / Reducir distancia de dibujado (640m)** | `HibernateInstDrawDistance` `1152→640`, `Long` `3072→1536` | Parte del stack combinado de `+7.26 FPS` | A/B individual `-0.03` / `-0.30 FPS`; combina los 4 para ganar FPS |
+| **Reduce FX Particles (64m) / Reducir partículas FX (64m)** | `HibernateFXDrawDistance` `256→64`, `MaxCount` `3000→500` | Parte del stack combinado de `+7.26 FPS` | A/B individual `+1.57 FPS`; combina los 4 para ganar FPS |
+| **Reduce Ambient Animation Distance (64m) / Reducir animación ambiental (64m)** | `AmbientAnimationFadeDistance` `128→64` (`0x01a03bf0`) | Parte del stack combinado de `+7.26 FPS` | A/B individual `0.00 FPS`; combina los 4 para ganar FPS |
+
+- **📊 Resultados medidos (PS4 Pro, 1080p, FW 9.00):**
+  - STACK combinado (`A → B → A'`, travesía pesada, 30 s): Fábrica `39.98` → **STACK `46.87 FPS`** (`buckets 46..48`) → Fábrica `39.24 FPS` (`|A-A'|=0.74 FPS`, **`+7.26 FPS` combinados**, sin pop-in molesto).
+  - En frío (`pid=395`, `"5 Patches / 10 Patch Lines Applied"`): las 10 líneas verificadas byte a byte, `15 s` **`49.95 FPS`** (`buckets [50]×15`).
+- **⚠️ Limitaciones:** Los toggles de rendimiento individuales no llegan a `+3.0 FPS` por separado — activa los 4 toggles nuevos juntos (con `60 FPS`) para obtener la ganancia medida de `+7.26 FPS`.
+- **🧪 Probado / Sin probar:** ✅ `CUSA02299` `01.19` (`fpkg`, `SYSTEM_VER 7.50`, `e94c0ceb...`) en PS4 Pro FW 9.00. ❓ Sin probar en retail `01.19`, PS4 base ni otros TitleIDs.
+
 ### 🔬 Investigado y Descartado
 - **Miles Morales:**
   - *DRS Lock (`0x0588cbdc` → `2`)*: Diferencia marginal/nula (a 60 FPS el DRS ya se mantiene en el escalón bajo `2304x1296`).
@@ -244,6 +284,10 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
   - *Offset absoluto `07.20` (`0x04e0c60a`):* **Descartado.** Desplazado a `0x04e0744a` en `08.00`; portado mediante `mask` anclado de 1 coincidencia.
   - *Censo de palancas (`F1/F2/F2.4`, `575` strings únicos en `8` familias grandes + `13` pequeñas + `Grass`/`Tree`):* **Cerrado con 1 toggle (`60 FPS`, `global/per-frame = 0` en todas).** Sin muro `.prx` (`eboot.bin` contiene el motor), pero los parámetros viven en parsers, descriptores `r::Reflect`/shader o structs por instancia (barrido de escrituras RIP en `638` xrefs; `0xe227d0`/`0xee6f35`/`0x5048948` solo guarda metadata de nombre/hash).
   - *`H-AQ` (`0x07a439e8`, `0x07a439ec`, `0x05307e00`, `0x08fa1730`):* **Descartado con evidencia.** Slots CLI en `.bss` inicializados a `(-1, -1)` en `0x1683d91`; en vivo (`pid=150`) `temporalaadynamicresconservative = 0` (ya desactivado) y `adaptive = -1` (ruta omitida en `0x12061ac`); `0x5307e00` pertenece a descriptores `r::Reflect` en heap (`0x4e373e7`). Limitado por hardware (`31.25–48.00 FPS` medidos).
+- **Marvel's Spider-Man (2018) (`CUSA02299 01.19`):**
+  - *Gameplay vs Pausa (`F3.0`):* Gameplay **`49.02 FPS`** vs Pausa **`47.97 FPS`** (`0x056e8914`, 30 s) — limitado por hardware/pipeline GPU (`~48 FPS` incluso con simulación pausada).
+  - *A/B individuales de distancia/FX:* `#1` (`-0.03 FPS`), `#2` (`-0.30 FPS`), `#3` (`0.00 FPS`), `#5` (`+1.57 FPS`) no alcanzaron `+3.0 FPS` por separado; **combinar los 4 (`F3.2`)** logró **`+7.26 FPS`** (`39.61 → 46.87 FPS`).
+  - *`#4 Impostors` (`+0x20`/`+0x24`), `RenderBudgets`, `PedestrianDensity`, DRS:* **Descartados.** Distancias de impostors sobreescritas por zona (`0x19042c1`, `0x1904c53`); `RenderBudgets` son tamaños de memoria; densidad de peatones es por instancia + *content trade*.
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.
