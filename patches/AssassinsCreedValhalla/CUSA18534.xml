@@ -5,9 +5,9 @@
     </TitleID>
     <Metadata Title="Assassin's Creed Valhalla"
               Name="60 FPS"
-              Note="Unlocks 60 FPS. Menus/loading ~60; gameplay ~30-51 by scene (hardware-limited), 1x speed.\nDesbloquea 60 FPS. Menús/carga ~60; juego ~30-51 según escena (límite de hardware), velocidad 1x."
+              Note="Unlocks 60 FPS. Menus ~60; gameplay ~30-48 (hardware-limited), 1x speed.\nDesbloquea 60 FPS. Menús ~60; juego ~30-48 (límite de hardware), velocidad 1x."
               Author="AJ, Jao"
-              PatchVer="1.0"
+              PatchVer="1.0.1"
               AppVer="mask"
               AppElf="eboot.bin">
         <PatchList>

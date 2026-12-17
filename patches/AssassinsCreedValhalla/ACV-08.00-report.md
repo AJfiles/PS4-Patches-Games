@@ -11,8 +11,8 @@
 - **Decrypted `eboot.bin`:** `134,812,408 B`, SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853`
 - **Hardware / Firmware:** PS4 Pro, FW `9.00`, GoldHEN, `1080p` output
 - **Engine:** Ubisoft AnvilNext 2.0 (`eboot.bin` directly imports `libSceVideoOut.sprx`)
-- **XML (`v1.0`):** [`CUSA18534.xml`](CUSA18534.xml) (`686 B`, SHA-256 `381b366ecb6849b2e581bdda31f1b0241bdb1a35e4e8ebe7f1c0c6f68378f4e8`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) (`patch1.zip` `948 B`, SHA-256 `eb8bfedc522e64435c61e78c615a2ba1f476a4e811fe19af4b1c52be1170caec`)
+- **XML (`v1.0.1`):** [`CUSA18534.xml`](CUSA18534.xml) (`651 B`, SHA-256 `f988fc0591a55d90e7192a3e0db300c60448ff9f989db9e319333a692a88c591`)
+- **Release:** [`acv-08.00-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0.1) (`patch1.zip` `920 B`, SHA-256 `53dfb292d5bb62803324f99ca61559dc6633c0b926770ad057bf60c24ddcfefc`)
 
 ### 2. FlipRate Site & `mask` Uniqueness
 - **`07.20` (`CUSA18522`, Jao) vs. `08.00` (`CUSA18534`):** Jao's `07.20` absolute address `0x04e0c60a` shifted in `08.00` to `0x04e0744a` (same `GOT 0x06ead490` → `libSceVideoOut 0x800453de0` `sceVideoOutSetFlipRate(m_VideoOutputPort, m_PresentationInterval)`).
@@ -57,8 +57,8 @@
 - **`eboot.bin` descifrado:** `134,812,408 B`, SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853`
 - **Hardware / Firmware:** PS4 Pro, FW `9.00`, GoldHEN, salida `1080p`
 - **Motor:** Ubisoft AnvilNext 2.0 (`eboot.bin` importa directamente `libSceVideoOut.sprx`)
-- **XML (`v1.0`):** [`CUSA18534.xml`](CUSA18534.xml) (`686 B`, SHA-256 `381b366ecb6849b2e581bdda31f1b0241bdb1a35e4e8ebe7f1c0c6f68378f4e8`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) (`patch1.zip` `948 B`, SHA-256 `eb8bfedc522e64435c61e78c615a2ba1f476a4e811fe19af4b1c52be1170caec`)
+- **XML (`v1.0.1`):** [`CUSA18534.xml`](CUSA18534.xml) (`651 B`, SHA-256 `f988fc0591a55d90e7192a3e0db300c60448ff9f989db9e319333a692a88c591`)
+- **Release:** [`acv-08.00-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0.1) (`patch1.zip` `920 B`, SHA-256 `53dfb292d5bb62803324f99ca61559dc6633c0b926770ad057bf60c24ddcfefc`)
 
 ### 2. Sitio FlipRate y Unicidad del `mask`
 - **`07.20` (`CUSA18522`, Jao) vs. `08.00` (`CUSA18534`):** La dirección absoluta `0x04e0c60a` de `07.20` se desplazó en `08.00` a `0x04e0744a` (mismo `GOT 0x06ead490` → `sceVideoOutSetFlipRate`).

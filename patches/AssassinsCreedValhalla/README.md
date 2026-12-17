@@ -2,8 +2,8 @@
 
 - **TitleID / Region:** `CUSA18534` (EU, `EP0001-CUSA18534_00-GAME000000000000`)
 - **Tested Dump:** `08.00`, `SYSTEM_VER 0x9008000` (`9.00`, possible backport), `eboot.bin` SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853`
-- **XML:** [`CUSA18534.xml`](CUSA18534.xml) (`686 B`, SHA-256 `381b366ecb6849b2e581bdda31f1b0241bdb1a35e4e8ebe7f1c0c6f68378f4e8`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Full Report:** [`ACV-08.00-report.md`](ACV-08.00-report.md)
+- **XML:** [`CUSA18534.xml`](CUSA18534.xml) (`651 B`, SHA-256 `f988fc0591a55d90e7192a3e0db300c60448ff9f989db9e319333a692a88c591`)
+- **Release:** [`acv-08.00-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0.1) | **Full Report:** [`ACV-08.00-report.md`](ACV-08.00-report.md)
 
 ## 🇬🇧 Technical Details (EN)
 Port of `Jao`'s `CUSA18522` (`07.20`) 60 FPS patch to `CUSA18534` (`08.00`) using a version-agnostic `mask` (`Author="AJ, Jao"`, `AppVer="mask"`, `AppElf="eboot.bin"`):

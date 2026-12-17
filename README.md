@@ -86,7 +86,7 @@
 - **🧪 Tested / Needs Testers:** ✅ `CUSA11461` `01.12` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11454` (EU), Base PS4, and retail `01.12` need testers.
 
 #### 4. Assassin's Creed Valhalla (`08.00`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Folder & Technical README:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Full Report:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
+- **Release:** [`acv-08.00-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0.1) | **Folder & Technical README:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Full Report:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
 - **TitleIDs:** `CUSA18534` (EU `EP0001`, tested on dump `6295fdd4...`) (`AppVer="mask"`, **verified on `08.00` only**)
 
 | Toggle | What it does | What to expect | Cost / trade-off |
@@ -206,7 +206,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **🧪 Probado / Sin probar:** ✅ `CUSA11461` `01.12` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11454` (EU), PS4 base ni retail `01.12`.
 
 #### 4. Assassin's Creed Valhalla (`08.00`)
-- **Release:** [`acv-08.00-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0) | **Carpeta y README técnico:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Informe completo:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
+- **Release:** [`acv-08.00-v1.0.1`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/acv-08.00-v1.0.1) | **Carpeta y README técnico:** [`patches/AssassinsCreedValhalla/`](patches/AssassinsCreedValhalla/README.md) | **Informe completo:** [`ACV-08.00-report.md`](patches/AssassinsCreedValhalla/ACV-08.00-report.md)
 - **TitleIDs:** `CUSA18534` (EU `EP0001`, probado en dump `6295fdd4...`) (`AppVer="mask"`, **verificado solo en `08.00`**)
 
 | Toggle | Qué hace | Qué esperar | Coste / compromiso |
