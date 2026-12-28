@@ -72,3 +72,41 @@ Conserva intactas las entradas `60 FPS` y `Debug Menu` de `illusion` (`AppVer="0
 ### Créditos / Credits
 - **AJ** — Reverse engineering, live A/B & stack validation, 4 `mask` toggles, cold-boot verification.
 - **illusion** — Original `01.19` `60 FPS` and `Debug Menu` patches.
+
+---
+
+<!-- FULL_RELEASE_NOTES_F5 -->
+## Full Release Notes / Notas Completas (`sm2018-01.19-v1.0`)
+
+🇬🇧 English — Marvel's Spider-Man (2018) (`01.19`, `v1.0`)
+
+- **TitleIDs:** `CUSA02299` (tested on `01.19` `fpkg`, `SYSTEM_VER 7.50`), `CUSA11993`, `CUSA11994`, `CUSA11995`, `CUSA09751`, `CUSA09893`
+- **Requirements:** GoldHEN + PS4 Cheats Manager >= 1.0.3 + Enable Plugins (`game_patch.prx`)
+- **Technical README:** `patches/MarvelsSpiderMan/README.md` | **Full Report:** `patches/MarvelsSpiderMan/SM2018-01.19-report.md`
+
+### Toggles
+Preserves `illusion`'s `60 FPS` and `Debug Menu` (`AppVer="01.19"`) intact and adds 4 independent `AppVer="mask"` toggles (`Author="AJ"`):
+| Toggle | What it does | Notes |
+| :- | :- | :- |
+| **60 FPS** (`illusion`) | Unlocks 30 Hz cap (`0x0179f2a5` / `0x0179f30f`) | Preserved intact |
+| **Disable Motion Blur** | `MotionBlurEnable = 0` (`0x01a03c11`) | Visual preference; clearer image in motion |
+| **Reduce Draw Distance (640m)** | `HibernateInstDrawDistance` `1152→640`, `Long` `3072→1536` | Stack all 4 toggles for `+FPS` |
+| **Reduce FX Particles (64m)** | `HibernateFXDrawDistance` `256→64`, `MaxCount` `3000→500` | Stack all 4 toggles for `+FPS` |
+| **Reduce Ambient Animation Distance (64m)** | `AmbientAnimationFadeDistance` `128→64` (`0x01a03bf0`) | Stack all 4 toggles for `+FPS` |
+
+- **Measured (PS4 Pro, FW 9.00, 1080p):** Individual toggles do not reach `+3.0 FPS` alone (`-0.30..+1.57 FPS`), but **stacking all 4** yielded **`+7.26 FPS`** (`39.98 → 46.87 → 39.24 FPS`, `|A-A'|=0.74 FPS`, zero objectionable pop-in). Cold boot (`pid=395`, `"5 Patches / 10 Patch Lines Applied"`): **`49.95 FPS`** (`15 s`).
+- **Fallback:** If still locked at `30 FPS` or experiencing issues on another build, **DISABLE** the toggles and report it.
+- **Files & SHA-256:**
+  - `CUSA02299.xml` (`3968 B`): `f0429095e197ac30b11fb794d6097f00f27ef934ef41162cca75f50c398c5e40`
+  - `patch1.zip` (`1622 B`): `3eb13f39fad573c95867ebafe959a63c55ed4290d85ed3d880f24e25709db4b2`
+
+---
+
+🇪🇸 Español — Marvel's Spider-Man (2018) (`01.19`, `v1.0`)
+
+- **TitleIDs:** `CUSA02299` (probado en `01.19` `fpkg`, `SYSTEM_VER 7.50`), `CUSA11993`, `CUSA11994`, `CUSA11995`, `CUSA09751`, `CUSA09893`
+- **Requisitos:** GoldHEN + PS4 Cheats Manager >= 1.0.3 + Enable Plugins (`game_patch.prx`)
+- **README técnico:** `patches/MarvelsSpiderMan/README.md` | **Informe completo:** `patches/MarvelsSpiderMan/SM2018-01.19-report.md`
+
+- **Medido (PS4 Pro, FW 9.00, 1080p):** Los toggles individuales no llegan a `+3.0 FPS` por separado (`-0.30..+1.57 FPS`), pero **combinar los 4** logró **`+7.26 FPS`** (`39.98 → 46.87 → 39.24 FPS`, `|A-A'|=0.74 FPS`, sin pop-in molesto). En frío (`pid=395`, `"5 Patches / 10 Patch Lines Applied"`): **`49.95 FPS`** (`15 s`).
+- **Si sigues a 30 FPS** o notas fallos en otro build, **DESACTIVA** los toggles y repórtalo.

@@ -54,3 +54,36 @@ Port del parche de 60 FPS de `Jao` (`CUSA18522` `07.20`) a `CUSA18534` (`08.00`)
 ### Créditos / Credits
 - **AJ** — Port to `08.00`, `mask` pattern, live/cold-boot verification.
 - **Jao** — Original `07.20` (`CUSA18522`) 60 FPS patch.
+
+---
+
+<!-- FULL_RELEASE_NOTES_F5 -->
+## Full Release Notes / Notas Completas (`acv-08.00-v1.0.1`)
+
+## 🇬🇧 English — Assassin's Creed Valhalla (`08.00`, `v1.0.1`)
+- **TitleID / Region:** `CUSA18534` (EU `EP0001-CUSA18534_00-GAME000000000000`)
+- **Tested Dump:** `08.00`, `SYSTEM_VER 0x9008000` (`9.00`, possible backport), `eboot.bin` SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853` (`AppVer="mask"`, tested on this dump only)
+- **What changed in `v1.0.1`:** Note-only correction: gameplay range corrected to measured `30-48`; main menus `~60` overlay-observed (AJ); patch bytes identical.
+- **Measured Results (PS4 Pro, FW 9.00, 1080p):**
+  - Main menus: `~60 FPS` (overlay-observed); gameplay `31.25–48.00 FPS` measured (`31.25 FPS` 20s / `46.40 FPS` sky 5s live RPC `pid=109`; `32.47 FPS` 15s / `48.00 FPS` sky 5s cold boot `pid=150`, `"1 Patch / 1 Patch Line Applied"`, **1x speed**).
+- **Full Report:** [`ACV-08.00-report.md`](https://github.com/AJfiles/PS4-Patches-Games/blob/main/patches/AssassinsCreedValhalla/ACV-08.00-report.md)
+- **Installation:** FTP `CUSA18534.xml` to `/user/data/GoldHEN/patches/xml/` or install `patch1.zip` via PS4 Cheats Manager, enable `60 FPS`, close the game **COMPLETELY**, and relaunch.
+- **Unsupported build fallback:** If you are still locked at `30 FPS` after enabling the toggle, your build is unsupported: **DISABLE** the toggle to return to exact `1.00x` speed and report it.
+- **Files & SHA-256:**
+  - `CUSA18534.xml` (`651 B`): `f988fc0591a55d90e7192a3e0db300c60448ff9f989db9e319333a692a88c591`
+  - `patch1.zip` (`920 B`): `53dfb292d5bb62803324f99ca61559dc6633c0b926770ad057bf60c24ddcfefc`
+
+---
+
+## 🇪🇸 Español — Assassin's Creed Valhalla (`08.00`, `v1.0.1`)
+- **TitleID / Región:** `CUSA18534` (EU `EP0001-CUSA18534_00-GAME000000000000`)
+- **Dump probado:** `08.00`, `SYSTEM_VER 0x9008000` (`9.00`, posible backport), `eboot.bin` SHA-256 `6295fdd419dbdf96ca4ff2105ad69090c8c5fb084ef8cbf06cb0df3205b56853` (`AppVer="mask"`, probado solo en este dump)
+- **Cambios en `v1.0.1`:** Corrección solo de Note: rango en partida corregido al medido `30-48`; menús principales `~60` observado en overlay (AJ); bytes del parche idénticos.
+- **Resultados medidos (PS4 Pro, FW 9.00, 1080p):**
+  - Menús principales: `~60 FPS` (observado en overlay); en partida `31.25–48.00 FPS` medido (`31.25 FPS` 20s / `46.40 FPS` cielo 5s en vivo `pid=109`; `32.47 FPS` 15s / `48.00 FPS` cielo 5s en frío `pid=150`, `"1 Patch / 1 Patch Line Applied"`, **velocidad 1x**).
+- **Informe completo:** [`ACV-08.00-report.md`](https://github.com/AJfiles/PS4-Patches-Games/blob/main/patches/AssassinsCreedValhalla/ACV-08.00-report.md)
+- **Instalación:** Sube `CUSA18534.xml` por FTP a `/user/data/GoldHEN/patches/xml/` o instala `patch1.zip` vía PS4 Cheats Manager, activa `60 FPS`, cierra el juego **COMPLETAMENTE** y relánzalo.
+- **Fallback en build no soportado:** Si tras activar el toggle sigues a `30 FPS`, tu build no está soportado: **DESACTIVA** el toggle para volver a `1.00x` exacto y repórtalo.
+- **Archivos y SHA-256:**
+  - `CUSA18534.xml` (`651 B`): `f988fc0591a55d90e7192a3e0db300c60448ff9f989db9e319333a692a88c591`
+  - `patch1.zip` (`920 B`): `53dfb292d5bb62803324f99ca61559dc6633c0b926770ad057bf60c24ddcfefc`

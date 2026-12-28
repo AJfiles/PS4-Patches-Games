@@ -27,3 +27,48 @@ Jump Force v1.0 incluye **1 toggle atómico de 2 líneas `"60 FPS"`** (`Author="
 1. **`UEngine::GetMaxFPS` (`0x021d0a27`, `Offset="+11"`)**: fija `*t.MaxFPS = 60.0f` en menús, lobby y batalla.
 2. **`AJ5BattleGameSystem::BeginPlay` (`0x02d9c5ca`, `Offset="+17"`)**: fuerza `FPSMode = 1` (`EJ5FPSMode::FPS60`) para que el bucle de batalla ejecute 1 paso de `1/60s` por frame (velocidad 1x) en lugar de 2 sub-pasos (velocidad 2x).
 - **Probado en:** `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. **Sin probar:** `CUSA11625` (US), PS4 base y retail.
+
+---
+
+<!-- FULL_RELEASE_NOTES_F5 -->
+## Full Release Notes / Notas Completas (`jf-03.03-v1.0`)
+
+## 🇬🇧 English
+
+**Jump Force (`03.03`) — 60 FPS (`v1.0`)**
+
+- **TitleIDs:** `CUSA11638` (EU, tested), `CUSA11625` (US, needs tester)
+- **Tested Version:** `03.03` (`mask`-based)
+- **Toggles (1 atomic 2-line toggle):**
+
+| Toggle | What it does | What to expect | Cost / trade-off |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(atomic 2-line)* | Forces `t.MaxFPS = 60.0` + `AJ5BattleGameSystem` `FPSMode = FPS60` | Menus, lobby, and battles at ~60 FPS with normal 1x speed, normal hit-stop/KO, and synced audio | Battle logic is frame-tied (`game speed = FPS / 60`): drops below 60 FPS slow down proportionally |
+
+- **Measured Results (PS4 Pro, FW 9.00):** Canonical `FApp::DeltaTime` 30s measurements: **`0.92x–1.00x`** average depending on scene (`55.48 FPS` heavy 3v3/effects, `59.83 FPS` calmer battle), with brief dips during heavy effects (min `~33 FPS` = `~0.55x`).
+- **Limitations:** Game speed in battle = `FPS / 60`.
+- **Installation:** Upload `CUSA11638.xml` via FTP to `/user/data/GoldHEN/patches/xml/`, or use `patch1.zip` via Cheats Manager USB/HDD Update. Close the game completely and relaunch. See [README](https://github.com/AJfiles/PS4-Patches-Games#readme).
+- **Tested / Needs Testers:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) on PS4 Pro FW 9.00. ❓ `CUSA11625` (US), Base PS4, and retail `03.03` need testers.
+- **Credits:** **AJ**, **GoldHEN**, **PS4 Cheats Manager**, **ps4debug-NG**.
+
+---
+
+## 🇪🇸 Español
+
+**Jump Force (`03.03`) — 60 FPS (`v1.0`)**
+
+- **TitleIDs:** `CUSA11638` (EU, probado), `CUSA11625` (US, sin probar)
+- **Versión probada:** `03.03` (`mask`)
+- **Toggles (1 toggle atómico de 2 líneas):**
+
+| Toggle | Qué hace | Qué esperar | Coste / compromiso |
+| :--- | :--- | :--- | :--- |
+| **60 FPS** *(atómico, 2 líneas)* | Fuerza `t.MaxFPS = 60.0` + `AJ5BattleGameSystem` `FPSMode = FPS60` | Menús, lobby y batallas a ~60 FPS con velocidad 1x normal, hit-stop/KO normales y audio sincronizado | Lógica de batalla atada a frame (`velocidad = FPS / 60`): caídas bajo 60 FPS ralentizan proporcionalmente |
+
+- **Resultados medidos (PS4 Pro, FW 9.00):** Mediciones canónicas de 30 s vía `FApp::DeltaTime`: **`0.92x–1.00x`** de media según escena (`55.48 FPS` en 3v3/efectos pesados, `59.83 FPS` en combate tranquilo), con caídas breves en efectos pesados (mín `~33 FPS` = `~0.55x`).
+- **Limitaciones:** Velocidad en combate = `FPS / 60`.
+- **Instalación:** Sube `CUSA11638.xml` por FTP a `/user/data/GoldHEN/patches/xml/` o usa `patch1.zip` vía USB/HDD en Cheats Manager. Cierra el juego por completo y relanza. Ver [README](https://github.com/AJfiles/PS4-Patches-Games#readme).
+- **Probado / Sin probar:** ✅ `CUSA11638` (EU) `03.03` (fpkg backport) en PS4 Pro FW 9.00. ❓ Sin probar en `CUSA11625` (US), PS4 base ni retail `03.03`.
+- **Créditos:** **AJ**, **GoldHEN**, **PS4 Cheats Manager**, **ps4debug-NG**.
+
+> **Metadata-only update:** bilingual toggle names + shorter notes. Patch bytes unchanged (verified line-by-line). / **Actualización solo de metadatos:** nombres bilingües y notas más cortas. Bytes del parche sin cambios (verificado línea por línea).
