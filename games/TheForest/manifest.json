@@ -1,0 +1,82 @@
+{
+  "game": "The Forest",
+  "title_id": "CUSA12398",
+  "content_id": "EP0238-CUSA12398_00-THEFOREST0000000",
+  "region": "EU",
+  "app_ver": "01.15",
+  "dump_type": "fpkg_backport",
+  "system_ver": "0x5508000",
+  "system_ver_human": "5.50",
+  "tested_fw": "9.00",
+  "console": "PS4 Pro (Neo Mode)",
+  "engine": "Unity (IL2CPP v23)",
+  "package_type": "hybrid_xml_plus_prx",
+  "unlocked_by_default": true,
+  "measured_fps": {
+    "zone": "Same forest zone, 1080p native, cold boot, 3x10s on 0x01916f18",
+    "baseline_1080p": {
+      "pid": 2804,
+      "fps": 49.92,
+      "mean_ft_ms": 20.03,
+      "speed_rt": 1.0004
+    },
+    "v1_recommended_preset": {
+      "pid": 3254,
+      "toggles": [
+        "Disable All Post-FX (Plugin)",
+        "Low Shadow Resolution",
+        "Disable Soft Vegetation",
+        "FOV 90"
+      ],
+      "fps": 62.37,
+      "mean_ft_ms": 16.04,
+      "speed_time": 1.0000,
+      "note": "Ceiling ~60 FPS CPU-bound (~92% single core observed in AJ captures)"
+    }
+  },
+  "deliverables": {
+    "xml": {
+      "path": "CUSA12398.xml",
+      "size": 9119,
+      "sha256": "602885b06db89d330a4e5c9041b4ca0115a3c45334a48a24f441ecb5bcf64475",
+      "toggles": 12,
+      "patch_lines": 20
+    },
+    "plugin": {
+      "path": "AJ_TheForest_VisualBoost.prx",
+      "size": 54880,
+      "sha256": "7b6630df13ed193fa05c4ecba292ab773ccc36cbf5bfd37f25be47b71a20ddeb",
+      "version": "2.0.0",
+      "titleid_gate": "CUSA12398"
+    }
+  },
+  "dumped_binaries_verified": {
+    "eboot.bin": {
+      "size": 21813434,
+      "sha256": "572073b1c1c90aee653e5920948c577f82e1e7c79b57addc46a1f90f1bf9661d"
+    },
+    "Il2CppUserAssemblies.prx": {
+      "size": 63849064,
+      "sha256": "3b9243aaedac5b64718b6ca021df98e74b94da77506ce706bab814f5a6c3df6f"
+    },
+    "global-metadata.dat": {
+      "size": 15400780,
+      "sha256": "238c400de31e28ed4f7f14e7781ea3b33de0d0bd6964ded680d78fce1d85a6c3"
+    },
+    "param.sfo": {
+      "size": 1896,
+      "sha256": "866339556c1d82c15e00fb3f69eec6bdba8ee89bb91a36725cd51e4477c3d51f"
+    },
+    "PS4Util.prx": {
+      "size": 51178,
+      "sha256": "d921f164df32cf0a929c274e4c90e3575e772e3fe9d697d68fd446f692341fca"
+    }
+  },
+  "build_toolchain": {
+    "openorbis": "v0.5.3 (toolchain-llvm-18)",
+    "goldhen_plugins_sdk_commit": "bcea3c7ef01dac6d7f9f49ebf9e90fe66d86f5f7",
+    "static_lib": "libGoldHEN_Hook.a"
+  },
+  "upstream_pr_eligible": false,
+  "upstream_pr_note": "Hybrid XML + PRX package; illusionyy/PS-Game-Patch is XML-only so the 5 Post-FX toggles would be inert without AJ_TheForest_VisualBoost.prx."
+}

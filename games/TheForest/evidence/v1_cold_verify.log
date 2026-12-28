@@ -1,0 +1,44 @@
+0xBDDD0006: {'pid': 3254, 'titleid': 'CUSA12398', 'contentid': 'EP0238-CUSA12398_00-THEFOREST0000000', 'name': 'eboot.bin', 'app_ver': '01.15'}
+Il2CppUserAssemblies.prx base = 0x8029c000, AJ_TheForest_VisualBoost.prx loaded = True
+
+=== 5 Post-FX Flags in eboot.bin ===
+  Flag ALL (0x005163c0)     : got=0x01 exp=0x01 OK=True
+  Flag MB (0x0052bb60)      : got=0x90 exp=0x90 OK=True
+  Flag SSAO (0x005580d0)    : got=0x90 exp=0x90 OK=True
+  Flag BLOOM (0x0055af00)   : got=0x90 exp=0x90 OK=True
+  Flag DOF (0x00589c20)     : got=0x90 exp=0x90 OK=True
+
+=== 7 PRX Post-FX Patches ===
+  MotionBlur::get_active          : got=31c0c3 exp=31c0c3 OK=True
+  AmbientOcclusion::get_active    : got=31c0c3 exp=31c0c3 OK=True
+  AmplifyOcclusion::OnEnable      : got=c3 exp=c3 OK=True
+  AmplifyOcclusion::OnPreRender   : got=c3 exp=c3 OK=True
+  Bloom::get_active               : got=31c0c3 exp=31c0c3 OK=True
+  DepthOfField::get_active        : got=31c0c3 exp=31c0c3 OK=True
+  DoFDeprecated::CheckResources   : got=31c0c3 exp=31c0c3 OK=True
+
+=== Active XML Lines (eboot.bin) ===
+  shadowResolution (0x0060cc93)   : OK=True got=31c99090
+  softVeg_1 (0x0063fcf9)          : OK=True got=4531f69090
+  softVeg_2 (0x00a9cd8c)          : OK=True got=4531ff909090
+  softVeg_3 (0x00f2cbf9)          : OK=True got=31db909090
+  FOV90_Cave (0x017b4020)         : OK=True got=c5fa1083400100008b83400100003d00
+  FOV90_Dirty (0x00574563)        : OK=True got=909090909090
+  FOV90_Hook (0x005746bc)         : OK=True got=e95ff92301909090
+
+=== Inactive XML Lines (must remain original) ===
+  shadowDistance (0x00a6629b)     : OK=True got=31c9c5f97ec2c5f82ec80f47d1
+  lodBias_Apply (0x006e4ed9)      : OK=True got=490f46cb8b09
+  lodBias_SetGuard (0x00a6660a)   : OK=True got=75027b5b
+  VSync_1 (0x0111f84c)            : OK=True got=8b440864
+  VSync_2 (0x01127e3d)            : OK=True got=8b440364
+
+Live [0x01916f10] vSyncCount = 0
+
+=== V1 Cold Boot 3x10s Measurement (TimeManager=0x200731c80) ===
+  W1: dN=616, wall=10.016s, N/wall=61.50 FPS, mean_ft=16.26ms, Time.time=0.9994x, rt=0.9994x, buckets=[61, 61, 61, 61, 62, 62, 62, 62, 62, 62]
+  W2: dN=625, wall=10.016s, N/wall=62.40 FPS, mean_ft=16.03ms, Time.time=1.0008x, rt=1.0008x, buckets=[62, 62, 63, 62, 63, 62, 63, 63, 62, 63]
+  W3: dN=633, wall=10.015s, N/wall=63.21 FPS, mean_ft=15.82ms, Time.time=0.9997x, rt=0.9997x, buckets=[63, 63, 64, 63, 63, 63, 64, 63, 64, 63]
+  MEAN V1: 62.37 FPS (16.04 ms), Time.time=1.0000x
+
+ALL_OK=True (flags=True, prx=True, active=True, inactive=True, plugin_loaded=True)

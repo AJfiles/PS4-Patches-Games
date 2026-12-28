@@ -1,0 +1,4 @@
+0xBDDD0006: {'pid': 3302, 'titleid': 'CUSA11461', 'contentid': 'UP4040-CUSA11461_00-CONTROL000000000', 'name': 'eboot.bin', 'app_ver': '01.12'}
+AJ_TheForest_VisualBoost.prx loaded in CUSA11461: False
+PRX modules in pid 3302: ['app_ps4_f.prx', 'bonsai_ps4_f.prx', 'coregame_ps4_f.prx', 'coreshared_ps4_f.prx', 'd3d_ps4_f.prx', 'expression_ps4_f.prx', 'game_patch.prx', 'input_ps4_f.prx', 'libCoherentGTCore.prx', 'libCoherentGTJS.prx', 'libCoherentUIGT.prx', 'libRenoirCore.PS4.prx', 'libSceFios2.prx', 'libWTF.prx', 'libc.prx', 'libicuin.prx', 'loc_ps4_f.prx', 'navigation_ps4_f.prx', 'network_ps4_f.prx', 'physics_ps4_f.prx', 'platform_ps4_f.prx', 'puppet_ps4_f.prx', 'renderer_ps4_f.prx', 'rl_ps4_f.prx', 'snd_ps4_f.prx', 'ui_ps4_f.prx']
+V2_ISOLATION_OK=True

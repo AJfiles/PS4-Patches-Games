@@ -1,0 +1,20 @@
+0xBDDD0006: {'pid': 3381, 'titleid': 'CUSA12398', 'contentid': 'EP0238-CUSA12398_00-THEFOREST0000000', 'name': 'eboot.bin', 'app_ver': '01.15'}
+Il2CppUserAssemblies.prx base = 0x8029c000
+
+=== 5 Post-FX Flags (mode=bloom) ===
+  Flag ALL (0x005163c0)     : got=0x90 exp=0x90 OK=True
+  Flag MB (0x0052bb60)      : got=0x90 exp=0x90 OK=True
+  Flag SSAO (0x005580d0)    : got=0x90 exp=0x90 OK=True
+  Flag BLOOM (0x0055af00)   : got=0x01 exp=0x01 OK=True
+  Flag DOF (0x00589c20)     : got=0x90 exp=0x90 OK=True
+
+=== 7 PRX Post-FX Points (mode=bloom) ===
+  MotionBlur::get_active (ORIG)           : got=554889e54157 exp=554889e54157 OK=True
+  AmbientOcclusion::get_active (ORIG)     : got=554889e55350 exp=554889e55350 OK=True
+  AmplifyOcclusion::OnEnable (ORIG)       : got=554889e54156 exp=554889e54156 OK=True
+  AmplifyOcclusion::OnPreRender (ORIG)    : got=554889e54157 exp=554889e54157 OK=True
+  Bloom::get_active (PATCH)               : got=31c0c3 exp=31c0c3 OK=True
+  DepthOfField::get_active (ORIG)         : got=554889e55350 exp=554889e55350 OK=True
+  DoFDeprecated::CheckResources (ORIG)    : got=554889e54157 exp=554889e54157 OK=True
+
+V3B_BLOOM_SOLO_OK=True
