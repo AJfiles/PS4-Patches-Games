@@ -118,7 +118,7 @@
 - **🧪 Tested / Needs Testers:** ✅ `CUSA02299` `01.19` (`fpkg`, `SYSTEM_VER 7.50`, `e94c0ceb...`) on PS4 Pro FW 9.00. ❓ Retail `01.19`, Base PS4, and other TitleIDs need testers.
 
 #### 6. The Forest (`01.15`) — *First Hybrid Pack (XML + PRX Plugin)*
-- **Release:** [`tf-01.15-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/tf-01.15-v1.0) | **Folder & Technical README:** [`games/TheForest/`](games/TheForest/README.md) | **Install Guide:** [`INSTALL.md`](games/TheForest/INSTALL.md) | **Plugin:** [`plugins/AJ_TheForest_VisualBoost/`](plugins/AJ_TheForest_VisualBoost/) | **Full Report:** [`TF-report.md`](games/TheForest/evidence/TF-report.md)
+- **Release:** [`tf-01.15-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/tf-01.15-v1.0) | **Folder & Technical README:** [`patches/TheForest/`](patches/TheForest/README.md) | **Install Guide:** [`INSTALL.md`](patches/TheForest/INSTALL.md) | **Plugin:** [`patches/TheForest/plugin/`](patches/TheForest/plugin/) | **Full Report:** [`TF-report.md`](patches/TheForest/evidence/TF-report.md)
 - **TitleIDs:** `CUSA12398` (EU `EP0238`, `fpkg` backport `SYSTEM_VER 5.50`, FW `9.00`) — *already unlocked natively on PS4 Pro (this is a performance/visual boost, NOT a "60 FPS unlock")*
 
 | Toggle | Requires Plugin? | Measured Gain / Effect | Recommended |
@@ -131,7 +131,9 @@
 | **Enable VSync (No Tearing)** | No | Removes screen tearing (`~54.4 FPS` vs `~60.6`) | **OFF** *(optional)* |
 | **FOV 90 / FOV 120** | No | Gameplay camera only (HUD/menus untouched via filtered cave `68°–85°`; do not combine) | **FOV 90** *(optional)* |
 
-- **⚠️ Limitations & Upstream Note:** Ceiling `~60 FPS` CPU-bound (`~92%` single core). `720p`/`990p` are **NO-GO** (freeze on frame 1). Post-FX require `AJ_TheForest_VisualBoost.prx` (`[CUSA12398]` in `plugins.ini` + `Enable Plugins=ON`). **No upstream PR** to `illusionyy/PS-Game-Patch` because upstream is XML-only (the 5 Post-FX toggles would be inert without the companion `.prx`).
+- **⚠️ Limitations & Upstream Note:** Ceiling `~60 FPS` CPU-bound (`~92%` single core). `720p`/`990p` are **NO-GO** (freeze on frame 1). Post-FX require `AJ_TheForest_VisualBoost.prx` (`[CUSA12398]` in `plugins.ini` + `Enable Plugins=ON`). Upstream PR submitted with hybrid note & link to this release (companion `.prx` required for the 5 Post-FX toggles).
+
+> **Repository layout convention:** Every game lives under `patches/<Game>/` (with any optional companion `.prx` plugin source/binary inside `patches/<Game>/plugin/`).
 
 ### 🔬 Investigated & Discarded
 - **Miles Morales:**
@@ -158,6 +160,11 @@
   - *Gameplay vs Pause (`F3.0`):* Gameplay **`49.02 FPS`** vs Pause **`47.97 FPS`** (`0x056e8914`, 30 s) — hardware/GPU-pipeline limited (`~48 FPS` even with simulation paused).
   - *Individual distance/FX A/Bs:* `#1` (`-0.03 FPS`), `#2` (`-0.30 FPS`), `#3` (`0.00 FPS`), `#5` (`+1.57 FPS`) failed `+3.0 FPS` individually; **stacking all 4 (`F3.2`)** yielded **`+7.26 FPS`** (`39.61 → 46.87 FPS`).
   - *`#4 Impostors` (`+0x20`/`+0x24`), `RenderBudgets`, `PedestrianDensity`, DRS:* **Discarded.** Impostor distances overwritten per-zone (`0x19042c1`, `0x1904c53`); `RenderBudgets` are memory sizes; crowd density is per-instance + content trade.
+- **The Forest (`CUSA12398 01.15`):**
+  - *`720p` (`1280×720`) / `990p` (`1760×990`) resolution patches:* **NO-GO.** Both apply in `ScreenManager` (`0x010f563b`) but freeze at frame 1 (`0x01916f18 = 1`) on PS4 Pro.
+  - *Base-console 60 FPS unlock:* **NO-GO (unnecessary).** Frame rate is already unlocked natively (`sceVideoOutSetFlipRate(handle, 0)`, `vSyncCount=0`).
+  - *`shadowDistance` (`147→50`), `softVegetation` (`1→0`), `lodBias` (`1.0→0.5`):* **`~0 FPS` / `<=0 FPS`** due to CPU ceiling (`~92%` single core); `shadowDistance` and `lodBias` can cause shadow flickering (recommended **OFF**).
+  - *Post-FX (`MotionBlur`, `SSAO`, `Bloom`, `DoF`) XML-only:* **NO-GO without plugin.** Unity C# scripts live in `Il2CppUserAssemblies.prx` (`game_patch` has `g_PRX=false`); solved via companion `AJ_TheForest_VisualBoost.prx`.
 
 ### 🙏 Credits
 - **AJ** — Porting, reverse engineering, optimization toggles, and GoldHEN XML packaging.
@@ -280,7 +287,7 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 - **🧪 Probado / Sin probar:** ✅ `CUSA02299` `01.19` (`fpkg`, `SYSTEM_VER 7.50`, `e94c0ceb...`) en PS4 Pro FW 9.00. ❓ Sin probar en retail `01.19`, PS4 base ni otros TitleIDs.
 
 #### 6. The Forest (`01.15`) — *Primer paquete híbrido (XML + Plugin PRX)*
-- **Release:** [`tf-01.15-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/tf-01.15-v1.0) | **Carpeta y README técnico:** [`games/TheForest/`](games/TheForest/README.md) | **Guía de instalación:** [`INSTALL.md`](games/TheForest/INSTALL.md) | **Plugin:** [`plugins/AJ_TheForest_VisualBoost/`](plugins/AJ_TheForest_VisualBoost/) | **Informe completo:** [`TF-report.md`](games/TheForest/evidence/TF-report.md)
+- **Release:** [`tf-01.15-v1.0`](https://github.com/AJfiles/PS4-Patches-Games/releases/tag/tf-01.15-v1.0) | **Carpeta y README técnico:** [`patches/TheForest/`](patches/TheForest/README.md) | **Guía de instalación:** [`INSTALL.md`](patches/TheForest/INSTALL.md) | **Plugin:** [`patches/TheForest/plugin/`](patches/TheForest/plugin/) | **Informe completo:** [`TF-report.md`](patches/TheForest/evidence/TF-report.md)
 - **TitleIDs:** `CUSA12398` (EU `EP0238`, `fpkg` backport `SYSTEM_VER 5.50`, FW `9.00`) — *ya desbloqueado de fábrica en PS4 Pro (es boost de rendimiento/visuales, NO un "unlock 60 FPS")*
 
 | Toggle | ¿Requiere plugin? | Ganancia / Efecto medido | Recomendado |
@@ -293,7 +300,9 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
 | **Enable VSync (No Tearing)** | No | Elimina cortes de imagen (`~54.4 FPS` vs `~60.6`) | **OFF** *(opcional)* |
 | **FOV 90 / FOV 120** | No | Solo cámara de gameplay (HUD/menús intactos vía cave filtrado `68°–85°`; no combinar) | **FOV 90** *(opcional)* |
 
-- **⚠️ Limitaciones y nota upstream:** Techo `~60 FPS` CPU-bound (`~92%` en un núcleo). `720p`/`990p` son **NO-GO** (congelan en frame 1). Post-FX requiere `AJ_TheForest_VisualBoost.prx` (`[CUSA12398]` en `plugins.ini` + `Enable Plugins=ON`). **Sin PR upstream** a `illusionyy/PS-Game-Patch` porque upstream es solo XML (los 5 toggles Post-FX quedarían inertes sin el `.prx`).
+- **⚠️ Limitaciones y nota upstream:** Techo `~60 FPS` CPU-bound (`~92%` en un núcleo). `720p`/`990p` son **NO-GO** (congelan en frame 1). Post-FX requiere `AJ_TheForest_VisualBoost.prx` (`[CUSA12398]` en `plugins.ini` + `Enable Plugins=ON`). PR upstream enviado con nota híbrida y enlace a este release (el `.prx` compañero es necesario para los 5 toggles Post-FX).
+
+> **Convención de estructura del repo:** Cada juego vive en `patches/<Juego>/` (con cualquier plugin `.prx` compañero en `patches/<Juego>/plugin/`).
 
 ### 🔬 Investigado y Descartado
 - **Miles Morales:**
@@ -320,6 +329,11 @@ MIT License ([LICENSE](LICENSE)). Offline, single-player use on your own copy. P
   - *Gameplay vs Pausa (`F3.0`):* Gameplay **`49.02 FPS`** vs Pausa **`47.97 FPS`** (`0x056e8914`, 30 s) — limitado por hardware/pipeline GPU (`~48 FPS` incluso con simulación pausada).
   - *A/B individuales de distancia/FX:* `#1` (`-0.03 FPS`), `#2` (`-0.30 FPS`), `#3` (`0.00 FPS`), `#5` (`+1.57 FPS`) no alcanzaron `+3.0 FPS` por separado; **combinar los 4 (`F3.2`)** logró **`+7.26 FPS`** (`39.61 → 46.87 FPS`).
   - *`#4 Impostors` (`+0x20`/`+0x24`), `RenderBudgets`, `PedestrianDensity`, DRS:* **Descartados.** Distancias de impostors sobreescritas por zona (`0x19042c1`, `0x1904c53`); `RenderBudgets` son tamaños de memoria; densidad de peatones es por instancia + *content trade*.
+- **The Forest (`CUSA12398 01.15`):**
+  - *Parches de resolución `720p` (`1280×720`) / `990p` (`1760×990`):* **NO-GO.** Ambos aplican en `ScreenManager` (`0x010f563b`) pero congelan en el frame 1 (`0x01916f18 = 1`) en PS4 Pro.
+  - *Unlock 60 FPS base:* **NO-GO (innecesario).** Ya desbloqueado de fábrica (`sceVideoOutSetFlipRate(handle, 0)`, `vSyncCount=0`).
+  - *`shadowDistance` (`147→50`), `softVegetation` (`1→0`), `lodBias` (`1.0→0.5`):* **`~0 FPS` / `<=0 FPS`** por techo CPU (`~92%` en un núcleo); `shadowDistance` y `lodBias` pueden parpadear sombras (recomendados **OFF**).
+  - *Post-FX (`MotionBlur`, `SSAO`, `Bloom`, `DoF`) solo XML:* **NO-GO sin plugin.** Los scripts C# de Unity viven en `Il2CppUserAssemblies.prx` (`game_patch` tiene `g_PRX=false`); resuelto mediante el plugin compañero `AJ_TheForest_VisualBoost.prx`.
 
 ### 🙏 Créditos
 - **AJ** — Port, ingeniería inversa, toggles de optimización y empaquetado XML para GoldHEN.

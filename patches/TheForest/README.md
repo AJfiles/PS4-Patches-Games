@@ -5,7 +5,7 @@
 - **TitleID:** `CUSA12398` (EU, `EP0238-CUSA12398_00-THEFOREST0000000`)
 - **Tested Version:** `01.15` (`fpkg` backport, `SYSTEM_VER=5.50`), **PS4 Pro FW `9.00`** *(retail untested)*
 - **Engine:** Unity (IL2CPP v23) — *frame rate is already unlocked natively on PS4 Pro (`sceVideoOutSetFlipRate(handle, 0)`, `vSyncCount=0`)*
-- **Package Type:** **Hybrid (2 files)** — [CUSA12398.xml](CUSA12398.xml) (`9,119 B`) + [AJ_TheForest_VisualBoost.prx](../../plugins/AJ_TheForest_VisualBoost/AJ_TheForest_VisualBoost.prx) (`54,880 B`)
+- **Package Type:** **Hybrid (2 files)** — [CUSA12398.xml](CUSA12398.xml) (`9,119 B`) + [AJ_TheForest_VisualBoost.prx](plugin/AJ_TheForest_VisualBoost.prx) (`54,880 B`)
 - **Install Guide:** [INSTALL.md](INSTALL.md) | **Technical Report:** [evidence/TF-report.md](evidence/TF-report.md)
 
 ### Toggles & Measured Impact (1080p native, PS4 Pro, same forest zone)
@@ -39,7 +39,7 @@
 - **TitleID:** `CUSA12398` (EU, `EP0238-CUSA12398_00-THEFOREST0000000`)
 - **Versión probada:** `01.15` (`fpkg` backport, `SYSTEM_VER=5.50`), **PS4 Pro FW `9.00`** *(retail sin probar)*
 - **Motor:** Unity (IL2CPP v23) — *el framerate ya viene desbloqueado de fábrica en PS4 Pro (`sceVideoOutSetFlipRate(handle, 0)`, `vSyncCount=0`)*
-- **Tipo de paquete:** **Híbrido (2 archivos)** — [CUSA12398.xml](CUSA12398.xml) (`9,119 B`) + [AJ_TheForest_VisualBoost.prx](../../plugins/AJ_TheForest_VisualBoost/AJ_TheForest_VisualBoost.prx) (`54,880 B`)
+- **Tipo de paquete:** **Híbrido (2 archivos)** — [CUSA12398.xml](CUSA12398.xml) (`9,119 B`) + [AJ_TheForest_VisualBoost.prx](plugin/AJ_TheForest_VisualBoost.prx) (`54,880 B`)
 - **Guía de instalación:** [INSTALL.md](INSTALL.md) | **Informe técnico:** [evidence/TF-report.md](evidence/TF-report.md)
 
 ### Toggles e impacto medido (1080p nativo, PS4 Pro, misma zona)
